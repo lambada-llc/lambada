@@ -4,8 +4,9 @@
 by [arboretum's build](https://github.com/lambada-llc/arboretum/blob/main/build.sh), which extracts them
 from the library it just compiled and writes them here.
 
-`tree-calculus-revision` is the tree calculus runtime they were built and probed with,
-which [`bin/runtime.js`](../bin/runtime.js) downloads when no checkout is given.
+The same build writes the tree calculus runtime they were built and probed
+with to [`bin/tree-calculus/`](../bin/tree-calculus/), which is what runs them
+when no checkout is given.
 
 `compile` compiles one expression straight to the tree it denotes, prelude
 included, so it is the one file that needs nothing but the tree calculus
@@ -31,7 +32,7 @@ text changes. The spanned variant emits the same DAG plus `X::s,e Y` alias
 lines recording where each node was written — what the
 [codemirror package](../codemirror/) resolves go to definition on.
 
-`compile.sh` is a thin wrapper over `bin/lambada.js emit`. Both need Node.js, and `curl` the first time, to fetch the tree calculus runtime at the revision `tree-calculus-revision` names; `compile.sh` leaves that runtime's CLI beside it as `tree-calculus.js`, which runs what it writes.
+`compile.sh` is a thin wrapper over `bin/lambada.js emit`. Both need Node.js and nothing else; `compile.sh` leaves the runtime's CLI beside it as `tree-calculus.js`, which runs what it writes.
 
 ## Examples
 

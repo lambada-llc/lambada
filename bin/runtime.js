@@ -3,21 +3,17 @@
 // Locating the tree calculus runtime.
 //
 // LambAda compiles to trees, so its build tool needs something that can evaluate
-// them and work with DAGs. That is `bin/dag.js` from the tree-calculus repo,
-// which has no dependencies of its own beyond Node.
+// them and work with DAGs. That is `dag.js` from the tree-calculus repo, which
+// has no dependencies of its own beyond Node.
 //
-// Point at a checkout with --tree-calculus or $LAMBADA_TREE_CALCULUS. Failing
-// that we download the runtime at the revision compiler/tree-calculus-revision
-// names, and keep it, so every run without a checkout uses the same one. The
-// build that writes the compiler beside it writes that revision too: the one
-// the compiler was built and probed with.
+// A copy ships in tree-calculus/ beside this file, written there by the build
+// that writes the compiler: the runtime the compiler was built and probed with,
+// so the two cannot drift apart. --tree-calculus or $LAMBADA_TREE_CALCULUS
+// points at a checkout instead, whose native runners and cache a caller that
+// has one already shares.
 
-const { execFileSync } = require('child_process');
-const { existsSync, mkdirSync, readFileSync, renameSync } = require('fs');
+const { existsSync } = require('fs');
 const { dirname, resolve } = require('path');
-
-const REVISION = readFileSync(resolve(__dirname, '../compiler/tree-calculus-revision'), 'utf8').trim();
-const CACHE = resolve(__dirname, '.tree-calculus', REVISION);
 
 /** `file` of the runtime's bin/ in `hint`: a checkout, a bin directory, or a file beside it. */
 function locate(hint, file) {
@@ -31,27 +27,9 @@ function locate(hint, file) {
   return found;
 }
 
-function download(file) {
-  const target = resolve(CACHE, file);
-  if (existsSync(target)) return target;
-  mkdirSync(CACHE, { recursive: true });
-  const url = `https://raw.githubusercontent.com/lambada-llc/tree-calculus/${REVISION}/bin/${file}`;
-  process.stderr.write(`Downloading the tree calculus runtime's ${file}...\n`);
-  const temporary = `${target}.part`;
-  try {
-    execFileSync('curl', ['--silent', '--fail', '--location', '-o', temporary, url]);
-  } catch (error) {
-    throw new Error(
-      `could not download the tree calculus runtime from ${url}.\n`
-      + 'Pass --tree-calculus <path to a tree-calculus checkout> instead.');
-  }
-  renameSync(temporary, target);
-  return target;
-}
-
-/** The path of the runtime's `file` (dag.js, main.js, ...): from `hint`, $LAMBADA_TREE_CALCULUS, or downloaded. */
+/** The path of the runtime's `file` (dag.js, main.js): from `hint`, $LAMBADA_TREE_CALCULUS, or the copy shipped here. */
 function path(file, hint = process.env.LAMBADA_TREE_CALCULUS) {
-  return hint === undefined ? download(file) : locate(hint, file);
+  return locate(hint ?? resolve(__dirname, 'tree-calculus'), file);
 }
 
 /** The runtime's exports: DagModule, link, environment, transformer, to_file, ... */
