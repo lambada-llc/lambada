@@ -799,8 +799,7 @@ List.mapi 690
 695 57 694
 696 693 695
 697 fix 696
-List.length__fastest 697
-List.length List.length__fastest
+List.length 697
 698 22 List.length
 699 :s 698
 700 :b List.concat_map

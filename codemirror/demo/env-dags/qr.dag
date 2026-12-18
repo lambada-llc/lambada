@@ -166,8 +166,7 @@ Nat.succ__fastest 131
 133 121 132
 134 72 133
 135 fix 134
-List.length__fastest 135
-List.length List.length__fastest
+List.length 135
 136 120 List.length
 137 42 136
 138 38 137

@@ -201,8 +201,7 @@ List.mapi 146
 153 113 152
 154 151 153
 155 fix 154
-List.length__fastest 155
-List.length List.length__fastest
+List.length 155
 156 149 List.length
 157 :s 156
 158 :b List.concat_map

@@ -501,8 +501,7 @@ List.mapi 424
 427 112 163
 428 258 427
 429 fix 428
-List.length__fastest 429
-List.length List.length__fastest
+List.length 429
 430 54 List.length
 431 :s 430
 432 :b List.concat_map
