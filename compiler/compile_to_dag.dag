@@ -2643,347 +2643,349 @@ Fn.p_not 820
 2346 2324 2345
 Lambada.Compiler.is_alpha_char:1 2346
 2347 Fn.p_or Lambada.Compiler.is_alpha_char:1
-2348 :c Nat.is_lte
-2349 18 2348
-2350 671 Nat.is_lte
-2351 137 2350
-2352 43 2351
-2353 2349 2352
-Nat.in_range 2353
-2354 Nat.in_range 353
-2355 2354 487
-Char.is_digit 2355
-2356 2347 Char.is_digit
-Lambada.Compiler.is_alphanum_char:2 2356
-2357 Fn.p_or Lambada.Compiler.is_alphanum_char:2
-2358 equal 1346
-2359 2357 2358
-Lambada.Compiler.is_identifier_char:3 2359
-2360 1325 Lambada.Compiler.is_identifier_char:3
-Lambada.is_identifier_char 2360
-2361 2308 Lambada.is_identifier_char
-Lambada.Compiler._scan_identifier:17 2361
-2362 18 Lambada.Compiler._scan_identifier:17
-2363 113 1765
-Lambada.Token_identifier 2363
-2364 Bool.match Lambada.Token_identifier
-2365 113 1764
-2366 113 2365
-Lambada.Token_identifier_adt 2366
-2367 2364 Lambada.Token_identifier_adt
-2368 :b 2367
-2369 :s triage
-2370 2369 :k
-2371 43 2370
-2372 :s 2371
-2373 :b 2372
-2374 :b 2373
-2375 2374 1282
-Memo.mk_gen_fork_strict 2375
-2376 Memo.mk_gen_fork_strict Memo.gen_bool
-2377 :s 122
-2378 43 Memo.gen_leaf
-2379 1295 2378
-2380 2377 2379
-2381 59 2380
-2382 :s 2381
-2383 2382 523
-Memo.Memo._gen_set:1 2383
-2384 Memo.mk_gen_fork_strict Memo.Memo._gen_set:1
-2385 2384 Memo.gen_leaf
-2386 2376 2385
-2387 2376 2386
-2388 2376 2387
-2389 2376 2388
-2390 2376 2389
-2391 2376 2390
-Memo.gen_ascii_high 2391
-2392 Memo.precompute_alt Memo.gen_ascii_high
-2393 2392 △
-2394 :ct 74
-2395 Nat.in_range 2394
-2396 :k 2325
-2397 2395 2396
-Char.is_uppercase 2397
-2398 2393 Char.is_uppercase
-Char.is_uppercase__fastest 2398
+2348 1303 308
+Memo.gen_ascii_low 2348
+2349 Memo.precompute_alt Memo.gen_ascii_low
+2350 2349 △
+2351 :c Nat.is_lte
+2352 18 2351
+2353 671 Nat.is_lte
+2354 137 2353
+2355 43 2354
+2356 2352 2355
+Nat.in_range 2356
+2357 Nat.in_range 353
+2358 2357 487
+Char.Char._is_digit:1 2358
+2359 2350 Char.Char._is_digit:1
+Char.is_digit__fastest 2359
+Char.is_digit Char.is_digit__fastest
+2360 2347 Char.is_digit
+Lambada.Compiler.is_alphanum_char:2 2360
+2361 Fn.p_or Lambada.Compiler.is_alphanum_char:2
+2362 equal 1346
+2363 2361 2362
+Lambada.Compiler.is_identifier_char:3 2363
+2364 1325 Lambada.Compiler.is_identifier_char:3
+Lambada.is_identifier_char 2364
+2365 2308 Lambada.is_identifier_char
+Lambada.Compiler._scan_identifier:17 2365
+2366 18 Lambada.Compiler._scan_identifier:17
+2367 113 1765
+Lambada.Token_identifier 2367
+2368 Bool.match Lambada.Token_identifier
+2369 113 1764
+2370 113 2369
+Lambada.Token_identifier_adt 2370
+2371 2368 Lambada.Token_identifier_adt
+2372 :b 2371
+2373 :s triage
+2374 2373 :k
+2375 43 2374
+2376 :s 2375
+2377 :b 2376
+2378 :b 2377
+2379 2378 1282
+Memo.mk_gen_fork_strict 2379
+2380 Memo.mk_gen_fork_strict Memo.gen_bool
+2381 :s 122
+2382 43 Memo.gen_leaf
+2383 1295 2382
+2384 2381 2383
+2385 59 2384
+2386 :s 2385
+2387 2386 523
+Memo.Memo._gen_set:1 2387
+2388 Memo.mk_gen_fork_strict Memo.Memo._gen_set:1
+2389 2388 Memo.gen_leaf
+2390 2380 2389
+2391 2380 2390
+2392 2380 2391
+2393 2380 2392
+2394 2380 2393
+2395 2380 2394
+Memo.gen_ascii_high 2395
+2396 Memo.precompute_alt Memo.gen_ascii_high
+2397 2396 △
+2398 :ct 74
+2399 Nat.in_range 2398
+2400 :k 2325
+2401 2399 2400
+Char.is_uppercase 2401
+2402 2397 Char.is_uppercase
+Char.is_uppercase__fastest 2402
 Lambada.is_uppercase_char Char.is_uppercase__fastest
-2399 :b Lambada.is_uppercase_char
+2403 :b Lambada.is_uppercase_char
 Lambada.Compiler._lh_next:13 1578
-2400 triage Lambada.Compiler._lh_next:13
-2401 165 891
-2402 59 2401
-2403 :s 2402
-2404 2403 :i
-2405 138 2404
-2406 182 2405
-2407 114 2406
-2408 1594 2407
-Lambada.Compiler._lh_promote:14 2408
-2409 :k Lambada.Compiler._lh_promote:14
-2410 2400 2409
-2411 2410 △
-2412 :b 2411
-2413 1303 308
-Memo.gen_ascii_low 2413
-2414 Memo.precompute_alt Memo.gen_ascii_low
+2404 triage Lambada.Compiler._lh_next:13
+2405 165 891
+2406 59 2405
+2407 :s 2406
+2408 2407 :i
+2409 138 2408
+2410 182 2409
+2411 114 2410
+2412 1594 2411
+Lambada.Compiler._lh_promote:14 2412
+2413 :k Lambada.Compiler._lh_promote:14
+2414 2404 2413
 2415 2414 △
-2416 equal_const 1346
-2417 2415 2416
-Lambada.Compiler._is_dot:12 2417
-2418 2412 Lambada.Compiler._is_dot:12
-2419 1594 2418
-Lambada.Compiler._lh_elim:15 2419
-2420 18 Lambada.Compiler._lh_elim:15
-2421 :b 2420
-2422 :c Lambada.Compiler._lh_elim:15
-2423 2421 2422
-2424 150 2423
-Lambada.Compiler._local_head:16 2424
-2425 2399 Lambada.Compiler._local_head:16
-2426 2368 2425
-2427 :s 2426
-2428 2427 :i
-Lambada.token_identifier 2428
-2429 :b Lambada.token_identifier
-2430 :b 2429
-2431 2430 △
-2432 26 2431
-2433 160 2432
-2434 43 2433
-2435 2362 2434
-2436 150 2435
-Lambada.Compiler._parse_identifier_token:18 2436
-2437 1305 Lambada.Compiler._parse_identifier_token:18
-2438 :c Bool.match
-2439 :b 2438
-2440 2439 Pair.snd
-2441 59 2440
-2442 :s 2441
-2443 :b 2442
-2444 :c Pair.fst
-2445 2443 2444
-2446 103 2445
-2447 :c 2446
-2448 59 2447
-Lambada.Compiler._first_matching:25 2448
+2416 :b 2415
+2417 equal_const 1346
+2418 2350 2417
+Lambada.Compiler._is_dot:12 2418
+2419 2416 Lambada.Compiler._is_dot:12
+2420 1594 2419
+Lambada.Compiler._lh_elim:15 2420
+2421 18 Lambada.Compiler._lh_elim:15
+2422 :b 2421
+2423 :c Lambada.Compiler._lh_elim:15
+2424 2422 2423
+2425 150 2424
+Lambada.Compiler._local_head:16 2425
+2426 2403 Lambada.Compiler._local_head:16
+2427 2372 2426
+2428 :s 2427
+2429 2428 :i
+Lambada.token_identifier 2429
+2430 :b Lambada.token_identifier
+2431 :b 2430
+2432 2431 △
+2433 26 2432
+2434 160 2433
+2435 43 2434
+2436 2366 2435
+2437 150 2436
+Lambada.Compiler._parse_identifier_token:18 2437
+2438 1305 Lambada.Compiler._parse_identifier_token:18
+2439 :c Bool.match
+2440 :b 2439
+2441 2440 Pair.snd
+2442 59 2441
+2443 :s 2442
+2444 :b 2443
+2445 :c Pair.fst
+2446 2444 2445
+2447 103 2446
+2448 :c 2447
+2449 59 2448
+Lambada.Compiler._first_matching:25 2449
 Lambada.Token_special_char 1766
-2449 Parser.map Lambada.Token_special_char
-2450 :c △
-2451 33 2450
-2452 :c 2451
-2453 :b 2452
+2450 Parser.map Lambada.Token_special_char
+2451 :c △
+2452 33 2451
+2453 :c 2452
 2454 :b 2453
-2455 113 63
-2456 triage 2455
-2457 2456 △
-2458 :b 2457
-2459 1291 2455
-2460 :s 2459
-2461 :b 2460
+2455 :b 2454
+2456 113 63
+2457 triage 2456
+2458 2457 △
+2459 :b 2458
+2460 1291 2456
+2461 :s 2460
 2462 :b 2461
-2463 1405 :i
-2464 59 2463
-2465 2462 2464
-2466 1257 2465
-2467 23 2466
-2468 :s 2467
-2469 :b 1257
-2470 2469 35
-2471 137 2470
-2472 43 2471
-2473 :c 2472
-2474 :b 2473
-2475 2474 :c
-2476 171 2475
-2477 393 2476
-2478 165 2477
-2479 59 2478
-2480 :s 2479
-2481 2480 2464
-2482 2468 2481
-2483 2458 2482
-2484 59 2483
-2485 fix 2484
-Map.Structural.Map._to_func:42 2485
-2486 Map.Structural.Map._to_func:42 id
-Map.Structural.to_func 2486
+2463 :b 2462
+2464 1405 :i
+2465 59 2464
+2466 2463 2465
+2467 1257 2466
+2468 23 2467
+2469 :s 2468
+2470 :b 1257
+2471 2470 35
+2472 137 2471
+2473 43 2472
+2474 :c 2473
+2475 :b 2474
+2476 2475 :c
+2477 171 2476
+2478 393 2477
+2479 165 2478
+2480 59 2479
+2481 :s 2480
+2482 2481 2465
+2483 2469 2482
+2484 2459 2483
+2485 59 2484
+2486 fix 2485
+Map.Structural.Map._to_func:42 2486
+2487 Map.Structural.Map._to_func:42 id
+Map.Structural.to_func 2487
 Map.to_func Map.Structural.to_func
-2487 2454 Map.to_func
-2488 151 2487
-Lambada.parse_char_map 2488
-2489 25 63
-2490 23 2489
-2491 25 2490
-2492 23 2491
-2493 triage 2492
-2494 2493 △
-2495 triage 2490
-2496 2495 △
-2497 26 35
-2498 59 2497
-2499 2496 2498
-2500 26 2499
-2501 59 2500
-2502 2494 2501
-Map.Structural.Map._set_v:11 2502
-2503 :c Map.Structural.Map._set_v:11
-Map.Structural.Map._at_v:14 2503
-2504 :k Map.Structural.Map._at_v:14
-2505 triage 2504
-2506 25 2455
-2507 23 2506
-2508 triage 2507
-2509 2508 △
-2510 1466 2249
-2511 2457 2510
-2512 26 2511
-2513 59 2512
-2514 2509 2513
-Map.Structural.Map._set_s:12 2514
-2515 :c Map.Structural.Map._set_s:12
-2516 :b 2515
-2517 2516 Map.Structural.Map._at_v:14
-Map.Structural.Map._set_vs:17 2517
-2518 :k Map.Structural.Map._set_vs:17
-2519 triage 2518
-Map.Structural.Map._at_s:15 2515
-2520 2516 Map.Structural.Map._at_s:15
-Map.Structural.Map._set_ss:18 2520
-2521 :b Map.Structural.Map._set_ss:18
-2522 :b 2521
+2488 2455 Map.to_func
+2489 151 2488
+Lambada.parse_char_map 2489
+2490 25 63
+2491 23 2490
+2492 25 2491
+2493 23 2492
+2494 triage 2493
+2495 2494 △
+2496 triage 2491
+2497 2496 △
+2498 26 35
+2499 59 2498
+2500 2497 2499
+2501 26 2500
+2502 59 2501
+2503 2495 2502
+Map.Structural.Map._set_v:11 2503
+2504 :c Map.Structural.Map._set_v:11
+Map.Structural.Map._at_v:14 2504
+2505 :k Map.Structural.Map._at_v:14
+2506 triage 2505
+2507 25 2456
+2508 23 2507
+2509 triage 2508
+2510 2509 △
+2511 1466 2249
+2512 2458 2511
+2513 26 2512
+2514 59 2513
+2515 2510 2514
+Map.Structural.Map._set_s:12 2515
+2516 :c Map.Structural.Map._set_s:12
+2517 :b 2516
+2518 2517 Map.Structural.Map._at_v:14
+Map.Structural.Map._set_vs:17 2518
+2519 :k Map.Structural.Map._set_vs:17
+2520 triage 2519
+Map.Structural.Map._at_s:15 2516
+2521 2517 Map.Structural.Map._at_s:15
+Map.Structural.Map._set_ss:18 2521
+2522 :b Map.Structural.Map._set_ss:18
 2523 :b 2522
-2524 2523 252
-2525 2519 2524
-Map.Structural.Map._set_f:13 2511
-2526 :c Map.Structural.Map._set_f:13
-Map.Structural.Map._at_f:16 2526
-2527 2516 Map.Structural.Map._at_f:16
-Map.Structural.Map._set_sf:19 2527
-2528 :b Map.Structural.Map._set_sf:19
-2529 :b 2528
+2524 :b 2523
+2525 2524 252
+2526 2520 2525
+Map.Structural.Map._set_f:13 2512
+2527 :c Map.Structural.Map._set_f:13
+Map.Structural.Map._at_f:16 2527
+2528 2517 Map.Structural.Map._at_f:16
+Map.Structural.Map._set_sf:19 2528
+2529 :b Map.Structural.Map._set_sf:19
 2530 :b 2529
 2531 :b 2530
-2532 137 1249
-2533 43 2532
-2534 253 2533
-2535 2531 2534
-2536 2525 2535
-2537 2505 2536
-2538 :b 2526
-2539 2538 Map.Structural.Map._at_v:14
-Map.Structural.Map._set_fv:20 2539
-2540 :b Map.Structural.Map._set_fv:20
-2541 :b 2540
+2532 :b 2531
+2533 137 1249
+2534 43 2533
+2535 253 2534
+2536 2532 2535
+2537 2526 2536
+2538 2506 2537
+2539 :b 2527
+2540 2539 Map.Structural.Map._at_v:14
+Map.Structural.Map._set_fv:20 2540
+2541 :b Map.Structural.Map._set_fv:20
 2542 :b 2541
-2543 2542 252
-2544 triage 2543
-2545 2538 Map.Structural.Map._at_s:15
-Map.Structural.Map._set_fs:21 2545
-2546 :b Map.Structural.Map._set_fs:21
-2547 :b 2546
+2543 :b 2542
+2544 2543 252
+2545 triage 2544
+2546 2539 Map.Structural.Map._at_s:15
+Map.Structural.Map._set_fs:21 2546
+2547 :b Map.Structural.Map._set_fs:21
 2548 :b 2547
 2549 :b 2548
-2550 2549 2534
-2551 2544 2550
-2552 2538 Map.Structural.Map._at_f:16
-Map.Structural.Map._set_ff:22 2552
-2553 :b Map.Structural.Map._set_ff:22
-2554 :b 2553
+2550 :b 2549
+2551 2550 2535
+2552 2545 2551
+2553 2539 Map.Structural.Map._at_f:16
+Map.Structural.Map._set_ff:22 2553
+2554 :b Map.Structural.Map._set_ff:22
 2555 :b 2554
 2556 :b 2555
 2557 :b 2556
-2558 18 2534
-2559 43 2533
-2560 2558 2559
-2561 2557 2560
-2562 2551 2561
-2563 2537 2562
-2564 :c 2563
-Map.Structural.Map._set_body:23 2564
-2565 650 Map.Structural.Map._set_body:23
-2566 43 2565
-2567 121 2566
-Map.Structural.pmap_set 2567
-2568 43 Map.Structural.pmap_set
-2569 23 2568
-Map.Structural.set 2569
+2558 :b 2557
+2559 18 2535
+2560 43 2534
+2561 2559 2560
+2562 2558 2561
+2563 2552 2562
+2564 2538 2563
+2565 :c 2564
+Map.Structural.Map._set_body:23 2565
+2566 650 Map.Structural.Map._set_body:23
+2567 43 2566
+2568 121 2567
+Map.Structural.pmap_set 2568
+2569 43 Map.Structural.pmap_set
+2570 23 2569
+Map.Structural.set 2570
 Map.set Map.Structural.set
-2570 :k 79
-2571 :k 2570
-2572 Map.set 2571
-2573 113 2057
-2574 113 2573
+2571 :k 79
+2572 :k 2571
+2573 Map.set 2572
+2574 113 2057
 2575 113 2574
-Lambada.Schar_paren_open 2575
-2576 2572 Lambada.Schar_paren_open
-2577 :ct 2570
-2578 Map.set 2577
-2579 :k 2574
-Lambada.Schar_paren_close 2579
-2580 2578 Lambada.Schar_paren_close
-2581 Map.set 2333
-2582 :k 2058
-2583 :k 2582
-Lambada.Schar_equals 2583
-2584 2581 Lambada.Schar_equals
-2585 :ct 305
-2586 Map.set 2585
-2587 :k 2056
-2588 :k 2587
+2576 113 2575
+Lambada.Schar_paren_open 2576
+2577 2573 Lambada.Schar_paren_open
+2578 :ct 2571
+2579 Map.set 2578
+2580 :k 2575
+Lambada.Schar_paren_close 2580
+2581 2579 Lambada.Schar_paren_close
+2582 Map.set 2333
+2583 :k 2058
+2584 :k 2583
+Lambada.Schar_equals 2584
+2585 2582 Lambada.Schar_equals
+2586 :ct 305
+2587 Map.set 2586
+2588 :k 2056
 2589 :k 2588
 2590 :k 2589
-Lambada.Schar_separator 2590
-2591 2586 Lambada.Schar_separator
-2592 Map.set 754
-2593 2592 Lambada.Schar_separator
-2594 :ct 2331
-2595 :k 2594
+2591 :k 2590
+Lambada.Schar_separator 2591
+2592 2587 Lambada.Schar_separator
+2593 Map.set 754
+2594 2593 Lambada.Schar_separator
+2595 :ct 2331
 2596 :k 2595
-2597 Map.set 2596
-2598 :k 2055
-2599 :k 2598
+2597 :k 2596
+2598 Map.set 2597
+2599 :k 2055
 2600 :k 2599
 2601 :k 2600
 2602 :k 2601
-Lambada.Schar_pipe 2602
-2603 2597 Lambada.Schar_pipe
-2604 :k 1341
-2605 :k 2604
-2606 Map.set 2605
-2607 :k 2054
-2608 :k 2607
+2603 :k 2602
+Lambada.Schar_pipe 2603
+2604 2598 Lambada.Schar_pipe
+2605 :k 1341
+2606 :k 2605
+2607 Map.set 2606
+2608 :k 2054
 2609 :k 2608
 2610 :k 2609
 2611 :k 2610
 2612 :k 2611
-Lambada.Schar_dollar 2612
-2613 2606 Lambada.Schar_dollar
-2614 Map.set 306
-2615 :k 2053
-2616 :k 2615
+2613 :k 2612
+Lambada.Schar_dollar 2613
+2614 2607 Lambada.Schar_dollar
+2615 Map.set 306
+2616 :k 2053
 2617 :k 2616
 2618 :k 2617
 2619 :k 2618
 2620 :k 2619
 2621 :k 2620
-Lambada.Schar_colon 2621
-2622 2614 Lambada.Schar_colon
-2623 Map.set 2326
-2624 :k 2052
-2625 :k 2624
+2622 :k 2621
+Lambada.Schar_colon 2622
+2623 2615 Lambada.Schar_colon
+2624 Map.set 2326
+2625 :k 2052
 2626 :k 2625
 2627 :k 2626
 2628 :k 2627
 2629 :k 2628
 2630 :k 2629
 2631 :k 2630
-Lambada.Schar_sqbracket_open 2631
-2632 2623 Lambada.Schar_sqbracket_open
-2633 :ct 1346
-2634 Map.set 2633
-2635 :k 524
-2636 :k 2635
+2632 :k 2631
+Lambada.Schar_sqbracket_open 2632
+2633 2624 Lambada.Schar_sqbracket_open
+2634 :ct 1346
+2635 Map.set 2634
+2636 :k 524
 2637 :k 2636
 2638 :k 2637
 2639 :k 2638
@@ -2991,22 +2993,22 @@ Lambada.Schar_sqbracket_open 2631
 2641 :k 2640
 2642 :k 2641
 2643 :k 2642
-Lambada.Schar_sqbracket_close 2643
-2644 2634 Lambada.Schar_sqbracket_close
-2645 Map.set 2334
-2646 :k 1104
-2647 :k 2646
+2644 :k 2643
+Lambada.Schar_sqbracket_close 2644
+2645 2635 Lambada.Schar_sqbracket_close
+2646 Map.set 2334
+2647 :k 1104
 2648 :k 2647
 2649 :k 2648
 2650 :k 2649
 2651 :k 2650
 2652 :k 2651
-Lambada.Schar_curly_open 2652
-2653 2645 Lambada.Schar_curly_open
-2654 :ct 2595
-2655 Map.set 2654
-2656 :k 211
-2657 :k 2656
+2653 :k 2652
+Lambada.Schar_curly_open 2653
+2654 2646 Lambada.Schar_curly_open
+2655 :ct 2596
+2656 Map.set 2655
+2657 :k 211
 2658 :k 2657
 2659 :k 2658
 2660 :k 2659
@@ -3014,31 +3016,30 @@ Lambada.Schar_curly_open 2652
 2662 :k 2661
 2663 :k 2662
 2664 :k 2663
-Lambada.Schar_curly_close 2664
-2665 2655 Lambada.Schar_curly_close
-2666 2665 △
-2667 2653 2666
-2668 2644 2667
-2669 2632 2668
-2670 2622 2669
-2671 2613 2670
-2672 2603 2671
-2673 2593 2672
-2674 2591 2673
-2675 2584 2674
-2676 2580 2675
-2677 2576 2676
-2678 Lambada.parse_char_map 2677
-Lambada.parse_special_char 2678
-2679 2449 Lambada.parse_special_char
-2680 Lambada.Compiler._first_matching:25 2679
-2681 1325 Lambada.Compiler.is_alpha_char:1
-Lambada.is_alpha_char 2681
-2682 △ Lambada.is_alpha_char
-2683 2682 Lambada.Compiler._parse_identifier_token:18
-2684 △ 2683
-2685 2415 Char.is_digit
-Char.is_digit__fastest 2685
+2665 :k 2664
+Lambada.Schar_curly_close 2665
+2666 2656 Lambada.Schar_curly_close
+2667 2666 △
+2668 2654 2667
+2669 2645 2668
+2670 2633 2669
+2671 2623 2670
+2672 2614 2671
+2673 2604 2672
+2674 2594 2673
+2675 2592 2674
+2676 2585 2675
+2677 2581 2676
+2678 2577 2677
+2679 Lambada.parse_char_map 2678
+Lambada.parse_special_char 2679
+2680 2450 Lambada.parse_special_char
+2681 Lambada.Compiler._first_matching:25 2680
+2682 1325 Lambada.Compiler.is_alpha_char:1
+Lambada.is_alpha_char 2682
+2683 △ Lambada.is_alpha_char
+2684 2683 Lambada.Compiler._parse_identifier_token:18
+2685 △ 2684
 Lambada.is_digit_char Char.is_digit__fastest
 2686 △ Lambada.is_digit_char
 2687 113 1680
@@ -3115,7 +3116,7 @@ Nat.ncsub_const_block 2749
 Nat.sub_const_block 2750
 2751 Nat.sub_const_block 353
 Nat.sub_x_48 2751
-2752 2415 Nat.sub_x_48
+2752 2350 Nat.sub_x_48
 Nat.From_string._decimal_digit:1 2752
 2753 18 Nat.From_string._decimal_digit:1
 2754 43 63
@@ -3198,7 +3199,7 @@ Nat.Nat._smart_compose:13 2813
 2824 :k 2823
 2825 115 2824
 2826 :b 2825
-2827 List.foldl 2450
+2827 List.foldl 2451
 2828 2827 △
 List.reverse 2828
 2829 2826 List.reverse
@@ -3290,7 +3291,7 @@ Nat.div2 2853
 2910 :b 393
 2911 18 124
 2912 :b 2911
-2913 2469 187
+2913 2470 187
 2914 24 2913
 2915 136 2914
 2916 136 2915
@@ -3342,7 +3343,7 @@ Nat.div2 2853
 2962 137 2961
 2963 :s 2962
 2964 :b 2963
-2965 :b 2469
+2965 :b 2470
 2966 173 2250
 2967 2965 2966
 2968 475 2967
@@ -3597,7 +3598,7 @@ Lambada.parse_char 3187
 3188 3182 Lambada.parse_char
 3189 △ 3188
 3190 △ 3113
-3191 :k 2573
+3191 :k 2574
 3192 :k 3191
 Lambada.Schar_backslash 3192
 3193 Lambada.Token_special_char Lambada.Schar_backslash
@@ -3640,9 +3641,9 @@ Lambada.Compiler._parse_backslash:27 3223
 3227 3189 3226
 3228 3179 3227
 3229 3102 3228
-3230 2684 3229
-3231 2680 3230
-3232 2437 3231
+3230 2685 3229
+3231 2681 3230
+3232 2438 3231
 Lambada.Compiler._parse_token_dispatch:28 3232
 3233 43 Lambada.Compiler._parse_token_dispatch:28
 3234 :s 3233
@@ -3663,7 +3664,7 @@ Lambada.Compiler._tok_token:31 3246
 3247 1305 Lambada.Compiler._tok_token:31
 3248 18 3082
 3249 Bool.match Lambada.Compiler._tok_token:31
-3250 2414 118
+3250 2349 118
 3251 Bool.match 118
 3252 3251 167
 3253 :b 3252
@@ -3695,7 +3696,7 @@ Lambada.Compiler._is_hash:30 3271
 3276 18 74
 3277 3276 Nat.is_lte
 Char.is_whitespace 3277
-3278 2415 Char.is_whitespace
+3278 2350 Char.is_whitespace
 Char.is_whitespace__fastest 3278
 Lambada.is_whitespace_char Char.is_whitespace__fastest
 3279 3275 Lambada.is_whitespace_char
