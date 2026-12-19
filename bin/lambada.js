@@ -81,8 +81,8 @@ Options:
                         the compiler that emits those references; defaults to the
                         one shipped beside it.
   --tree-calculus <path>
-                        A tree-calculus checkout to use, instead of downloading
-                        the revision compiler/tree-calculus-revision names.
+                        A tree-calculus checkout to use, instead of the runtime
+                        shipped in bin/tree-calculus/.
                         Also settable as $LAMBADA_TREE_CALCULUS.
 
 build is the steps below; between compile and expect-test, link and
