@@ -2,7 +2,7 @@
 
 // Compiling a project of LambAda sources into DAG modules.
 //
-// The compiler is itself a tree (compiler/compile_file.dag), applied to a whole
+// The compiler is itself a tree (compiler/compile_file.dagz), applied to a whole
 // source. What comes out is a DAG naming the source's definitions; namespacing
 // it by where the source lives is what lets files refer to each other without
 // imports.
@@ -110,9 +110,14 @@ function compile_source(runtime, compile_file, { root, cwd, prelude }, source_pa
   writeFileSync(module_path(source_path), module.toString());
 }
 
+/** The DAG of the program a dagz file holds, which is how a compiler ships. */
+function program(runtime, path) {
+  return runtime.dagz_to_dag(readFileSync(path));
+}
+
 /** Compile `paths`, one compiler for all of them. */
 function compile_sources({ runtime, root, compiler, prelude: prelude_path, cwd, paths }) {
-  const compile_file = runtime.transformer(runtime.evaluator, readFileSync(compiler, 'utf8'));
+  const compile_file = runtime.transformer(runtime.evaluator, program(runtime, compiler));
   const prelude = readFileSync(prelude_path, 'utf8');
   for (const source_path of paths) {
     compile_source(runtime, compile_file, { root, cwd, prelude }, source_path);
@@ -175,8 +180,8 @@ if (!isMainThread && workerData && workerData.compile) {
  * the compiler's own output pins.
  */
 function emit({ runtime, compiler, prelude, source, where = 'emit' }) {
-  const compile_file = runtime.transformer(runtime.evaluator, readFileSync(compiler, 'utf8'));
+  const compile_file = runtime.transformer(runtime.evaluator, program(runtime, compiler));
   return readFileSync(prelude, 'utf8') + compiled(compile_file, source, where);
 }
 
-module.exports = { compile, emit };
+module.exports = { compile, emit, program };

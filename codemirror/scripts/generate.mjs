@@ -6,6 +6,7 @@
 // as files.
 
 import { buildSync } from 'esbuild';
+import { createRequire } from 'module';
 import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -38,7 +39,9 @@ if (/^\s*(import|export)\s/m.test(worker)) {
 // with source positions; the editor resolves names by scope instead
 // (symbols.ts) and has no use for them, so it does not pay for them — a host
 // that wants positions passes compile_to_dag_with_spans via `compiler`.
-const compiler = read(resolve(here, '../../compiler/compile_to_dag.dag'));
+const require = createRequire(import.meta.url);
+const { program } = require('../../bin/compile.js');
+const compiler = program(require('../../bin/runtime.js').load(), resolve(here, '../../compiler/compile_to_dag.dagz'));
 // What a compiled chunk refers to and does not define. It goes in front of
 // anything evaluated, which is what the compiler used to write into every
 // chunk itself.
