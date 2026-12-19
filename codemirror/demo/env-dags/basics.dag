@@ -3408,414 +3408,410 @@ Snat.Size._canon_body:35 2984
 Snat.size__78 2986
 Snat.Size._dispatch_90:28 122
 2987 :b Snat.Size._dispatch_90:28
-2988 Snat.Size._s:1 30
-2989 2988 id
-2990 119 2989
-Snat.Size._flat_90:26 2990
-2991 :s Snat.Size._flat_90:26
+2988 2890 32
+2989 3 2988
+Snat.Size._flat_90:26 2989
+2990 :s Snat.Size._flat_90:26
+2991 :b 2990
 2992 :b 2991
-2993 :b 2992
-2994 :s Snat.Size._s:1
-2995 2994 const
-2996 2580 2995
-2997 2993 2996
-Snat.Size._step_90:27 2997
-2998 const Snat.Size._step_90:27
-2999 Snat.Size._s:1 2998
-3000 118 1
+2993 :s Snat.Size._s:1
+2994 2993 const
+2995 2580 2994
+2996 2992 2995
+Snat.Size._step_90:27 2996
+2997 const Snat.Size._step_90:27
+2998 Snat.Size._s:1 2997
+2999 11 △
+Snat.Size._refork:23 2999
+3000 Snat.Size._s:1 Snat.Size._refork:23
 3001 3000 △
-Snat.Size._refork:23 3001
-3002 Snat.Size._s:1 Snat.Size._refork:23
-3003 3002 △
-3004 119 3003
-Snat.Size._redispatch:24 3004
-3005 compose Snat.Size._redispatch:24
-Snat.Size._repack:25 3005
-3006 2999 Snat.Size._repack:25
-3007 △ 3006
-3008 2987 3007
-3009 :s 3008
-3010 3009 2
-Snat.size__90 3010
-3011 self_apply Snat.Size._size_body:63
-3012 19 3011
-Snat.size__fastest 3012
+3002 119 3001
+Snat.Size._redispatch:24 3002
+3003 compose Snat.Size._redispatch:24
+Snat.Size._repack:25 3003
+3004 2998 Snat.Size._repack:25
+3005 △ 3004
+3006 2987 3005
+3007 :s 3006
+3008 3007 2
+Snat.size__90 3008
+3009 self_apply Snat.Size._size_body:63
+3010 19 3009
+Snat.size__fastest 3010
 Snat.size__smallest Snat.size__78
-3013 :b 2932
-3014 18 Snat.Size._dup:12
-3015 99 const
-3016 3014 3015
-3017 23 3016
-Snat.Size._pack:13 3017
-3018 3013 Snat.Size._pack:13
-3019 99 3018
-3020 460 3019
-Snat.Size._wn_size:15 3020
-3021 119 299
-Snat.Size._flat:16 3021
-3022 :s Snat.Size._flat:16
-3023 :b 3022
-3024 :b 3023
-3025 3024 2996
-Snat.Size._step_78:18 3025
-3026 Snat.Size._wn_size:15 Snat.Size._step_78:18
-Snat.size__wn_78 3026
+3011 :b 2932
+3012 18 Snat.Size._dup:12
+3013 99 const
+3014 3012 3013
+3015 23 3014
+Snat.Size._pack:13 3015
+3016 3011 Snat.Size._pack:13
+3017 99 3016
+3018 460 3017
+Snat.Size._wn_size:15 3018
+3019 119 299
+Snat.Size._flat:16 3019
+3020 :s Snat.Size._flat:16
+3021 :b 3020
+3022 :b 3021
+3023 3022 2995
+Snat.Size._step_78:18 3023
+3024 Snat.Size._wn_size:15 Snat.Size._step_78:18
+Snat.size__wn_78 3024
 Snat.size__smallest__wn Snat.size__wn_78
-3027 38 const
-3028 100 3027
-3029 1214 3028
-Snat.Size._lagged_size:43 3029
+3025 38 const
+3026 100 3025
+3027 1214 3026
+Snat.Size._lagged_size:43 3027
 Snat.Size._tie:41 2955
-3030 Snat.Size._lagged_size:43 Snat.Size._tie:41
-3031 24 Snat.Size._fork_self:11
-3032 18 3031
-3033 3032 3015
-Snat.Size._loop_counted:48 3033
-3034 23 2928
-3035 :s 3034
-3036 3035 25
-Snat.Size._park:45 3036
-3037 18 Snat.Size._park:45
-3038 4 1
-3039 4 3038
-Snat.Size._b2:44 3039
-3040 188 Snat.Size._b2:44
-3041 23 3040
-3042 23 3041
-Snat.Size._lag2:46 3042
-3043 3037 Snat.Size._lag2:46
-3044 255 3043
-Snat.Size._step_100:47 3044
-3045 Snat.Size._loop_counted:48 Snat.Size._step_100:47
-3046 3030 3045
-Snat.size__wn_100 3046
-3047 :s 1440
-3048 compose Snat.Size._b2:44
-3049 188 3048
-3050 3047 3049
-Snat.Size._tie_lagged:53 3050
-3051 Snat.Size._lagged_size:43 Snat.Size._tie_lagged:53
-3052 18 Snat.Size._fork_self:11
-3053 3052 3015
-Snat.Size._loop:40 3053
-3054 24 125
-3055 23 3054
-3056 23 3055
-Snat.Size._recount:50 3056
-3057 Snat.Size._s:1 Snat.Size._recount:50
-3058 :b 3057
-3059 3058 const
-3060 23 3059
-3061 23 3060
-Snat.Size._state_103:51 3061
-3062 :s Snat.Size._state_103:51
-3063 3062 949
-Snat.Size._step_103:52 3063
-3064 Snat.Size._loop:40 Snat.Size._step_103:52
-3065 3051 3064
-Snat.size__wn_103 3065
-3066 182 3043
-3067 255 3066
-Snat.Size._step_104:49 3067
-3068 Snat.Size._loop:40 Snat.Size._step_104:49
-3069 3030 3068
-Snat.size__wn_104 3069
-3070 3047 const
-Snat.Size._tie_open:42 3070
-3071 Snat.Size._lagged_size:43 Snat.Size._tie_open:42
-3072 3058 3040
-3073 23 3072
-3074 23 3073
-Snat.Size._state_106:54 3074
-3075 :s Snat.Size._state_106:54
-3076 19 Snat.Size._b2:44
-3077 3075 3076
-Snat.Size._step_106:55 3077
-3078 Snat.Size._loop:40 Snat.Size._step_106:55
-3079 3071 3078
-Snat.size__wn_106 3079
-3080 triage Snat.two
-3081 3080 △
-3082 23 3081
-3083 :s 3082
-3084 :b 125
-3085 3084 const
-Snat.Size._b2__left:56 3085
-3086 :b Snat.Size._b2__left:56
-3087 3084 3086
-3088 3086 3087
-Snat.Size._carved_states:57 3088
-3089 :s Snat.Size._carved_states:57
-3090 3089 188
-3091 3083 3090
-Snat.Size._carved:58 3091
-3092 182 Snat.Size._carved:58
-Snat.Size._step_carved:59 3092
-3093 Snat.Size._loop:40 Snat.Size._step_carved:59
-3094 18 3093
-3095 const Snat.Size._tie_open:42
-3096 3094 3095
-3097 :s 3096
-3098 3097 270
-Snat.size__wn_108 3098
-3099 Snat.Size._s:1 Snat.Size._tie:41
-3100 :b 3099
-3101 3100 const
-3102 3094 3101
-3103 19 3102
-Snat.size__wn_113 3103
-3104 Snat.Size._wn_size:15 Snat.Size._step_95:17
-Snat.size__wn_95 3104
-3105 715 401
-3106 fix 3105
-Snat.to_nat 3106
-3107 :b Nat.to_string
-3108 3107 Snat.to_nat
-Snat.to_string 3108
-3109 :k Nat.succ
-3110 List.foldr 3109
-3111 3110 △
-String.String._length:3 3111
-3112 480 String.String._length:3
-3113 :s 3112
+3028 Snat.Size._lagged_size:43 Snat.Size._tie:41
+3029 24 Snat.Size._fork_self:11
+3030 18 3029
+3031 3030 3013
+Snat.Size._loop_counted:48 3031
+3032 23 2928
+3033 :s 3032
+3034 3033 25
+Snat.Size._park:45 3034
+3035 18 Snat.Size._park:45
+3036 4 1
+3037 4 3036
+Snat.Size._b2:44 3037
+3038 188 Snat.Size._b2:44
+3039 23 3038
+3040 23 3039
+Snat.Size._lag2:46 3040
+3041 3035 Snat.Size._lag2:46
+3042 255 3041
+Snat.Size._step_100:47 3042
+3043 Snat.Size._loop_counted:48 Snat.Size._step_100:47
+3044 3028 3043
+Snat.size__wn_100 3044
+3045 :s 1440
+3046 compose Snat.Size._b2:44
+3047 188 3046
+3048 3045 3047
+Snat.Size._tie_lagged:53 3048
+3049 Snat.Size._lagged_size:43 Snat.Size._tie_lagged:53
+3050 18 Snat.Size._fork_self:11
+3051 3050 3013
+Snat.Size._loop:40 3051
+3052 24 125
+3053 23 3052
+3054 23 3053
+Snat.Size._recount:50 3054
+3055 Snat.Size._s:1 Snat.Size._recount:50
+3056 :b 3055
+3057 3056 const
+3058 23 3057
+3059 23 3058
+Snat.Size._state_103:51 3059
+3060 :s Snat.Size._state_103:51
+3061 3060 949
+Snat.Size._step_103:52 3061
+3062 Snat.Size._loop:40 Snat.Size._step_103:52
+3063 3049 3062
+Snat.size__wn_103 3063
+3064 182 3041
+3065 255 3064
+Snat.Size._step_104:49 3065
+3066 Snat.Size._loop:40 Snat.Size._step_104:49
+3067 3028 3066
+Snat.size__wn_104 3067
+3068 3045 const
+Snat.Size._tie_open:42 3068
+3069 Snat.Size._lagged_size:43 Snat.Size._tie_open:42
+3070 3056 3038
+3071 23 3070
+3072 23 3071
+Snat.Size._state_106:54 3072
+3073 :s Snat.Size._state_106:54
+3074 19 Snat.Size._b2:44
+3075 3073 3074
+Snat.Size._step_106:55 3075
+3076 Snat.Size._loop:40 Snat.Size._step_106:55
+3077 3069 3076
+Snat.size__wn_106 3077
+3078 triage Snat.two
+3079 3078 △
+3080 23 3079
+3081 :s 3080
+Snat.Size._b2__left:56 9
+3082 :b 125
+3083 3082 22
+3084 22 3083
+Snat.Size._carved_states:57 3084
+3085 :s Snat.Size._carved_states:57
+3086 3085 188
+3087 3081 3086
+Snat.Size._carved:58 3087
+3088 182 Snat.Size._carved:58
+Snat.Size._step_carved:59 3088
+3089 Snat.Size._loop:40 Snat.Size._step_carved:59
+3090 18 3089
+3091 const Snat.Size._tie_open:42
+3092 3090 3091
+3093 :s 3092
+3094 3093 270
+Snat.size__wn_108 3094
+3095 Snat.Size._s:1 Snat.Size._tie:41
+3096 :b 3095
+3097 3096 const
+3098 3090 3097
+3099 19 3098
+Snat.size__wn_113 3099
+3100 Snat.Size._wn_size:15 Snat.Size._step_95:17
+Snat.size__wn_95 3100
+3101 715 401
+3102 fix 3101
+Snat.to_nat 3102
+3103 :b Nat.to_string
+3104 3103 Snat.to_nat
+Snat.to_string 3104
+3105 :k Nat.succ
+3106 List.foldr 3105
+3107 3106 △
+String.String._length:3 3107
+3108 480 String.String._length:3
+3109 :s 3108
+3110 :b 3109
+3111 :b 3110
+3112 :b 530
+3113 :b List.repeat
 3114 :b 3113
-3115 :b 3114
-3116 :b 530
-3117 :b List.repeat
-3118 :b 3117
-3119 3118 Nat.sub
-3120 38 3119
-3121 3116 3120
-3122 116 3121
-3123 355 3122
-3124 100 3123
-3125 1214 3124
-3126 146 3125
-3127 116 3126
-3128 38 3127
-3129 :s 3128
-3130 3129 Nat.is_lte
-3131 580 3130
-3132 578 3131
-3133 3115 3132
-String.pad_left 3133
-3134 :b 734
-3135 :c 1989
-3136 :b 3135
-3137 3136 equal
-3138 3134 3137
-String.replace_char 3138
-3139 △ 2286
-3140 3139 △
-3141 List.concat 3140
-3142 :b 3141
-3143 :k 641
-3144 △ 3143
-3145 3144 3140
-3146 3139 3145
+3115 3114 Nat.sub
+3116 38 3115
+3117 3112 3116
+3118 116 3117
+3119 355 3118
+3120 100 3119
+3121 1214 3120
+3122 146 3121
+3123 116 3122
+3124 38 3123
+3125 :s 3124
+3126 3125 Nat.is_lte
+3127 580 3126
+3128 578 3127
+3129 3111 3128
+String.pad_left 3129
+3130 :b 734
+3131 :c 1989
+3132 :b 3131
+3133 3132 equal
+3134 3130 3133
+String.replace_char 3134
+3135 △ 2286
+3136 3135 △
+3137 List.concat 3136
+3138 :b 3137
+3139 :k 641
+3140 △ 3139
+3141 3140 3136
+3142 3135 3141
+3143 △ 3142
+3144 3140 △
+3145 3140 3144
+3146 3140 3145
 3147 △ 3146
-3148 3144 △
-3149 3144 3148
-3150 3144 3149
-3151 △ 3150
-3152 △ 1566
-3153 59 △
-3154 3144 3153
-3155 3152 3154
-3156 △ 3155
-3157 △ 84
-3158 63 △
-3159 3144 3158
-3160 3157 3159
-3161 △ 3160
-3162 3161 △
-3163 3156 3162
-3164 3151 3163
-3165 3147 3164
-String.String._escapes:1 3165
-3166 18 String.String._escapes:1
-3167 :b 1988
-3168 3167 Pair.snd
-3169 38 3168
-3170 :s 3169
-3171 :b 3170
-3172 :b equal
-3173 3172 Pair.fst
-3174 :c 3173
-3175 3171 3174
-3176 143 3175
-3177 :s 3176
-3178 3177 270
-3179 3166 3178
-String.String._escape_char:2 3179
-3180 241 String.String._escape_char:2
-3181 List.foldr 3180
-3182 3181 3140
-3183 3142 3182
-String.to_source 3183
-3184 :k 2369
-3185 Nat.add 3184
-3186 :b 3185
-3187 :b Nat.div2
-3188 3187 Nat.div2
-3189 3187 3188
-3190 3187 3189
-3191 3187 3190
-3192 3187 3191
-String.String._shr6:5 3192
-3193 :b String.String._shr6:5
-3194 3193 String.String._shr6:5
-3195 3193 3194
-3196 3186 3195
-3197 23 3196
-3198 :s 3197
-3199 :k 635
-3200 :k 3199
-3201 Nat.add 3200
-3202 :b 3201
-3203 :s Nat.sub
-3204 Nat.mul_const 3199
-3205 :b 3204
-3206 3205 String.String._shr6:5
-3207 3203 3206
-String.String._low6:6 3207
-3208 :b String.String._low6:6
-3209 3208 3194
-3210 3202 3209
+3148 △ 1566
+3149 59 △
+3150 3140 3149
+3151 3148 3150
+3152 △ 3151
+3153 △ 84
+3154 63 △
+3155 3140 3154
+3156 3153 3155
+3157 △ 3156
+3158 3157 △
+3159 3152 3158
+3160 3147 3159
+3161 3143 3160
+String.String._escapes:1 3161
+3162 18 String.String._escapes:1
+3163 :b 1988
+3164 3163 Pair.snd
+3165 38 3164
+3166 :s 3165
+3167 :b 3166
+3168 :b equal
+3169 3168 Pair.fst
+3170 :c 3169
+3171 3167 3170
+3172 143 3171
+3173 :s 3172
+3174 3173 270
+3175 3162 3174
+String.String._escape_char:2 3175
+3176 241 String.String._escape_char:2
+3177 List.foldr 3176
+3178 3177 3136
+3179 3138 3178
+String.to_source 3179
+3180 :k 2369
+3181 Nat.add 3180
+3182 :b 3181
+3183 :b Nat.div2
+3184 3183 Nat.div2
+3185 3183 3184
+3186 3183 3185
+3187 3183 3186
+3188 3183 3187
+String.String._shr6:5 3188
+3189 :b String.String._shr6:5
+3190 3189 String.String._shr6:5
+3191 3189 3190
+3192 3182 3191
+3193 23 3192
+3194 :s 3193
+3195 :k 635
+3196 :k 3195
+3197 Nat.add 3196
+3198 :b 3197
+3199 :s Nat.sub
+3200 Nat.mul_const 3195
+3201 :b 3200
+3202 3201 String.String._shr6:5
+3203 3199 3202
+String.String._low6:6 3203
+3204 :b String.String._low6:6
+3205 3204 3190
+3206 3198 3205
+3207 23 3206
+3208 :s 3207
+3209 3204 String.String._shr6:5
+3210 3198 3209
 3211 23 3210
 3212 :s 3211
-3213 3208 String.String._shr6:5
-3214 3202 3213
-3215 23 3214
-3216 :s 3215
-3217 3202 String.String._low6:6
-3218 23 3217
-3219 19 3218
-3220 3216 3219
-3221 3212 3220
-3222 3198 3221
-3223 Bool.match 3222
-3224 :k 2359
-3225 Nat.add 3224
-3226 :b 3225
-3227 3226 3194
-3228 23 3227
-3229 :s 3228
-3230 3229 3220
-3231 3223 3230
-3232 :b 3231
-3233 :k 3200
+3213 3198 String.String._low6:6
+3214 23 3213
+3215 19 3214
+3216 3212 3215
+3217 3208 3216
+3218 3194 3217
+3219 Bool.match 3218
+3220 :k 2359
+3221 Nat.add 3220
+3222 :b 3221
+3223 3222 3190
+3224 23 3223
+3225 :s 3224
+3226 3225 3216
+3227 3219 3226
+3228 :b 3227
+3229 :k 3196
+3230 :k 3229
+3231 :k 3230
+3232 :k 3231
+3233 :k 3232
 3234 :k 3233
 3235 :k 3234
 3236 :k 3235
 3237 :k 3236
-3238 :k 3237
-3239 :k 3238
-3240 :k 3239
-3241 :k 3240
-3242 18 3241
-3243 3242 Nat.is_lt
-3244 3232 3243
-3245 :s 3244
-3246 3245 :i
-3247 Bool.match 3246
-3248 :k 81
-3249 :k 3248
-3250 Nat.add 3249
-3251 :b 3250
-3252 3251 String.String._shr6:5
-3253 23 3252
-3254 :s 3253
-3255 3254 3219
-3256 3247 3255
-3257 :b 3256
-3258 18 3236
-3259 3258 Nat.is_lt
-3260 3257 3259
-3261 :s 3260
-3262 3261 :i
-3263 Bool.match 3262
-3264 3263 270
-3265 :b 3264
-3266 18 3200
-3267 3266 Nat.is_lt
-3268 3265 3267
-3269 :s 3268
-3270 3269 :i
-String.String._utf8_char:7 3270
-3271 241 String.String._utf8_char:7
-3272 List.foldr 3271
-3273 3272 △
-String.to_utf8 3273
-3274 triage 323
-3275 :b 3274
-3276 327 328
-3277 3275 3276
-3278 :s 3277
-3279 146 339
-3280 116 3279
-3281 145 3280
-3282 38 3281
-3283 :s 3282
-3284 3283 :i
-3285 337 3284
-3286 3278 3285
-3287 fix 3286
-equal__common 3287
-3288 self_apply Equal._equal_body:1
-equal__fastest 3288
-3289 :b 337
-3290 :b 2561
-3291 3290 22
-3292 340 3291
-3293 24 3292
-3294 24 3293
-3295 145 3294
-3296 38 3295
-3297 :s 3296
-3298 3297 835
-3299 1393 3298
-3300 1393 3299
-3301 3289 3300
-3302 580 3301
-3303 578 3302
-3304 3278 3303
-3305 fix 3304
-equal__parallel 3305
+3238 18 3237
+3239 3238 Nat.is_lt
+3240 3228 3239
+3241 :s 3240
+3242 3241 :i
+3243 Bool.match 3242
+3244 :k 81
+3245 :k 3244
+3246 Nat.add 3245
+3247 :b 3246
+3248 3247 String.String._shr6:5
+3249 23 3248
+3250 :s 3249
+3251 3250 3215
+3252 3243 3251
+3253 :b 3252
+3254 18 3232
+3255 3254 Nat.is_lt
+3256 3253 3255
+3257 :s 3256
+3258 3257 :i
+3259 Bool.match 3258
+3260 3259 270
+3261 :b 3260
+3262 18 3196
+3263 3262 Nat.is_lt
+3264 3261 3263
+3265 :s 3264
+3266 3265 :i
+String.String._utf8_char:7 3266
+3267 241 String.String._utf8_char:7
+3268 List.foldr 3267
+3269 3268 △
+String.to_utf8 3269
+3270 triage 323
+3271 :b 3270
+3272 327 328
+3273 3271 3272
+3274 :s 3273
+3275 146 339
+3276 116 3275
+3277 145 3276
+3278 38 3277
+3279 :s 3278
+3280 3279 :i
+3281 337 3280
+3282 3274 3281
+3283 fix 3282
+equal__common 3283
+3284 self_apply Equal._equal_body:1
+equal__fastest 3284
+3285 :b 337
+3286 :b 2561
+3287 3286 22
+3288 340 3287
+3289 24 3288
+3290 24 3289
+3291 145 3290
+3292 38 3291
+3293 :s 3292
+3294 3293 835
+3295 1393 3294
+3296 1393 3295
+3297 3285 3296
+3298 580 3297
+3299 578 3298
+3300 3274 3299
+3301 fix 3300
+equal__parallel 3301
 equal__smallest equal__common
-3306 145 651
-3307 38 3306
-3308 22 3307
-3309 :s 3308
-3310 3309 :i
-3311 337 3310
-3312 3278 3311
-3313 fix 3312
-equal_const 3313
+3302 145 651
+3303 38 3302
+3304 22 3303
+3305 :s 3304
+3306 3305 :i
+3307 337 3306
+3308 3274 3307
+3309 fix 3308
+equal_const 3309
 file 25
-3314 let self_apply
-3315 129 wait
-3316 2958 3315
-3317 3314 3316
-fix__naive 3317
+3310 let self_apply
+3311 129 wait
+3312 2958 3311
+3313 3310 3312
+fix__naive 3313
 none △
-3318 :b 1288
-3319 2908 899
-3320 :c 3319
-3321 3318 3320
-Size._size_body:1 3321
-3322 320 Size._size_body:1
-3323 19 3322
-size 3323
-3324 self_apply Size._size_body:1
-3325 19 3324
-size__fastest 3325
-3326 :b 409
-3327 :b 3326
-3328 2580 944
-3329 3327 3328
-3330 fix 3329
-3331 19 3330
-size__smallest 3331
+3314 :b 1288
+3315 2908 899
+3316 :c 3315
+3317 3314 3316
+Size._size_body:1 3317
+3318 320 Size._size_body:1
+3319 19 3318
+size 3319
+3320 self_apply Size._size_body:1
+3321 19 3320
+size__fastest 3321
+3322 :b 409
+3323 :b 3322
+3324 2580 944
+3325 3323 3324
+3326 fix 3325
+3327 19 3326
+size__smallest 3327
 some △
-stage 3027
+stage 3025
