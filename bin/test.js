@@ -79,7 +79,7 @@ check('fingerprints count code lines, not prose', () => {
   assert.equal(fingerprint('a = △\n\n# a comment\nb = a\n  c\n'), fingerprint('a = △\nb = a\n  c\n'));
 });
 
-const compiler = resolve(__dirname, '../compiler/compile_file.dag');
+const compiler = resolve(__dirname, '../compiler/compile_file.dagz');
 const prelude = resolve(__dirname, '../compiler/prelude.dag');
 
 check('emit is the prelude, then the file, ending on its value', () => {

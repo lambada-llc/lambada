@@ -55,7 +55,7 @@ $ ./lambada.js <command> [options]
 | `--library <dir>` | A directory of sources `build` builds against, its names qualified under it as its own build would. Repeat it for several. |
 | `--out <name>` | The directory beside each source that its tests' files go to. Defaults to `out`. Machine-owned: a file there that no test wrote is removed, and a source there is refused. |
 | `--jobs <n>` | Compile this many sources, or evaluate this many tests, at once, each in a thread with a reducer of its own. Defaults to one per core, as far as 3 GB each goes: a reducer peaks at about 1.1 GB under the runner's default collection threshold. |
-| `--compiler <file>` | The compiler to use, as a `.dag`: a function from a whole source's text to its DAG, like `compile_file`. Defaults to the one shipped in [`compiler/`](../compiler/). |
+| `--compiler <file>` | The compiler to use, as a `.dagz` (`dag.js compress` writes one from a `.dag`): a function from a whole source's text to its DAG, like `compile_file`. Defaults to the one shipped in [`compiler/`](../compiler/). |
 | `--prelude <file>` | The combinator definitions compiled code refers to, as `.dag` lines, put at the top of each module. They belong to the compiler that emits those references, so a project passing its own `compiler` passes its prelude too. Defaults to the one shipped beside it. |
 | `--tree-calculus <path>` | A [tree-calculus](https://github.com/lambada-llc/tree-calculus) checkout to use, instead of the runtime shipped in [`tree-calculus/`](tree-calculus/). Also settable as `$LAMBADA_TREE_CALCULUS`. |
 | `--eval`, `-e <source>` | For `repl`: evaluate this and exit, instead of reading input. Repeat it for several, in order. |

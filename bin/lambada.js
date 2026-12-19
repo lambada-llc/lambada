@@ -13,7 +13,7 @@ const { availableParallelism, totalmem } = require('os');
 const { resolve } = require('path');
 const { load } = require('./runtime.js');
 
-const COMPILER = resolve(__dirname, '../compiler/compile_file.dag');
+const COMPILER = resolve(__dirname, '../compiler/compile_file.dagz');
 const PRELUDE = resolve(__dirname, '../compiler/prelude.dag');
 
 // A reducer per thread, each granted 3 GB: one peaks at about 1.1 GB under the
@@ -73,7 +73,7 @@ Options:
   --jobs <n>            Compile this many sources, or evaluate this many tests,
                         at once, each in a thread with a reducer of its own.
                         Defaults to one per core, as far as 3 GB each goes.
-  --compiler <file>     The compiler to use, as a .dag: a function from a
+  --compiler <file>     The compiler to use, as a .dagz: a function from a
                         whole source's text to its DAG. Defaults to the one
                         shipped in compiler/.
   --prelude <file>      The combinator definitions compiled code refers to,

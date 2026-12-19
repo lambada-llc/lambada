@@ -27,6 +27,7 @@ const { readFileSync } = require('fs');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const { is_lamb_file, physical_lines } = require('./project.js');
 const { describe_file, fork, halves } = require('./result.js');
+const { program } = require('./compile.js');
 
 // As in compile.js: a bare expression's value is named after the code line its
 // statement ends on, and a statement that did not compile is recorded the same way.
@@ -60,7 +61,7 @@ function session_evaluator({ runtime, environment: paths, compiler, prelude: pre
   const texts = paths.map(name => ({ name, text: readFileSync(name, 'utf8') }));
   const library = texts.length === 1 ? texts[0].text : link(texts);
   const get = environment(evaluator, library, { origin: paths.join(' + ') || 'environment' });
-  const compile_file = runtime.transformer(evaluator, readFileSync(compiler, 'utf8'));
+  const compile_file = runtime.transformer(evaluator, program(runtime, compiler));
   const prelude = readFileSync(prelude_path, 'utf8');
 
   const defined = new Set([LEAF, ...bound(library)]);

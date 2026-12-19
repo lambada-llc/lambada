@@ -10,7 +10,7 @@
 // on the first statement where they differ, in its text or in the code line it
 // ends on, which is what an expect test is named and placed by.
 //
-// The compiler's side is `compiler/statements.dag`, exported by the build that
+// The compiler's side is `compiler/statements.dagz`, exported by the build that
 // owns the compiler, evaluated by the editor's own vendored evaluator. Code
 // lines are counted by the build tool's `physical_lines`. The editor's side is
 // `split`, imported as TypeScript — Node 22.18+ strips the types itself.
@@ -28,7 +28,10 @@ import { split } from '../src/split.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
-const { is_lamb_file, physical_lines } = createRequire(import.meta.url)('../../bin/project.js');
+const require = createRequire(import.meta.url);
+const { is_lamb_file, physical_lines } = require('../../bin/project.js');
+const { program } = require('../../bin/compile.js');
+const runtime = require('../../bin/runtime.js').load();
 
 const EDGES = {
   'comments, blanks and continuations': 'a = 1\n\n# prose\n  b\nc\n\td\n  # not prose\ne = f\n',
@@ -85,7 +88,7 @@ function sources(paths) {
 }
 
 const machine = makeMachine();
-const statements = machine.ofDag(readFileSync(join(repo, 'compiler/statements.dag'), 'utf8'));
+const statements = machine.ofDag(program(runtime, join(repo, 'compiler/statements.dagz')));
 const args = process.argv.slice(2);
 const cases = [
   ...Object.entries(EDGES).map(([name, text]) => [`edge case: ${name}`, text]),
