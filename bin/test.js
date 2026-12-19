@@ -15,7 +15,7 @@ const {
   is_lamb_file, lamb_base, lamb_source_path, sources,
   namespace, test_symbol, parse_test_symbol, fingerprint,
 } = require('./project.js');
-const { compile, emit } = require('./compile.js');
+const { compile, emit, toolchain: toolchain_of } = require('./compile.js');
 const { expect_test } = require('./expect-test.js');
 const { build } = require('./build.js');
 const { load } = require('./runtime.js');
@@ -79,19 +79,19 @@ check('fingerprints count code lines, not prose', () => {
   assert.equal(fingerprint('a = △\n\n# a comment\nb = a\n  c\n'), fingerprint('a = △\nb = a\n  c\n'));
 });
 
-const compiler = resolve(__dirname, '../compiler/compile_file.dagz');
-const prelude = resolve(__dirname, '../compiler/prelude.dag');
+const toolchain = resolve(__dirname, '../compiler/toolchain.dagz');
 
 check('emit is the prelude, then the file, ending on its value', () => {
-  const out = emit({ runtime: load(), compiler, prelude, source: 'x = △\n\n# prose\nx\n' });
-  const prelude_text = readFileSync(prelude, 'utf8');
+  const runtime = load();
+  const out = emit({ runtime, toolchain, source: 'x = △\n\n# prose\nx\n' });
+  const prelude_text = toolchain_of(runtime, toolchain).text('prelude');
   assert.ok(out.startsWith(prelude_text), 'the prelude comes first');
   assert.strictEqual(out.slice(prelude_text.length), 'x △\n:line.2 x\n:line.2\n',
     'then the file, its bare expression named after the code line it ends on');
 });
 
 check('a statement that does not compile is named by its line', () => {
-  assert.throws(() => emit({ runtime: load(), compiler, prelude, source: 'x = △\n\n)\ny = x\n', where: 'f.lamb' }),
+  assert.throws(() => emit({ runtime: load(), toolchain, source: 'x = △\n\n)\ny = x\n', where: 'f.lamb' }),
     /^Error: f\.lamb:3: the statement ending here does not compile$/);
 });
 
@@ -105,7 +105,7 @@ check('the playground snippets need nothing but △ and the snippets before them
   for (const name of ['intro', 'basics', 'nat-arithmetic', 'nat-stringify']) {
     const where = `examples/snippets/${name}.lamb`;
     const source = readFileSync(resolve(__dirname, '..', where), 'utf8');
-    const { exports, imports } = runtime.interface_of(emit({ runtime, compiler, prelude, source, where }));
+    const { exports, imports } = runtime.interface_of(emit({ runtime, toolchain, source, where }));
     const missing = imports.filter(symbol => !defined.has(symbol));
     assert.deepEqual(missing, [], `${where} uses ${missing.join(', ')}, which nothing before it defines`);
     exports.forEach(symbol => defined.add(symbol));
@@ -120,7 +120,7 @@ check('a deleted test takes its result along, files included, and a file written
     writeFileSync(source, text);
     await compile({
       runtime, root, cwd: root,
-      compiler, prelude,
+      toolchain,
     });
     const bundle = join(root, 'bundle.dag');
     const module = join(root, '.a.dag');
@@ -153,7 +153,7 @@ check('a bundle that is linked but not canonicalized is refused, not read as tes
   const root = mkdtempSync(join(tmpdir(), 'lambada-test-'));
   try {
     writeFileSync(join(root, 'a.lamb'), 'x = △\nx\n# = △\n');
-    await compile({ runtime, root, cwd: root, compiler, prelude });
+    await compile({ runtime, root, cwd: root, toolchain });
     const bundle = join(root, 'bundle.dag');
     writeFileSync(bundle, runtime.link([{ name: 'a', text: readFileSync(join(root, '.a.dag'), 'utf8') }]));
     await assert.rejects(expect_test({ runtime, root, bundle_path: bundle }), /not canonicalized/);
@@ -168,7 +168,7 @@ check('files of one namespace keep their private names apart', async () => {
     mkdirSync(join(dir, 'src/n'), { recursive: true });
     writeFileSync(join(dir, 'src/n/a.lamb'), '_h = "a"\nx = _h\n');
     writeFileSync(join(dir, 'src/n/b.lamb'), '_h = "b"\ny = _h\nN.x\ny\n');
-    await build({ runtime, root: join(dir, 'src'), compiler, prelude, cwd: dir, jobs: 1 });
+    await build({ runtime, root: join(dir, 'src'), toolchain, cwd: dir, jobs: 1 });
     assert.strictEqual(readFileSync(join(dir, 'src/n/b.lamb'), 'utf8'),
       '_h = "b"\ny = _h\nN.x\n# = a\ny\n# = b\n');
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -185,7 +185,7 @@ check('build links a library under its own names, and leaves its tests alone', a
     writeFileSync(join(dir, 'src/b/b.lamb'), 'Pair.first "hi" "no"\n');
     await build({
       runtime, root: join(dir, 'src'), libraries: [join(dir, 'lib')],
-      compiler, prelude, cwd: dir, jobs: 1,
+      toolchain, cwd: dir, jobs: 1,
     });
     assert.strictEqual(readFileSync(join(dir, 'src/b/b.lamb'), 'utf8'), 'Pair.first "hi" "no"\n# = hi\n');
     assert.strictEqual(readFileSync(join(dir, 'lib/pair/pair.lamb'), 'utf8'), library);
@@ -199,7 +199,7 @@ function repl_environment(runtime) {
   const dir = mkdtempSync(join(tmpdir(), 'lambada-test-'));
   mkdirSync(join(dir, 'lib/pair'), { recursive: true });
   writeFileSync(join(dir, 'lib/pair/pair.lamb'), 'first = \\x \\_ x\nsecond = \\_ \\y y\n');
-  return compile({ runtime, root: join(dir, 'lib'), compiler, prelude, cwd: dir, jobs: 1 }).then(() => {
+  return compile({ runtime, root: join(dir, 'lib'), toolchain, cwd: dir, jobs: 1 }).then(() => {
     const module = join(dir, 'lib/pair/.pair.dag');
     writeFileSync(join(dir, 'env.dag'), runtime.link([{ name: module, text: readFileSync(module, 'utf8') }]));
     return { dir, env: join(dir, 'env.dag') };
@@ -210,7 +210,7 @@ check('repl: definitions persist, and only the input\'s own expressions are show
   const runtime = load();
   const { dir, env } = await repl_environment(runtime);
   try {
-    const repl = session_evaluator({ runtime, environment: [env], compiler, prelude });
+    const repl = session_evaluator({ runtime, environment: [env], toolchain });
     const first = repl.prepare('', { source: 'pick = Pair.first\npick "old" "x"\n' });
     assert.deepEqual(first.expressions.map(e => e.line), [2]);
     const shown = repl.prepare(first.dag, { source: '_to_string = \\s s\npick "ab" "c"\nPair.second "x" "yz"\n' }).expressions;
@@ -224,7 +224,7 @@ check('repl: a name nothing defines is reported before anything runs', async () 
   const runtime = load();
   const { dir, env } = await repl_environment(runtime);
   try {
-    const repl = session_evaluator({ runtime, environment: [env], compiler, prelude });
+    const repl = session_evaluator({ runtime, environment: [env], toolchain });
     assert.throws(() => repl.prepare('', { source: 'Pair.third 1 2\n' }), e => e instanceof InputError && /not defined: Pair\.third$/.test(e.message));
     assert.throws(() => repl.prepare('', { dag: 'x Pair.third\n' }), /not defined: Pair\.third$/, 'in a DAG step too');
     const { dag } = repl.prepare('', { source: 'a = △\nb = a\n' });
@@ -236,7 +236,7 @@ check('repl: a DAG is a step like any other: in scope after it, hiding what came
   const runtime = load();
   const { dir, env } = await repl_environment(runtime);
   try {
-    const repl = session_evaluator({ runtime, environment: [env], compiler, prelude });
+    const repl = session_evaluator({ runtime, environment: [env], toolchain });
     const term = (session, source) => repl.show(repl.prepare(session, { source }).expressions[0], 'term');
     let session = '';
     for (const step of [{ source: 'f = Pair.first\ng = f\n' }, { dag: repl.prepare('', { source: 'f = Pair.second\n' }).dag }])
@@ -250,7 +250,7 @@ check('repl: an input is unfinished when its last statement does not compile', a
   const runtime = load();
   const { dir, env } = await repl_environment(runtime);
   try {
-    const repl = session_evaluator({ runtime, environment: [env], compiler, prelude });
+    const repl = session_evaluator({ runtime, environment: [env], toolchain });
     assert.throws(() => repl.prepare('', { source: 'f = \\x\n' }), e => e.unfinished === true);
     assert.deepEqual(repl.prepare('', { source: 'f = \\x\n  x\nf 1\n' }).expressions.map(e => e.line), [3], 'an indented line continues it');
     assert.throws(() => repl.prepare('', { source: 'x = (\ny = 2\n' }), e => e.unfinished === false, 'no line after can mend an earlier statement');
@@ -261,7 +261,7 @@ check('repl: a result is shown in the format asked for, or as a term when it is 
   const runtime = load();
   const { dir, env } = await repl_environment(runtime);
   try {
-    const repl = session_evaluator({ runtime, environment: [env], compiler, prelude });
+    const repl = session_evaluator({ runtime, environment: [env], toolchain });
     const [number, text] = repl.prepare('', { source: 'Pair.first 6 0\nPair.second 0 "hi"\n' }).expressions;
     assert.strictEqual(repl.show(number, 'nat'), '6');
     assert.strictEqual(repl.show(text, 'string'), 'hi');

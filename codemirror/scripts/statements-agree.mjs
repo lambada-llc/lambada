@@ -10,7 +10,7 @@
 // on the first statement where they differ, in its text or in the code line it
 // ends on, which is what an expect test is named and placed by.
 //
-// The compiler's side is `compiler/statements.dagz`, exported by the build that
+// The compiler's side is the `statements` of `compiler/toolchain.dagz`, exported by the build that
 // owns the compiler, evaluated by the editor's own vendored evaluator. Code
 // lines are counted by the build tool's `physical_lines`. The editor's side is
 // `split`, imported as TypeScript — Node 22.18+ strips the types itself.
@@ -30,7 +30,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
 const require = createRequire(import.meta.url);
 const { is_lamb_file, physical_lines } = require('../../bin/project.js');
-const { program } = require('../../bin/compile.js');
+const { toolchain } = require('../../bin/compile.js');
 const runtime = require('../../bin/runtime.js').load();
 
 const EDGES = {
@@ -88,7 +88,8 @@ function sources(paths) {
 }
 
 const machine = makeMachine();
-const statements = machine.ofDag(program(runtime, join(repo, 'compiler/statements.dagz')));
+const statements = machine.apply(
+  machine.ofDag(toolchain(runtime, join(repo, 'compiler/toolchain.dagz')).program), machine.ofString('statements'));
 const args = process.argv.slice(2);
 const cases = [
   ...Object.entries(EDGES).map(([name, text]) => [`edge case: ${name}`, text]),

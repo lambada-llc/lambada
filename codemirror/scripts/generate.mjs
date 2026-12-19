@@ -7,15 +7,13 @@
 
 import { buildSync } from 'esbuild';
 import { createRequire } from 'module';
-import { mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = resolve(here, '../src');
 const out = resolve(src, 'generated');
-
-const read = (p) => readFileSync(p, 'utf8');
 
 // Bundled rather than concatenated, so the worker can be an ordinary module
 // that imports what it uses and is typechecked like everything else. What comes
@@ -39,13 +37,19 @@ if (/^\s*(import|export)\s/m.test(worker)) {
 // with source positions; the editor resolves names by scope instead
 // (symbols.ts) and has no use for them, so it does not pay for them — a host
 // that wants positions passes compile_to_dag_with_spans via `compiler`.
+//
+// The toolchain ships every piece as one tree, `main` in its DAG, so this one is
+// picked out the way LambAda would: the DAG of `main "compile_to_dag"`, compiled
+// and put after the toolchain's own lines, which a DAG's later lines may refer to.
 const require = createRequire(import.meta.url);
-const { program } = require('../../bin/compile.js');
-const compiler = program(require('../../bin/runtime.js').load(), resolve(here, '../../compiler/compile_to_dag.dagz'));
+const { toolchain } = require('../../bin/compile.js');
+const tools = toolchain(require('../../bin/runtime.js').load(), resolve(here, '../../compiler/toolchain.dagz'));
 // What a compiled chunk refers to and does not define. It goes in front of
 // anything evaluated, which is what the compiler used to write into every
 // chunk itself.
-const prelude = read(resolve(here, '../../compiler/prelude.dag'));
+const prelude = tools.text('prelude');
+const compiler = tools.program.replace(/\nmain\n$/, '\n') + prelude +
+  tools.transformer('compile_to_dag')('compiler = main "compile_to_dag"\n') + 'compiler\n';
 
 mkdirSync(out, { recursive: true });
 writeFileSync(

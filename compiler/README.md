@@ -1,22 +1,26 @@
 ## Source
 
-`compile.dagz`, `compile_file.dagz`, `compile_to_dag.dagz`, `compile_to_dag_with_spans.dagz` and `statements.dagz` are built from [`src/lambada/compiler.lamb`](https://github.com/lambada-llc/arboretum/blob/main/src/lambada/compiler.lamb)
-by [arboretum's build](https://github.com/lambada-llc/arboretum/blob/main/build.sh), which extracts them
-from the library it just compiled and writes them here, compressed as
+`toolchain.dagz` is built from [`src/lambada/toolchain.lamb`](https://github.com/lambada-llc/arboretum/blob/main/src/lambada/toolchain.lamb)
+by [arboretum's build](https://github.com/lambada-llc/arboretum/blob/main/build.sh), which extracts it
+from the library it just compiled and writes it here, compressed as
 [dagz](https://github.com/lambada-llc/tree-calculus/tree/main/conventions#compressed-dags-dagz):
-about 2.7 kB each rather than 70 kB of DAG text. Names are not kept; each file
-is just its program. `dag.js dagz compile_file.dagz` gives the DAG back.
+3.5 kB rather than 55 kB of DAG text. It is one tree, a record in LambAda's
+sense: applied to a name, it is the piece by that name, and △ for a name it does
+not have. The pieces are `compile`, `compile_file`, `compile_to_dag`,
+`compile_to_dag_with_spans` and `statements`, all functions of a source's text,
+and `prelude`, which is text. A caller picks one by applying the tree to its
+name: `-string compile_file` in front of a source runs that compiler. `dag.js dagz toolchain.dagz` gives the DAG back.
 
-The same build writes the tree calculus runtime they were built and probed
-with to [`bin/tree-calculus/`](../bin/tree-calculus/), which is what runs them
+The same build writes the tree calculus runtime it was built and probed
+with to [`bin/tree-calculus/`](../bin/tree-calculus/), which is what runs it
 when no checkout is given.
 
 `compile` compiles one expression straight to the tree it denotes, prelude
-included, so it is the one file that needs nothing but the tree calculus
+included, so it needs nothing but the tree calculus
 runtime's [`main.js`](https://github.com/lambada-llc/tree-calculus/tree/main/bin):
 
 ``` bash
-./main.js -dagz -file compile.dagz -string '\x \y x' -nat 42 -nat 1337   # 42
+./main.js -dagz -file toolchain.dagz -string compile -string '\x \y x' -nat 42 -nat 1337   # 42
 ```
 
 `compile_file` compiles a whole source: it splits it into statements by
