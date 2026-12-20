@@ -1,1255 +1,1387 @@
 1 △ △
 2 1 △
 3 △ 2
-4 △ 3
-5 4 △
-6 1 5
-7 △ 6
-8 △ 7
-9 8 1
-:b 9
-10 1 1
-11 △ 10
-12 △ 11
-13 12 5
-14 8 13
+4 △ 1
+5 △ 4
+6 5 △
+7 1 6
+8 3 7
+9 △ 8
+10 9 △
+Bool.and 10
+11 △ 3
+12 11 △
+13 1 12
+14 △ 13
 15 △ 14
-16 △ 15
-17 16 10
-:c 17
-18 :c :c
+16 15 1
+:b 16
+17 1 1
+18 △ 17
+19 △ 18
+20 19 12
+21 15 20
+22 △ 21
+23 △ 22
+24 23 17
+:c 24
+25 :c :c
 _ △
-19 18 △
-20 :b 19
+26 25 △
+27 :b 26
 :k 1
-21 18 :k
-22 :b :b
-23 :b △
-24 :b 23
-25 24 △
-triage 25
-26 22 triage
-27 21 26
-28 20 27
-Bool.match_ft 28
-Bool.match Bool.match_ft
-Bool.false △
-29 Bool.match 2
-30 △ 1
+28 25 :k
+29 :b :b
+30 1 11
 31 △ 30
-32 31 △
-:i 32
+32 △ 31
+33 32 △
+triage 33
+34 29 triage
+35 28 34
+36 27 35
+Bool.match_ft 36
+Bool.match Bool.match_ft
+37 4 2
+38 △ 37
+39 38 △
+Bool.not 39
+40 Bool.match Bool.not
+:i 6
 id :i
-33 29 id
-Bool.and 33
-Bool.true 1
-34 Bool.match Bool.true
-35 34 △
-Bool.not 35
-36 Bool.match Bool.not
-37 36 id
-Bool.equal 37
-38 :b :c
-39 :c △
-40 :b 39
-41 40 1
-42 24 41
-43 20 42
-44 38 43
-45 :c 44
-Bool.if 45
-46 :c triage
-47 :b 46
-48 47 :k
-49 20 48
-Bool.match_tf 49
-50 Bool.match id
-51 50 10
-Bool.or 51
-:t △
-:ct 30
-52 :ct △
-53 :ct 52
-54 :ct 53
-55 :k 54
-56 :ct 55
-57 :k 56
-58 :k 57
+41 40 id
+Bool.equal 41
+Bool.false △
+42 :b :c
+43 :b △
+44 :b 43
+45 :c △
+46 :b 45
+47 46 1
+48 44 47
+49 27 48
+50 42 49
+51 :c 50
+Bool.if 51
+52 :c triage
+53 :b 52
+54 53 :k
+55 27 54
+Bool.match_tf 55
+56 △ 6
+57 1 17
+58 56 57
 59 △ 58
-60 :k 55
-61 :ct 60
-62 :k 61
-63 △ 62
-64 :ct 57
-65 △ 64
-66 :k 53
-67 :k 66
-68 :ct 67
-69 :k 68
-70 :ct 69
-71 △ 70
-72 71 △
-73 65 72
-74 63 73
-75 59 74
-76 Bool.match_tf 75
-77 :ct 68
-78 :k 77
-79 △ 78
-80 :k 67
-81 :k 80
-82 :ct 81
+60 59 △
+Bool.or 60
+61 4 △
+62 4 61
+63 1 62
+64 1 63
+65 4 64
+66 4 65
+67 1 66
+68 △ 67
+69 1 64
+70 1 69
+71 4 70
+72 △ 71
+73 4 63
+74 4 73
+75 1 74
+76 1 75
+77 △ 76
+78 4 62
+79 1 78
+80 1 79
+81 4 80
+82 4 81
 83 △ 82
-84 :ct 66
-85 :ct 84
-86 :k 85
-87 :k 86
-88 △ 87
-89 :ct 61
-90 △ 89
-91 90 72
-92 88 91
-93 83 92
-94 79 93
-95 76 94
-Bool.to_string 95
-Bool.to_source Bool.to_string
-96 50 Bool.not
-Bool.xor 96
-97 18 :i
-98 :b 97
-:s 5
-99 :b :s
-100 :b 99
-false △
-101 :k 2
-102 Bool.match 101
-103 102 id
-104 :b 103
-105 38 104
-106 100 105
-107 98 106
-Fn.p_and 107
-108 :b Bool.not
-Fn.p_not 108
-true Bool.true
-109 :k 10
-110 50 109
+84 1 65
+85 4 84
+86 △ 85
+87 86 △
+88 83 87
+89 77 88
+90 72 89
+91 68 90
+92 △ 91
+93 4 79
+94 1 93
+95 1 94
+96 △ 95
+97 1 81
+98 △ 97
+99 4 94
+100 △ 99
+101 100 87
+102 98 101
+103 96 102
+104 1 103
+105 92 104
+106 △ 105
+107 106 △
+Bool.to_source 107
+Bool.to_string 107
+Bool.true 1
+108 Bool.match id
+109 108 Bool.not
+Bool.xor 109
+110 25 :i
 111 :b 110
-112 38 111
-113 100 112
-114 98 113
-Fn.p_or 114
+:s 12
+112 :b :s
+113 :b 112
+false △
+114 :k 2
+115 Bool.match 114
+116 115 id
+117 :b 116
+118 42 117
+119 113 118
+120 111 119
+Fn.p_and 120
+121 :b Bool.not
+Fn.p_not 121
+true Bool.true
+122 108 57
+123 :b 122
+124 42 123
+125 113 124
+126 111 125
+Fn.p_or 126
 compose :b
-115 18 compose
-116 :b 38
-117 :c :i
-let 117
-const :k
-118 triage △
-119 118 △
-120 :s :i
-121 120 △
-122 119 121
-123 const 122
-124 let 123
-125 23 △
-126 22 125
-127 :s 126
-128 :c compose
-129 :b 128
-130 129 125
-131 24 130
-132 127 131
-133 124 132
-fix 133
-134 :b fix
-135 :b 134
-136 19 triage
-List.match 136
-137 22 List.match
-138 :c 137
-139 :b 138
-140 38 22
-141 139 140
-142 135 141
-List.foldr__common 142
+127 25 compose
+128 :b 42
+129 △ 56
+130 129 △
+131 3 130
+132 1 131
+133 △ 132
+134 △ 133
+135 1 134
+136 △ 135
+137 △ 136
+138 △ 16
+139 △ 138
+140 139 135
+141 11 140
+142 137 141
+fix 142
+143 :b fix
+144 :b 143
+145 26 triage
+List.match 145
+146 29 List.match
+147 :c 146
+148 :b 147
+149 42 29
+150 148 149
+151 144 150
+List.foldr__common 151
 List.foldr__fastest List.foldr__common
 List.foldr List.foldr__fastest
-143 :b List.foldr
-144 :b 143
-145 :b 22
-146 :b 145
-147 :b 50
-148 146 147
-149 116 148
-150 38 149
-151 :s 150
-152 97 :s
-153 151 152
-154 144 153
-155 38 154
-156 116 155
-157 38 156
-158 :c 157
-Fn.pow_fast 158
-159 115 Fn.pow_fast
-160 97 159
-Fn.pow 160
-161 20 triage
-Snat.match 161
-162 :s Snat.match
-163 :b 162
-164 :b 163
-165 116 :c
-166 145 165
-167 99 166
-168 97 167
-169 164 168
-170 116 169
-171 38 170
-172 fix 171
-Fn.pow_snat 172
-173 :b Bool.and
-174 143 173
-175 21 174
-List.all 175
-176 :b Bool.or
-177 143 176
-178 19 177
-List.any 178
-179 List.match △
-180 :b 179
-181 :b 180
-182 :b 24
-183 120 :i
-self_apply 183
-184 :b 30
-185 :b 184
-186 185 183
-187 Bool.match 186
-188 :b 1
+152 :b List.foldr
+153 :b 152
+154 :b 29
+155 :b 154
+156 :b 108
+157 155 156
+158 128 157
+159 42 158
+160 :s 159
+161 110 :s
+162 160 161
+163 153 162
+164 42 163
+165 128 164
+166 42 165
+167 :c 166
+Fn.pow_fast 167
+168 127 Fn.pow_fast
+169 110 168
+Fn.pow 169
+170 27 triage
+Snat.match 170
+171 :s Snat.match
+172 :b 171
+173 :b 172
+174 128 :c
+175 154 174
+176 112 175
+177 110 176
+178 173 177
+179 128 178
+180 42 179
+181 fix 180
+Fn.pow_snat 181
+182 :b Bool.and
+183 152 182
+184 28 183
+List.all 184
+185 :b Bool.or
+186 152 185
+187 26 186
+List.any 187
+:t △
+188 List.match △
 189 :b 188
-190 189 △
-191 179 190
-192 :k 191
-193 187 192
-194 :c 193
-195 180 194
-Nat.pred_body 195
-196 self_apply Nat.pred_body
-Nat.pred__fastest 196
-Nat.pred Nat.pred__fastest
-197 :b Nat.pred
-198 :b 197
-199 198 △
-200 18 199
-201 22 :b
-202 200 201
-203 18 202
-204 203 137
-Nat.match 204
-205 Nat.match 2
-206 :b 205
-207 22 △
-208 :c 207
-209 :b 208
-210 181 209
-211 206 210
-212 fix 211
-List.take 212
-213 22 List.take
-214 22 213
-215 19 214
-216 182 215
-217 100 216
-218 99 217
-219 22 218
-220 :s 219
-221 :c 201
-222 :b 221
-223 Nat.match id
-224 :b 223
-225 181 188
-226 224 225
-227 fix 226
-List.drop 227
-228 22 List.drop
-229 22 228
-230 19 229
-231 222 230
-232 220 231
-233 181 232
-234 134 233
-List.chunk 234
-235 18 208
-236 235 137
-237 134 236
-238 :c 237
-List.concat__common 238
+190 :b 189
+191 :b 44
+192 1 4
+193 △ 192
+194 △ 193
+195 1 194
+196 △ 195
+197 △ 196
+198 129 6
+199 197 198
+200 △ 199
+201 1 19
+202 △ 201
+203 △ 202
+204 203 △
+205 3 204
+206 1 205
+207 1 206
+208 200 207
+209 △ 208
+210 209 △
+211 △ 210
+212 △ 211
+213 1 3
+214 △ 213
+215 △ 214
+216 1 212
+217 △ 216
+218 △ 217
+219 218 1
+220 215 219
+221 1 220
+222 212 221
+223 3 222
+Nat.pred 223
+224 :b Nat.pred
+225 :b 224
+226 225 △
+227 25 226
+228 29 :b
+229 227 228
+230 25 229
+231 230 146
+Nat.match 231
+232 Nat.match 2
+233 :b 232
+234 29 △
+235 :c 234
+236 :b 235
+237 190 236
+238 233 237
+239 fix 238
+List.take 239
+240 29 List.take
+241 29 240
+242 26 241
+243 191 242
+244 113 243
+245 112 244
+246 29 245
+247 :s 246
+248 :c 228
+249 :b 248
+250 Nat.match id
+251 :b 250
+252 :b :k
+253 190 252
+254 251 253
+255 fix 254
+List.drop 255
+256 29 List.drop
+257 29 256
+258 26 257
+259 249 258
+260 247 259
+261 190 260
+262 143 261
+List.chunk 262
+263 25 235
+264 263 146
+265 143 264
+266 :c 265
+List.concat__common 266
 List.concat__fastest List.concat__common
 List.concat List.concat__fastest
 List.concat__smallest List.concat__common
-239 List.foldr List.concat
-240 239 △
-List.concat_list 240
-241 :b List.concat
-242 143 241
-243 19 242
-List.concat_map 243
+267 List.foldr List.concat
+268 267 △
+List.concat_list 268
+269 :b List.concat
+270 152 269
+271 26 270
+List.concat_map 271
 List.cons △
-Pair.match 119
-244 :k :i
-245 Pair.match 244
-Pair.snd 245
-246 :b Pair.snd
-247 :b 246
+Pair.snd 8
+272 :b Pair.snd
+273 :b 272
 Pair.create △
-248 List.match 2
-249 :b 248
-250 :b 249
-251 :b Bool.match
-252 251 190
-253 :s 252
-254 :b 253
-255 :b Pair.match
-256 255 25
-257 22 256
-258 :c 257
-259 254 258
-260 99 259
-261 :c 260
-262 250 261
-263 134 262
-List.span 263
-264 247 List.span
-List.drop_while 264
-265 :b List.concat_list
-266 :b 265
-267 :b 266
-268 :b 267
-269 :b 268
-270 19 △
-271 18 270
-272 145 23
-273 38 272
-274 181 273
-275 134 274
-List.map__common 275
+274 List.match 2
+275 :b 274
+276 :b 275
+277 :b Bool.match
+278 :b 252
+279 278 △
+280 277 279
+281 :s 280
+282 :b 281
+Pair.match 3
+283 :b Pair.match
+284 44 △
+285 283 284
+286 29 285
+287 :c 286
+288 282 287
+289 112 288
+290 :c 289
+291 276 290
+292 143 291
+List.span 292
+293 273 List.span
+List.drop_while 293
+294 :b List.concat_list
+295 :b 294
+296 :b 295
+297 :b 296
+298 :b 297
+299 26 △
+300 25 299
+301 154 43
+302 42 301
+303 190 302
+304 143 303
+List.map__common 304
 List.map__fastest List.map__common
 List.map List.map__fastest
-276 18 List.map
-277 22 207
-278 19 277
-279 143 278
-280 19 279
-281 209 280
-282 180 281
-List.intersperse 282
-283 266 List.intersperse
-List.join 283
-284 22 List.join
-285 22 284
-286 276 285
-287 182 286
-288 116 287
-289 38 288
-290 22 289
-291 271 290
-292 18 291
-293 22 277
-294 22 293
-295 292 294
-296 269 295
-List.enclose 296
-297 triage id
-298 :b 297
-299 188 △
-300 298 299
-301 19 300
-302 :s 301
-303 143 302
-304 19 303
-List.filter 304
-305 297 △
-306 305 △
-307 :b 306
-308 143 307
-309 19 308
-List.filter_map 309
-310 :s List.match
-311 :b 310
-312 :b 311
-313 312 221
-314 134 313
-List.foldl__common 314
+305 25 List.map
+306 29 234
+307 26 306
+308 152 307
+309 26 308
+310 236 309
+311 189 310
+List.intersperse 311
+312 295 List.intersperse
+List.join 312
+313 29 List.join
+314 29 313
+315 305 314
+316 191 315
+317 128 316
+318 42 317
+319 29 318
+320 300 319
+321 25 320
+322 29 306
+323 29 322
+324 321 323
+325 298 324
+List.enclose 325
+326 triage id
+327 :b 326
+328 252 △
+329 327 328
+330 26 329
+331 :s 330
+332 152 331
+333 26 332
+List.filter 333
+334 326 △
+335 334 △
+336 :b 335
+337 152 336
+338 26 337
+List.filter_map 338
+339 :s List.match
+340 :b 339
+341 :b 340
+342 341 248
+343 143 342
+List.foldl__common 343
 List.foldl__fastest List.foldl__common
 List.foldl List.foldl__fastest
 List.foldl__smallest List.foldl__common
 List.foldr__smallest List.foldr__common
+344 19 △
+345 3 344
+List.head 345
+346 28 List.match
+List.head_or 346
 Option.none △
+347 :b 190
+348 43 △
+349 29 348
+350 28 349
+351 42 350
+wait 351
+self_apply 198
+352 wait self_apply
+353 triage true
+354 353 2
+355 354 114
+356 :k 355
+357 triage 356
+358 25 114
+359 :b 358
+360 triage △
+361 :b 360
+362 :b 361
+363 :s :i
+364 363 :i
+365 :c 364
+366 362 365
+367 359 366
+368 357 367
+369 360 2
+370 :b 369
+371 :b 370
+372 :b 371
+373 25 365
+374 :b 182
+375 :b 374
+376 375 365
+377 155 376
+378 128 377
+379 112 378
+380 29 379
+381 373 380
+382 372 381
+383 368 382
+384 :c 383
+Equal_base._equal_body:1 384
+385 352 Equal_base._equal_body:1
+equal 385
+386 :c equal
+387 25 386
+388 :b 128
 Option.some △
-315 179 299
-List.head 315
-316 21 List.match
-List.head_or 316
-317 :b 181
-318 21 126
-319 38 318
-wait 319
-320 wait self_apply
-321 triage true
-322 321 2
-323 322 101
-324 :k 323
-325 triage 324
-326 18 101
-327 :b 326
-328 :b 118
-329 :b 328
-330 :c 183
-331 329 330
-332 327 331
-333 325 332
-334 118 2
-335 :b 334
-336 :b 335
-337 :b 336
-338 18 330
-339 :b 173
-340 :b 339
-341 340 330
-342 146 341
-343 116 342
-344 99 343
-345 22 344
-346 338 345
-347 337 346
-348 333 347
-349 :c 348
-equal_body 349
-350 320 equal_body
-equal 350
-351 :c equal
-352 18 351
-353 :b 116
-354 :b 251
-355 :b 354
-356 :b 355
-357 List.match 52
-358 :b 357
-359 :k 30
-360 Bool.match 359
-361 189 183
-362 360 361
-363 :c 362
-364 358 363
-Nat.succ_body 364
-365 self_apply Nat.succ_body
-Nat.succ__fastest 365
-Nat.succ Nat.succ__fastest
-366 18 Nat.succ
-367 :b 366
-368 367 166
-369 356 368
-370 353 369
-371 100 370
-372 20 371
-373 353 372
-374 146 373
-375 116 374
-376 99 375
-377 352 376
-378 317 377
-379 116 378
-380 38 379
-381 fix 380
-List.Extra._index_of:22 381
-382 :c List.Extra._index_of:22
-383 20 382
-List.index_of 383
-384 List.match true
-385 384 101
-List.is_empty 385
-386 179 109
-List.is_not_empty 386
-387 List.match 10
-388 :b 387
-389 18 equal
-390 Bool.match △
+389 :b 277
+390 :b 389
 391 :b 390
-392 :b 391
-393 116 392
-394 145 393
-395 38 394
-396 22 395
-397 389 396
-398 317 397
-399 388 398
-400 fix 399
-List.is_prefix 400
-401 :b Nat.succ__fastest
-402 188 401
-403 180 402
-404 fix 403
-List.length 404
-405 401 List.length
-406 :k 405
-407 179 406
-List.length__fastest 407
-408 320 Nat.succ_body
-Nat.succ__smallest 408
-409 :b Nat.succ__smallest
-410 188 409
-411 180 410
-412 fix 411
-List.length__smallest 412
-413 :b 255
-414 22 Bool.match
-415 19 414
-416 38 415
-417 22 416
-418 :c 417
-419 :b 418
-420 419 equal
-421 413 420
-422 38 421
-423 143 422
-424 19 423
-List.lookup 424
-425 18 List.lookup
-Option.match 161
-426 97 Option.match
-Option.get_or 426
-427 22 Option.get_or
-428 22 427
-429 425 428
-List.lookup_or 429
+392 △ 61
+393 392 △
+394 △ 393
+395 203 198
+396 1 395
+397 193 396
+398 △ 397
+399 398 △
+400 △ 399
+401 △ 400
+402 1 394
+403 △ 402
+404 △ 403
+405 1 401
+406 △ 405
+407 △ 406
+408 407 1
+409 404 408
+410 1 409
+411 401 410
+412 394 411
+Nat.succ 412
+413 25 Nat.succ
+414 :b 413
+415 414 175
+416 391 415
+417 388 416
+418 113 417
+419 27 418
+420 388 419
+421 155 420
+422 128 421
+423 112 422
+424 387 423
+425 347 424
+426 128 425
+427 42 426
+428 fix 427
+List.Extra._index_of:22 428
+429 :c List.Extra._index_of:22
+430 27 429
+List.index_of 430
+431 392 114
+List.is_empty 431
+432 3 57
+List.is_not_empty 432
+433 List.match 17
+434 :b 433
+435 25 equal
+436 Bool.match △
+437 :b 436
+438 :b 437
+439 128 438
+440 154 439
+441 42 440
+442 29 441
+443 435 442
+444 347 443
+445 434 444
+446 fix 445
+List.is_prefix 446
+447 278 :b
+448 190 447
+List.length_step 448
+Nat.succ__fastest 412
+449 List.length_step Nat.succ__fastest
+450 fix 449
+List.length 450
+451 3 △
+452 △ 451
+453 1 412
+454 △ 453
+455 △ 454
+456 1 455
+457 △ 456
+458 △ 457
+459 △ 11
+460 1 459
+461 △ 460
+462 △ 461
+463 462 △
+464 458 463
+465 1 464
+466 452 465
+467 △ 466
+468 △ 467
+469 1 466
+470 468 469
+List.length__fastest 470
+471 △ 463
+472 △ 471
+473 1 61
+474 △ 473
+475 474 △
+476 △ 475
+477 19 4
+478 △ 477
+479 203 463
+480 1 479
+481 478 480
+482 △ 481
+483 482 △
+484 476 483
+485 1 484
+486 472 485
+487 1 486
+488 △ 487
+489 △ 488
+490 1 489
+491 △ 490
+492 △ 491
+493 492 463
+494 1 493
+495 452 494
+496 1 495
+497 472 496
+List.length__smallest 497
+498 :b 283
+499 29 Bool.match
+500 26 499
+501 42 500
+502 29 501
+503 :c 502
+504 :b 503
+505 504 equal
+506 498 505
+507 42 506
+508 152 507
+509 26 508
+List.lookup 509
+510 25 List.lookup
+Option.match 170
+511 110 Option.match
+Option.get_or 511
+512 29 Option.get_or
+513 29 512
+514 510 513
+List.lookup_or 514
 List.map__smallest List.map__common
-430 367 22
-431 18 430
-432 100 24
-433 145 432
-434 38 433
-435 22 434
-436 431 435
-437 250 436
-438 134 437
-439 20 438
-List.mapi 439
-440 :b Nat.match
-441 440 △
-442 22 441
-443 :c 442
-444 :b 443
-445 444 :c
-446 116 445
-447 38 446
-448 181 447
-449 fix 448
-List.nth 449
-450 22 Nat.match
-451 :c 450
-452 :b 451
-453 452 :c
-454 116 453
-455 38 454
-456 18 455
-457 22 137
-458 456 457
-459 134 458
-List.nth_or 459
-460 18 2
-461 209 △
-462 355 461
-463 100 462
-464 99 463
-465 :s 464
-466 465 25
-467 116 466
-468 38 467
-469 :s 468
-470 413 469
-471 143 470
-472 460 471
-List.partition 472
-473 List.match 244
-474 18 39
-475 99 183
-476 22 475
-477 474 476
-478 18 477
-479 :b 478
-480 :b let
-481 :b 480
-482 481 199
-483 145 482
-484 145 483
-485 479 484
-486 473 485
-487 :c 486
-List.Extra._range_body:1 487
-488 320 List.Extra._range_body:1
-489 19 488
-List.range 489
-490 self_apply List.Extra._range_body:1
-491 19 490
-List.range__fastest 491
-492 320 Nat.pred_body
-Nat.pred__smallest 492
-493 :b Nat.pred__smallest
-494 :b 493
-495 494 △
-496 481 495
-497 38 496
-498 :c 497
-499 :b 498
-500 :b 499
-501 22 :s
-502 474 501
-503 500 502
-504 311 503
-505 38 504
-506 fix 505
-507 19 506
-List.range__smallest 507
-508 List.match id
-509 :b 508
-510 :b 509
-511 147 △
-512 145 511
-513 145 512
-514 38 513
-515 :s 514
-516 :b 515
-517 :s :b
-518 517 :i
-List.List._twice:2 518
-519 :b List.List._twice:2
-520 :b 519
-521 :b 520
-522 521 :c
-523 516 522
-524 510 523
-525 38 524
-526 fix 525
-List.List._repeat:3 526
-527 20 List.List._repeat:3
-List.repeat 527
-528 List.foldl 39
-529 528 △
-List.reverse 529
-530 :b 241
-531 530 List.take
-532 99 531
-533 22 532
-534 :s 533
-535 :b List.drop
-536 535 Nat.succ
-537 209 536
-538 534 537
-List.set_nth 538
-539 :b List.match
-540 539 270
-541 :s 540
-542 :b 541
-543 :b 542
-544 38 25
-545 255 544
-546 List.foldr 545
-547 546 2
-List.Sort._halve:1 547
-548 18 List.Sort._halve:1
-549 :b 548
-550 :b 549
-551 :b 550
-552 :b 146
-553 :b 413
-554 :b 553
-555 19 201
-556 18 555
-557 22 201
-558 556 557
-559 552 558
-560 353 559
-561 146 560
-562 116 561
-563 99 562
-564 556 563
-565 554 564
-566 552 565
-567 551 566
-568 543 567
-569 181 568
-570 134 569
-571 18 570
-572 :b 539
-573 572 △
-574 99 573
-575 :s 574
-576 :b 575
-577 :b 576
-578 :b 98
-579 :b 578
-580 :b 100
-581 :b 580
-582 :b 209
-583 :b 582
-584 583 555
-585 251 584
-586 :s 585
-587 :c 293
-588 :b 587
-589 145 22
-590 20 589
-591 588 590
-592 586 591
-593 22 592
-594 22 593
-595 :c 594
-596 353 595
-597 100 596
-598 98 597
-599 353 598
-600 581 599
-601 579 600
-602 577 601
-603 510 602
-604 134 603
-List.Sort._merge:2 604
-605 480 List.Sort._merge:2
-606 571 605
-List.sort 606
-607 Pair.match 190
-608 18 607
-609 251 256
-610 608 609
-611 :s 610
-612 :b 611
-613 612 equal
-614 143 613
-615 460 614
-List.split_on 615
-616 179 2
-List.tail 616
-617 Pair.match :k
-Pair.fst 617
-618 :b Pair.fst
-619 :b 618
-620 619 List.span
-List.take_while 620
-621 :k 52
-622 :ct 621
-623 :ct 622
-624 :k 623
-625 :ct 624
-626 :ct 625
-627 △ 626
-628 627 △
-629 List.enclose 628
-630 :ct 56
+515 414 29
+516 25 515
+517 113 44
+518 154 517
+519 42 518
+520 29 519
+521 516 520
+522 276 521
+523 143 522
+524 27 523
+List.mapi 524
+525 :b Nat.match
+526 525 △
+527 29 526
+528 :c 527
+529 :b 528
+530 529 :c
+531 128 530
+532 42 531
+533 190 532
+534 fix 533
+List.nth 534
+535 29 Nat.match
+536 :c 535
+537 :b 536
+538 537 :c
+539 128 538
+540 42 539
+541 25 540
+542 29 146
+543 541 542
+544 143 543
+List.nth_or 544
+545 25 2
+546 236 △
+547 390 546
+548 113 547
+549 112 548
+550 :s 549
+551 550 284
+552 128 551
+553 42 552
+554 :s 553
+555 498 554
+556 152 555
+557 545 556
+List.partition 557
+558 List.match 7
+559 25 45
+560 112 364
+561 29 560
+562 559 561
+563 25 562
+564 :b 563
+565 :c :i
+let 565
+566 :b let
+567 :b 566
+Nat.pred__fastest 223
+568 567 226
+569 154 568
+570 154 569
+571 564 570
+572 558 571
+573 :c 572
+List.Extra._range_body:1 573
+574 352 List.Extra._range_body:1
+575 26 574
+List.range 575
+576 self_apply List.Extra._range_body:1
+577 26 576
+List.range__fastest 577
+578 △ 12
+579 △ 578
+580 579 1
+581 11 580
+582 11 581
+583 △ 582
+584 △ 583
+585 1 584
+586 △ 585
+587 △ 586
+588 194 1
+589 19 588
+590 587 589
+591 11 590
+592 11 591
+593 △ 592
+594 △ 593
+595 1 594
+596 △ 595
+597 △ 596
+598 1 597
+599 △ 598
+600 △ 599
+601 197 463
+602 △ 601
+603 19 205
+604 1 603
+605 602 604
+606 △ 605
+607 606 △
+608 11 607
+609 11 608
+610 △ 609
+611 △ 610
+612 452 607
+613 1 612
+614 1 613
+615 611 614
+616 203 615
+617 203 616
+618 600 617
+619 392 618
+620 11 619
+621 11 620
+622 19 621
+623 11 622
+624 11 623
+625 △ 624
+626 △ 625
+627 626 17
+628 1 627
+629 472 628
+630 △ 629
 631 △ 630
-632 :k 621
-633 :k 632
-634 :k 633
-635 :k 634
-636 △ 635
-637 636 △
-638 631 637
-639 629 638
-640 :ct 623
-641 :k 640
-642 :ct 641
-643 △ 642
-644 643 △
-645 639 644
-List.to_source 645
-646 188 List.is_not_empty
-647 179 646
-648 480 647
-649 :s 648
-650 :b 649
-651 :b 29
-652 179 :k
-653 List.map 652
-654 23 653
-655 :s 654
-656 :b 655
-657 179 244
-658 List.map 657
-659 18 658
-660 659 :b
-661 656 660
-662 651 661
-663 38 662
-664 650 663
-665 fix 664
-List.transpose 665
-666 24 39
-667 145 666
-668 38 667
-669 22 668
-670 474 669
-671 413 670
-672 38 671
-673 :c 672
-674 255 673
-675 List.foldr 674
-676 675 2
-List.unzip 676
-677 :b 183
-678 :b 338
-679 145 272
-680 678 679
-681 249 680
-682 38 681
-683 677 682
-List.List._zip_map:1 683
-684 List.List._zip_map:1 1
-685 :k 684
-686 List.match 685
-687 List.List._zip_map:1 270
-688 List.match 687
-689 :b 688
-690 189 25
-691 689 690
-692 188 691
-693 686 692
-694 99 693
-695 :s 694
-696 :b 695
-697 :c 574
-698 :b 697
-699 698 188
-700 509 699
-701 696 700
-702 fix 701
-List.zip 702
-703 :b 317
-704 146 24
-705 116 704
-706 145 705
-707 38 706
-708 703 707
-709 353 708
-710 116 709
-711 317 710
-712 116 711
-713 134 712
-List.zip_with 713
-Map.Structural.empty △
-714 Option.match △
-715 :b 714
-716 715 25
-717 Pair.match 716
-718 List.filter_map 717
-719 18 718
-720 23 1
-721 22 720
-722 :c 721
-723 :b 722
-724 Pair.match 125
-725 List.map 724
-726 :b 725
-727 723 726
-728 255 727
-729 530 728
-730 145 729
-731 38 730
-732 :s 731
-733 :b List.concat_map
-734 :b List.map
-735 734 256
-736 22 735
-737 :c 736
-738 255 737
-739 733 738
-740 22 739
-741 :s 740
-742 741 :i
-743 732 742
-744 255 743
-745 fix 744
-Map.Structural.Map._entries_or_more:38 745
-746 480 Map.Structural.Map._entries_or_more:38
-747 719 746
-Map.Structural.entries 747
-748 188 617
-749 119 748
-Map.Structural.Map._step_v:1 749
-750 :k Map.Structural.Map._step_v:1
-751 triage 750
-752 :b Map.Structural.Map._step_v:1
-753 188 245
-754 119 753
-Map.Structural.Map._step_s:2 754
-755 752 Map.Structural.Map._step_s:2
-Map.Structural.Map._get_vs:4 755
-756 :k Map.Structural.Map._get_vs:4
-757 triage 756
-758 :b Map.Structural.Map._step_s:2
-759 758 Map.Structural.Map._step_s:2
-760 18 759
-761 760 :b
-Map.Structural.Map._get_ss:5 761
-762 :b Map.Structural.Map._get_ss:5
-763 :b 762
-764 763 330
-765 757 764
-Map.Structural.Map._step_f:3 245
-766 246 Map.Structural.Map._step_s:2
-767 18 766
-768 767 :b
-769 18 768
-770 769 201
-Map.Structural.Map._get_sf:6 770
-771 :b Map.Structural.Map._get_sf:6
-772 :b 771
-773 772 330
-774 99 773
-775 :c 774
+632 631 2
+List.range__smallest 632
+633 List.match id
+634 :b 633
+635 :b 634
+636 156 △
+637 154 636
+638 154 637
+639 42 638
+640 :s 639
+641 :b 640
+642 :s :b
+643 642 :i
+List.List._twice:2 643
+644 :b List.List._twice:2
+645 :b 644
+646 :b 645
+647 646 :c
+648 641 647
+649 635 648
+650 42 649
+651 fix 650
+List.List._repeat:3 651
+652 27 List.List._repeat:3
+List.repeat 652
+653 List.foldl 45
+654 653 △
+List.reverse 654
+655 :b 269
+656 655 List.take
+657 112 656
+658 29 657
+659 :s 658
+660 :b List.drop
+661 660 Nat.succ
+662 236 661
+663 659 662
+List.set_nth 663
+664 :b List.match
+665 664 299
+666 :s 665
+667 :b 666
+668 :b 667
+669 42 284
+670 283 669
+671 List.foldr 670
+672 671 2
+List.Sort._halve:1 672
+673 25 List.Sort._halve:1
+674 :b 673
+675 :b 674
+676 :b 675
+677 :b 155
+678 :b 498
+679 :b 678
+680 26 228
+681 25 680
+682 29 228
+683 681 682
+684 677 683
+685 388 684
+686 155 685
+687 128 686
+688 112 687
+689 681 688
+690 679 689
+691 677 690
+692 676 691
+693 668 692
+694 190 693
+695 143 694
+696 25 695
+697 :b 664
+698 697 △
+699 112 698
+700 :s 699
+701 :b 700
+702 :b 701
+703 :b 111
+704 :b 703
+705 :b 113
+706 :b 705
+707 :b 236
+708 :b 707
+709 708 680
+710 277 709
+711 :s 710
+712 :c 322
+713 :b 712
+714 154 29
+715 27 714
+716 713 715
+717 711 716
+718 29 717
+719 29 718
+720 :c 719
+721 388 720
+722 113 721
+723 111 722
+724 388 723
+725 706 724
+726 704 725
+727 702 726
+728 635 727
+729 143 728
+List.Sort._merge:2 729
+730 566 List.Sort._merge:2
+731 696 730
+List.sort 731
+732 Pair.match 279
+733 25 732
+734 277 285
+735 733 734
+736 :s 735
+737 :b 736
+738 737 equal
+739 152 738
+740 545 739
+List.split_on 740
+741 3 2
+List.tail 741
+742 3 1
+Pair.fst 742
+743 :b Pair.fst
+744 :b 743
+745 744 List.span
+List.take_while 745
+:ct 4
+746 :ct 473
+747 :ct 746
+748 :k 747
+749 :ct 748
+750 :ct 749
+751 △ 750
+752 751 △
+753 List.enclose 752
+754 :ct 93
+755 △ 754
+756 :k 473
+757 :k 756
+758 :k 757
+759 :k 758
+760 △ 759
+761 760 △
+762 755 761
+763 753 762
+764 :ct 747
+765 :k 764
+766 :ct 765
+767 △ 766
+768 767 △
+769 763 768
+List.to_source 769
+770 252 List.is_not_empty
+771 188 770
+772 566 771
+773 :s 772
+774 :b 773
+775 Bool.match 2
 776 :b 775
-777 776 330
-778 765 777
-779 751 778
-780 752 Map.Structural.Map._step_f:3
-781 18 780
-782 781 :b
-Map.Structural.Map._get_fv:7 782
-783 :b Map.Structural.Map._get_fv:7
-784 :b 783
-785 784 330
-786 triage 785
-787 758 Map.Structural.Map._step_f:3
-788 18 787
-789 788 :b
-790 18 789
-791 790 201
-Map.Structural.Map._get_fs:8 791
-792 :b Map.Structural.Map._get_fs:8
-793 :b 792
-794 793 330
-795 99 794
-796 :c 795
-797 :b 796
-798 797 330
-799 786 798
-800 246 Map.Structural.Map._step_f:3
-801 18 800
-802 801 :b
-803 18 802
-804 803 201
-805 18 804
-806 805 557
-Map.Structural.Map._get_ff:9 806
-807 :b Map.Structural.Map._get_ff:9
-808 :b 807
-809 808 330
-810 99 809
-811 :c 810
-812 :b 811
-813 812 330
-814 100 813
-815 38 814
-816 :c 815
-817 :b 816
-818 817 330
-819 799 818
-820 779 819
-821 :c 820
-Map.Structural.Map._get_body:10 821
-822 320 Map.Structural.Map._get_body:10
-Map.Structural.pmap_get 822
-Map.Structural.get Map.Structural.pmap_get
-823 self_apply Map.Structural.Map._get_body:10
-Map.Structural.pmap_get__fastest 823
-824 triage Map.Structural.Map._step_v:1
-825 :b 824
-826 18 Map.Structural.Map._step_s:2
-827 :b 826
-828 827 22
-829 825 828
-830 :s 829
-831 22 140
-832 :s 831
-833 18 Map.Structural.Map._step_f:3
-834 :b 833
-835 834 22
-836 832 835
-837 830 836
-838 fix 837
-Map.Structural.pmap_get__smallest 838
-839 triage 2
-840 839 △
-841 481 △
-842 99 841
-843 :s 842
-844 188 :k
-845 18 844
-846 :b triage
-847 :b 846
-848 328 :k
-849 :s 848
-850 849 844
-851 :c 850
-852 847 851
-853 99 852
-854 21 853
-855 99 854
-856 845 855
-857 38 856
-858 :c 857
-859 843 858
-Map.Structural.Map._fork_unless_leafy:24 859
-860 :b Map.Structural.Map._fork_unless_leafy:24
-861 :b 860
-862 861 117
-863 38 862
-864 840 863
-865 861 864
-866 38 865
-867 840 866
-Map.Structural.Map._rem_v:25 867
-868 :c Map.Structural.Map._rem_v:25
-Map.Structural.Map._rem_at_v:28 868
-869 :k Map.Structural.Map._rem_at_v:28
-870 triage 869
-871 18 117
-872 22 Map.Structural.Map._fork_unless_leafy:24
-873 22 872
-874 871 873
-875 840 874
-876 861 875
-877 38 876
-878 840 877
-Map.Structural.Map._rem_s:26 878
-879 :c Map.Structural.Map._rem_s:26
-880 :b 879
-881 880 Map.Structural.Map._rem_at_v:28
-Map.Structural.Map._rem_vs:31 881
-882 :k Map.Structural.Map._rem_vs:31
-883 triage 882
-Map.Structural.Map._rem_at_s:29 879
-884 880 Map.Structural.Map._rem_at_s:29
-Map.Structural.Map._rem_ss:32 884
-885 :b Map.Structural.Map._rem_ss:32
-886 :b 885
-887 :b 886
-888 887 330
-889 883 888
-Map.Structural.Map._rem_f:27 875
-890 :c Map.Structural.Map._rem_f:27
-Map.Structural.Map._rem_at_f:30 890
-891 880 Map.Structural.Map._rem_at_f:30
-Map.Structural.Map._rem_sf:33 891
-892 :b Map.Structural.Map._rem_sf:33
+777 188 :k
+778 List.map 777
+779 43 778
+780 :s 779
+781 :b 780
+782 188 7
+783 List.map 782
+784 25 783
+785 784 :b
+786 781 785
+787 776 786
+788 42 787
+789 774 788
+790 fix 789
+List.transpose 790
+791 44 45
+792 154 791
+793 42 792
+794 29 793
+795 559 794
+796 498 795
+797 42 796
+798 :c 797
+799 283 798
+800 List.foldr 799
+801 800 2
+List.unzip 801
+802 :b 364
+803 :b 373
+804 154 301
+805 803 804
+806 275 805
+807 42 806
+808 802 807
+List.List._zip_map:1 808
+809 List.List._zip_map:1 1
+810 :k 809
+811 List.match 810
+812 List.List._zip_map:1 299
+813 List.match 812
+814 :b 813
+815 278 284
+816 814 815
+817 252 816
+818 811 817
+819 112 818
+820 :s 819
+821 :b 820
+822 :c 699
+823 :b 822
+824 823 252
+825 634 824
+826 821 825
+827 fix 826
+List.zip 827
+828 :b 347
+829 155 44
+830 128 829
+831 154 830
+832 42 831
+833 828 832
+834 388 833
+835 128 834
+836 347 835
+837 128 836
+838 143 837
+List.zip_with 838
+Map.Structural.empty △
+839 Option.match △
+840 :b 839
+841 840 284
+842 Pair.match 841
+843 List.filter_map 842
+844 25 843
+845 360 △
+846 :b 845
+847 43 1
+848 29 847
+849 :c 848
+850 :b 849
+851 Pair.match 348
+852 List.map 851
+853 :b 852
+854 850 853
+855 846 854
+856 655 855
+857 154 856
+858 42 857
+859 :s 858
+860 :b List.concat_map
+861 :b List.map
+862 861 285
+863 29 862
+864 :c 863
+865 283 864
+866 860 865
+867 29 866
+868 :s 867
+869 868 :i
+870 859 869
+871 846 870
+872 fix 871
+Map.Structural.Map._entries_or_more:38 872
+873 566 Map.Structural.Map._entries_or_more:38
+874 844 873
+Map.Structural.entries 874
+875 19 742
+876 3 875
+Map.Structural.Map._step_v:1 876
+877 :k Map.Structural.Map._step_v:1
+878 triage 877
+879 △ 877
+880 △ 879
+881 19 8
+882 3 881
+883 880 882
+Map.Structural.Map._get_vs:4 883
+884 :k Map.Structural.Map._get_vs:4
+885 triage 884
+886 1 882
+887 △ 886
+888 △ 887
+889 888 882
+890 1 889
+891 139 890
+Map.Structural.Map._get_ss:5 891
+892 :b Map.Structural.Map._get_ss:5
 893 :b 892
-894 :b 893
-895 :b 894
-896 145 330
-897 99 896
-898 22 897
-899 338 898
-900 895 899
-901 889 900
-902 870 901
-903 :b 890
-904 903 Map.Structural.Map._rem_at_v:28
-Map.Structural.Map._rem_fv:34 904
-905 :b Map.Structural.Map._rem_fv:34
+894 893 365
+895 885 894
+Map.Structural.Map._step_f:3 8
+Map.Structural.Map._step_s:2 882
+896 272 Map.Structural.Map._step_s:2
+897 25 896
+898 897 :b
+899 25 898
+900 899 228
+Map.Structural.Map._get_sf:6 900
+901 :b Map.Structural.Map._get_sf:6
+902 :b 901
+903 902 365
+904 112 903
+905 :c 904
 906 :b 905
-907 :b 906
-908 907 330
-909 triage 908
-910 903 Map.Structural.Map._rem_at_s:29
-Map.Structural.Map._rem_fs:35 910
-911 :b Map.Structural.Map._rem_fs:35
-912 :b 911
-913 :b 912
+907 906 365
+908 895 907
+909 878 908
+910 880 8
+911 1 910
+912 139 911
+Map.Structural.Map._get_fv:7 912
+913 :b Map.Structural.Map._get_fv:7
 914 :b 913
-915 914 899
-916 909 915
-917 903 Map.Structural.Map._rem_at_f:30
-Map.Structural.Map._rem_ff:36 917
-918 :b Map.Structural.Map._rem_ff:36
-919 :b 918
-920 :b 919
-921 :b 920
-922 :b 921
-923 18 899
-924 22 898
-925 923 924
-926 922 925
-927 916 926
-928 902 927
-929 :c 928
-Map.Structural.Map._rem_body:37 929
-930 320 Map.Structural.Map._rem_body:37
-931 460 930
-Map.Structural.pmap_remove 931
-932 self_apply Map.Structural.Map._rem_body:37
-933 460 932
-Map.Structural.pmap_remove__fastest 933
-934 triage 868
-935 :b 934
-936 :b 880
-937 935 936
-938 :s 937
-939 :b 903
-940 :b 939
-941 :b 940
-942 38 589
-943 :s 942
-944 943 :i
-945 941 944
-946 938 945
-947 fix 946
-948 460 947
-Map.Structural.pmap_remove__smallest 948
-949 117 △
-950 23 949
-951 19 950
-952 23 951
-953 19 952
-954 triage 953
-955 954 △
-956 triage 951
-957 956 △
-958 24 117
-959 38 958
-960 957 959
-961 24 960
-962 38 961
-963 955 962
-Map.Structural.Map._set_v:11 963
-964 :c Map.Structural.Map._set_v:11
-Map.Structural.Map._at_v:14 964
-965 :k Map.Structural.Map._at_v:14
-966 triage 965
-967 188 949
-968 23 967
-969 19 968
-970 triage 969
-971 970 △
-972 triage 967
-973 972 △
-974 871 277
-975 973 974
-976 24 975
-977 38 976
-978 971 977
-Map.Structural.Map._set_s:12 978
-979 :c Map.Structural.Map._set_s:12
-980 :b 979
-981 980 Map.Structural.Map._at_v:14
-Map.Structural.Map._set_vs:17 981
-982 :k Map.Structural.Map._set_vs:17
-983 triage 982
-Map.Structural.Map._at_s:15 979
-984 980 Map.Structural.Map._at_s:15
-Map.Structural.Map._set_ss:18 984
-985 :b Map.Structural.Map._set_ss:18
-986 :b 985
-987 :b 986
-988 987 330
-989 983 988
-Map.Structural.Map._set_f:13 975
-990 :c Map.Structural.Map._set_f:13
-Map.Structural.Map._at_f:16 990
-991 980 Map.Structural.Map._at_f:16
-Map.Structural.Map._set_sf:19 991
-992 :b Map.Structural.Map._set_sf:19
-993 :b 992
-994 :b 993
-995 :b 994
-996 995 899
-997 989 996
-998 966 997
-999 :b 990
-1000 999 Map.Structural.Map._at_v:14
-Map.Structural.Map._set_fv:20 1000
-1001 :b Map.Structural.Map._set_fv:20
-1002 :b 1001
-1003 :b 1002
-1004 1003 330
-1005 triage 1004
-1006 999 Map.Structural.Map._at_s:15
-Map.Structural.Map._set_fs:21 1006
-1007 :b Map.Structural.Map._set_fs:21
-1008 :b 1007
-1009 :b 1008
-1010 :b 1009
-1011 1010 899
-1012 1005 1011
-1013 999 Map.Structural.Map._at_f:16
-Map.Structural.Map._set_ff:22 1013
-1014 :b Map.Structural.Map._set_ff:22
-1015 :b 1014
+915 914 365
+916 triage 915
+917 1 16
+918 △ 917
+919 △ 918
+920 919 16
+921 △ 920
+922 △ 921
+923 888 8
+924 1 923
+925 139 924
+926 1 925
+927 922 926
+Map.Structural.Map._get_fs:8 927
+928 :b Map.Structural.Map._get_fs:8
+929 :b 928
+930 929 365
+931 112 930
+932 :c 931
+933 :b 932
+934 933 365
+935 916 934
+936 272 Map.Structural.Map._step_f:3
+937 25 936
+938 937 :b
+939 25 938
+940 939 228
+941 25 940
+942 941 682
+Map.Structural.Map._get_ff:9 942
+943 :b Map.Structural.Map._get_ff:9
+944 :b 943
+945 944 365
+946 112 945
+947 :c 946
+948 :b 947
+949 948 365
+950 113 949
+951 42 950
+952 :c 951
+953 :b 952
+954 953 365
+955 935 954
+956 909 955
+957 :c 956
+Map.Structural.Map._get_body:10 957
+958 352 Map.Structural.Map._get_body:10
+Map.Structural.pmap_get 958
+Map.Structural.get Map.Structural.pmap_get
+959 self_apply Map.Structural.Map._get_body:10
+Map.Structural.pmap_get__fastest 959
+960 triage Map.Structural.Map._step_v:1
+961 :b 960
+962 25 Map.Structural.Map._step_s:2
+963 :b 962
+964 963 29
+965 961 964
+966 :s 965
+967 29 149
+968 :s 967
+969 25 Map.Structural.Map._step_f:3
+970 :b 969
+971 970 29
+972 968 971
+973 966 972
+974 fix 973
+Map.Structural.pmap_get__smallest 974
+975 triage 2
+976 975 △
+977 567 △
+978 112 977
+979 :s 978
+980 252 :k
+981 25 980
+982 :b triage
+983 :b 982
+984 361 :k
+985 :s 984
+986 985 980
+987 :c 986
+988 983 987
+989 112 988
+990 28 989
+991 112 990
+992 981 991
+993 42 992
+994 :c 993
+995 979 994
+Map.Structural.Map._fork_unless_leafy:24 995
+996 :b Map.Structural.Map._fork_unless_leafy:24
+997 :b 996
+998 997 565
+999 42 998
+1000 976 999
+1001 997 1000
+1002 42 1001
+1003 976 1002
+Map.Structural.Map._rem_v:25 1003
+1004 :c Map.Structural.Map._rem_v:25
+Map.Structural.Map._rem_at_v:28 1004
+1005 :k Map.Structural.Map._rem_at_v:28
+1006 triage 1005
+1007 25 565
+1008 29 Map.Structural.Map._fork_unless_leafy:24
+1009 29 1008
+1010 1007 1009
+1011 976 1010
+1012 997 1011
+1013 42 1012
+1014 976 1013
+Map.Structural.Map._rem_s:26 1014
+1015 :c Map.Structural.Map._rem_s:26
 1016 :b 1015
-1017 :b 1016
-1018 :b 1017
-1019 1018 925
-1020 1012 1019
-1021 998 1020
-1022 :c 1021
-Map.Structural.Map._set_body:23 1022
-1023 320 Map.Structural.Map._set_body:23
-1024 22 1023
-1025 21 1024
-Map.Structural.pmap_set 1025
-1026 self_apply Map.Structural.Map._set_body:23
-1027 22 1026
-1028 21 1027
-Map.Structural.pmap_set__fastest 1028
-1029 triage 964
+1017 1016 Map.Structural.Map._rem_at_v:28
+Map.Structural.Map._rem_vs:31 1017
+1018 :k Map.Structural.Map._rem_vs:31
+1019 triage 1018
+Map.Structural.Map._rem_at_s:29 1015
+1020 1016 Map.Structural.Map._rem_at_s:29
+Map.Structural.Map._rem_ss:32 1020
+1021 :b Map.Structural.Map._rem_ss:32
+1022 :b 1021
+1023 :b 1022
+1024 1023 365
+1025 1019 1024
+Map.Structural.Map._rem_f:27 1011
+1026 :c Map.Structural.Map._rem_f:27
+Map.Structural.Map._rem_at_f:30 1026
+1027 1016 Map.Structural.Map._rem_at_f:30
+Map.Structural.Map._rem_sf:33 1027
+1028 :b Map.Structural.Map._rem_sf:33
+1029 :b 1028
 1030 :b 1029
-1031 :b 980
-1032 1030 1031
-1033 :s 1032
-1034 :b 999
-1035 :b 1034
-1036 :b 1035
-1037 1036 944
-1038 1033 1037
-1039 fix 1038
-1040 22 1039
-1041 21 1040
-Map.Structural.pmap_set__smallest 1041
-Map.Structural.remove Map.Structural.pmap_remove
-1042 22 Map.Structural.pmap_set
-1043 19 1042
-Map.Structural.set 1043
-1044 :b 973
-1045 846 949
-1046 :s 1045
-1047 1046 967
-1048 :s 1047
+1031 :b 1030
+1032 154 365
+1033 112 1032
+1034 29 1033
+1035 373 1034
+1036 1031 1035
+1037 1025 1036
+1038 1006 1037
+1039 :b 1026
+1040 1039 Map.Structural.Map._rem_at_v:28
+Map.Structural.Map._rem_fv:34 1040
+1041 :b Map.Structural.Map._rem_fv:34
+1042 :b 1041
+1043 :b 1042
+1044 1043 365
+1045 triage 1044
+1046 1039 Map.Structural.Map._rem_at_s:29
+Map.Structural.Map._rem_fs:35 1046
+1047 :b Map.Structural.Map._rem_fs:35
+1048 :b 1047
 1049 :b 1048
 1050 :b 1049
-1051 38 518
-1052 1050 1051
-1053 846 1052
-1054 19 1053
-1055 :s 1054
-1056 847 117
-1057 99 1056
-1058 22 1057
-1059 :c 1058
-1060 :b 1059
-1061 1060 :c
-1062 580 1061
-1063 146 1062
-1064 116 1063
-1065 38 1064
-1066 :s 1065
-1067 1066 1051
-1068 1055 1067
-1069 1044 1068
-1070 38 1069
-1071 fix 1070
-Map.Structural.Map._to_func:42 1071
-1072 Map.Structural.Map._to_func:42 id
-Map.Structural.to_func 1072
+1051 1050 1035
+1052 1045 1051
+1053 1039 Map.Structural.Map._rem_at_f:30
+Map.Structural.Map._rem_ff:36 1053
+1054 :b Map.Structural.Map._rem_ff:36
+1055 :b 1054
+1056 :b 1055
+1057 :b 1056
+1058 :b 1057
+1059 25 1035
+1060 29 1034
+1061 1059 1060
+1062 1058 1061
+1063 1052 1062
+1064 1038 1063
+1065 :c 1064
+Map.Structural.Map._rem_body:37 1065
+1066 352 Map.Structural.Map._rem_body:37
+1067 545 1066
+Map.Structural.pmap_remove 1067
+1068 self_apply Map.Structural.Map._rem_body:37
+1069 545 1068
+Map.Structural.pmap_remove__fastest 1069
+1070 triage 1004
+1071 :b 1070
+1072 :b 1016
+1073 1071 1072
+1074 :s 1073
+1075 :b 1039
+1076 :b 1075
+1077 :b 1076
+1078 42 714
+1079 :s 1078
+1080 1079 :i
+1081 1077 1080
+1082 1074 1081
+1083 fix 1082
+1084 545 1083
+Map.Structural.pmap_remove__smallest 1084
+1085 565 △
+1086 43 1085
+1087 26 1086
+1088 43 1087
+1089 26 1088
+1090 triage 1089
+1091 1090 △
+1092 triage 1087
+1093 1092 △
+1094 44 565
+1095 42 1094
+1096 1093 1095
+1097 44 1096
+1098 42 1097
+1099 1091 1098
+Map.Structural.Map._set_v:11 1099
+1100 :c Map.Structural.Map._set_v:11
+Map.Structural.Map._at_v:14 1100
+1101 :k Map.Structural.Map._at_v:14
+1102 triage 1101
+1103 252 1085
+1104 43 1103
+1105 26 1104
+1106 triage 1105
+1107 1106 △
+1108 triage 1103
+1109 1108 △
+1110 1007 306
+1111 1109 1110
+1112 44 1111
+1113 42 1112
+1114 1107 1113
+Map.Structural.Map._set_s:12 1114
+1115 :c Map.Structural.Map._set_s:12
+1116 :b 1115
+1117 1116 Map.Structural.Map._at_v:14
+Map.Structural.Map._set_vs:17 1117
+1118 :k Map.Structural.Map._set_vs:17
+1119 triage 1118
+Map.Structural.Map._at_s:15 1115
+1120 1116 Map.Structural.Map._at_s:15
+Map.Structural.Map._set_ss:18 1120
+1121 :b Map.Structural.Map._set_ss:18
+1122 :b 1121
+1123 :b 1122
+1124 1123 365
+1125 1119 1124
+Map.Structural.Map._set_f:13 1111
+1126 :c Map.Structural.Map._set_f:13
+Map.Structural.Map._at_f:16 1126
+1127 1116 Map.Structural.Map._at_f:16
+Map.Structural.Map._set_sf:19 1127
+1128 :b Map.Structural.Map._set_sf:19
+1129 :b 1128
+1130 :b 1129
+1131 :b 1130
+1132 1131 1035
+1133 1125 1132
+1134 1102 1133
+1135 :b 1126
+1136 1135 Map.Structural.Map._at_v:14
+Map.Structural.Map._set_fv:20 1136
+1137 :b Map.Structural.Map._set_fv:20
+1138 :b 1137
+1139 :b 1138
+1140 1139 365
+1141 triage 1140
+1142 1135 Map.Structural.Map._at_s:15
+Map.Structural.Map._set_fs:21 1142
+1143 :b Map.Structural.Map._set_fs:21
+1144 :b 1143
+1145 :b 1144
+1146 :b 1145
+1147 1146 1035
+1148 1141 1147
+1149 1135 Map.Structural.Map._at_f:16
+Map.Structural.Map._set_ff:22 1149
+1150 :b Map.Structural.Map._set_ff:22
+1151 :b 1150
+1152 :b 1151
+1153 :b 1152
+1154 :b 1153
+1155 1154 1061
+1156 1148 1155
+1157 1134 1156
+1158 :c 1157
+Map.Structural.Map._set_body:23 1158
+1159 352 Map.Structural.Map._set_body:23
+1160 29 1159
+1161 28 1160
+Map.Structural.pmap_set 1161
+1162 self_apply Map.Structural.Map._set_body:23
+1163 29 1162
+1164 28 1163
+Map.Structural.pmap_set__fastest 1164
+1165 triage 1100
+1166 :b 1165
+1167 :b 1116
+1168 1166 1167
+1169 :s 1168
+1170 :b 1135
+1171 :b 1170
+1172 :b 1171
+1173 1172 1080
+1174 1169 1173
+1175 fix 1174
+1176 29 1175
+1177 28 1176
+Map.Structural.pmap_set__smallest 1177
+Map.Structural.remove Map.Structural.pmap_remove
+1178 29 Map.Structural.pmap_set
+1179 26 1178
+Map.Structural.set 1179
+1180 :b 1109
+1181 982 1085
+1182 :s 1181
+1183 1182 1103
+1184 :s 1183
+1185 :b 1184
+1186 :b 1185
+1187 42 643
+1188 1186 1187
+1189 982 1188
+1190 26 1189
+1191 :s 1190
+1192 983 565
+1193 112 1192
+1194 29 1193
+1195 :c 1194
+1196 :b 1195
+1197 1196 :c
+1198 705 1197
+1199 155 1198
+1200 128 1199
+1201 42 1200
+1202 :s 1201
+1203 1202 1187
+1204 1191 1203
+1205 1180 1204
+1206 42 1205
+1207 fix 1206
+Map.Structural.Map._to_func:42 1207
+1208 Map.Structural.Map._to_func:42 id
+Map.Structural.to_func 1208
 Map.empty △
 Map.entries Map.Structural.entries
 Map.get Map.Structural.get
@@ -1265,2565 +1397,2763 @@ Map.pmap_set__smallest Map.Structural.pmap_set__smallest
 Map.remove Map.Structural.remove
 Map.set Map.Structural.set
 Map.to_func Map.Structural.to_func
-1073 180 844
-1074 :s 1073
-1075 1074 :i
-1076 Bool.match 1075
-1077 1076 Nat.succ
-Nat.Nat._carry:2 1077
-1078 19 Nat.Nat._carry:2
-1079 triage 1078
-1080 :c Nat.Nat._carry:2
-1081 1079 1080
-1082 :b 1081
-1083 19 949
-1084 Bool.match 1083
-1085 117 true
-1086 19 1085
-1087 1084 1086
-1088 Bool.match 1087
-1089 Bool.match 1086
-1090 21 949
-1091 1089 1090
-1092 1088 1091
-1093 Bool.match 1092
-1094 Bool.match 1091
-1095 Bool.match 1090
-1096 21 1085
-1097 1095 1096
-1098 1094 1097
-1099 1093 1098
-Nat.Nat._add_3bits_k:1 1099
-1100 255 Nat.Nat._add_3bits_k:1
-1101 :c 1100
-1102 38 1101
-1103 22 1102
-1104 :c 1103
-1105 :b 1104
-1106 1105 209
-1107 1082 1106
-1108 fix 1107
-Nat.Nat._add:4 1108
-1109 :b Nat.Nat._add:4
-1110 :b 1109
-1111 180 690
-1112 188 1111
-1113 248 1112
-1114 99 1113
-1115 :s 1114
-1116 :b 1115
-1117 1116 700
-1118 fix 1117
-Nat.Nat._zip_rest:3 1118
-1119 1110 Nat.Nat._zip_rest:3
-1120 20 1119
-Nat.add 1120
-1121 Bool.match 270
-1122 23 Bool.not
-1123 :s 1122
-1124 1123 :i
-1125 1121 1124
-1126 Bool.match 1125
-1127 Bool.match 1124
-1128 21 △
-1129 1127 1128
-1130 1126 1129
-Nat.add_3bits 1130
-1131 △ id
-1132 1131 Nat.succ
-1133 List.match 1132
-1134 :b 1133
-1135 145 841
-1136 145 1135
-1137 38 1136
-1138 :s 1137
-Nat.Nat._copy_step:19 236
-1139 :c Nat.Nat._copy_step:19
-1140 24 1139
-1141 99 1140
-1142 22 1141
-1143 :s 1142
-1144 18 188
-1145 354 184
-1146 99 1145
-1147 22 1146
-1148 1144 1147
-1149 116 1148
-1150 18 1149
-1151 1150 457
-Nat.Nat._flip_step:20 1151
-1152 :b Nat.Nat._flip_step:20
-1153 1152 Nat.succ
-1154 :c 1153
-1155 38 1154
-1156 1143 1155
-1157 355 1156
-1158 100 1157
-1159 99 1158
-1160 :s 1159
-1161 :b Nat.Nat._copy_step:19
-1162 1161 Nat.succ
-1163 :c 1162
-1164 18 1163
-1165 :c Nat.Nat._flip_step:20
-1166 38 1165
-1167 182 1166
-1168 100 1167
-1169 99 1168
-1170 1164 1169
-1171 1160 1170
-1172 116 1171
-1173 38 1172
-1174 :c 1173
-1175 1138 1174
-1176 18 1175
-1177 :c Pair.match
-Pair.let 1177
-1178 :b Pair.let
-1179 99 1178
-1180 22 1179
-1181 1176 1180
-1182 1134 1181
-1183 fix 1182
-Nat.Nat._add_chain:23 1183
-1184 618 Nat.Nat._add_chain:23
-Nat.add_const 1184
-1185 392 △
-1186 99 1185
-1187 :s 1186
-1188 176 386
-1189 :c 1188
-1190 1187 1189
-1191 117 1190
-1192 19 1191
-Nat.Nat._canonicalize__common:9 1192
-1193 Nat.Nat._canonicalize__common:9 List.foldr__fastest
-Nat.canonicalize__fastest 1193
-Nat.canonicalize Nat.canonicalize__fastest
-1194 :b Nat.canonicalize
-1195 :b 1194
-1196 :b 1195
-1197 18 List.zip
-1198 734 Pair.match
-1199 22 1198
-1200 22 1199
-1201 1197 1200
-1202 1196 1201
-Nat.Bits._bitwise:1 1202
-1203 Nat.Bits._bitwise:1 Bool.and
-Nat.bit_and 1203
-1204 Nat.Bits._bitwise:1 Bool.or
-Nat.bit_or 1204
-1205 Bool.match 81
-1206 :ct 80
-1207 1205 1206
-1208 23 1207
-1209 22 1208
-1210 List.foldr 1209
-1211 1210 id
-Nat.bits_to_dstring 1211
-1212 Nat.add_const 81
-1213 Bool.match 1212
-1214 :b 21
-1215 1089 1083
-1216 Bool.match 1215
-1217 1095 1086
-1218 1216 1217
-1219 Bool.match 1218
-1220 Bool.match 1217
-1221 Bool.match 1096
-1222 1221 1090
+1209 189 980
+1210 :s 1209
+1211 1210 :i
+1212 Bool.match 1211
+1213 1212 Nat.succ
+Nat.Nat._carry:4 1213
+1214 26 Nat.Nat._carry:4
+1215 triage 1214
+1216 :c Nat.Nat._carry:4
+1217 1215 1216
+1218 :b 1217
+1219 26 1085
+1220 Bool.match 1219
+1221 565 true
+1222 26 1221
 1223 1220 1222
-1224 1219 1223
-Nat.Nat._sub_3bits_k:5 1224
-1225 255 Nat.Nat._sub_3bits_k:5
-1226 :c 1225
-1227 38 1226
-1228 22 1227
-1229 :c 1228
-1230 :b 1229
-1231 1230 209
-1232 249 1231
-1233 fix 1232
-Nat.Nat._sub__fastest:7 1233
-1234 :b Nat.Nat._sub__fastest:7
-1235 :b 1234
-1236 1235 List.zip
-1237 1214 1236
-Nat.ncsub__fastest 1237
-1238 1195 Nat.ncsub__fastest
-Nat.sub__fastest 1238
-Nat.sub Nat.sub__fastest
-1239 :ct 635
-1240 Nat.sub 1239
-1241 :k 622
-1242 1240 1241
-1243 Nat.add_const 1242
-1244 1213 1243
-1245 :b 1244
-1246 :b 189
-1247 :c Bool.and
-1248 :b 1247
-1249 :b 1248
-1250 1249 Bool.or
-1251 1246 1250
-1252 181 1251
-1253 180 1252
-1254 179 1253
-1255 :k 1254
-1256 179 1255
-Nat.Hex._is_ge_10:3 1256
-1257 1245 Nat.Hex._is_ge_10:3
-1258 :s 1257
-1259 1258 :i
-Nat.Hex._to_char:4 1259
-1260 :b Nat.Hex._to_char:4
-Nat.div2 657
-1261 18 Nat.div2
-1262 1261 Fn.pow
-Nat.shr 1262
-1263 Nat.shr 632
-1264 1260 1263
-1265 23 1264
-1266 :s 1265
-1267 List.take 632
-1268 1260 1267
-1269 23 1268
-1270 19 1269
-1271 1266 1270
-Nat.byte_to_hex 1271
-Nat.canonicalize__smallest 1193
-1272 :s Nat.add
-Nat.double 607
-1273 1272 Nat.double
-1274 401 1273
-1275 Bool.match 1274
-1276 1275 Nat.div2
-1277 :b 1276
-1278 188 Bool.not
-1279 384 1278
-Nat.Collatz._is_even:1 1279
-1280 1277 Nat.Collatz._is_even:1
-1281 :s 1280
-1282 1281 :i
-Nat.collatz_step 1282
-Nat.is_zero 385
-1283 18 Nat.is_zero
-1284 22 Bool.and
-1285 1283 1284
-1286 179 1285
-Nat.Collatz._is_one:2 1286
-1287 18 Nat.Collatz._is_one:2
-1288 :b 401
-1289 18 Nat.collatz_step
-1290 1289 :b
-1291 1288 1290
-1292 251 1291
-1293 460 1292
-1294 22 1293
-1295 1287 1294
-1296 99 1295
-1297 97 1296
-1298 fix 1297
-Nat.collatz_steps 1298
-1299 Bool.match Nat.sub
-1300 :c Nat.sub
-1301 1299 1300
-1302 :b 1301
-1303 :b 1302
-1304 :b 108
-1305 18 10
-1306 1305 Bool.match
-1307 180 1306
-1308 fix 1307
-Nat.Nat._any:12 1308
-1309 18 Nat.Nat._any:12
-1310 22 Bool.or
-1311 1309 1310
-1312 1304 1311
-1313 539 1312
-1314 :s 1313
-1315 :b 1314
-1316 :c Bool.or
-1317 :b 1316
-1318 1317 Bool.not
-1319 18 1318
-1320 22 183
-1321 22 1320
-1322 1319 1321
-1323 353 1322
-1324 1315 1323
-1325 116 1324
-1326 388 1325
-Nat.Nat._lte_t:13 1326
-1327 wait Nat.Nat._lte_t:13
-1328 List.match Nat.Nat._any:12
-1329 :b 1328
-1330 1248 Bool.not
-1331 18 1330
-1332 1331 1321
-1333 353 1332
-1334 250 1333
-1335 116 1334
-1336 1329 1335
-Nat.Nat._lte_f:14 1336
-1337 Bool.match Nat.Nat._lte_f:14
-1338 1337 Nat.Nat._lte_t:13
-1339 :c 1338
-Nat.Nat._lte_body:15 1339
-1340 1327 Nat.Nat._lte_body:15
-Nat.is_lte 1340
-1341 1303 Nat.is_lte
-1342 38 1341
-1343 :s 1342
-1344 1343 :i
-1345 99 1344
-1346 97 1345
-Nat.diff 1346
-1347 triage 101
-1348 1347 △
-1349 18 Nat.canonicalize
-1350 1349 207
-1351 Pair.match 1350
-1352 :b 1351
-1353 :b 1352
-1354 23 Nat.double
-1355 251 1354
-1356 :s 1355
-1357 :b 1356
-1358 401 Nat.double
-1359 23 1358
-1360 22 1359
-1361 :c 1360
-1362 :b 1361
-1363 1362 1300
-1364 1357 1363
-1365 145 1364
-1366 38 1365
-1367 22 1366
-1368 :s 1367
-1369 Nat.Nat._lte_t:13 Nat.Nat._lte_body:15
-Nat.is_lte__fastest 1369
-1370 22 Nat.is_lte__fastest
-1371 22 1370
-1372 19 1371
-1373 1368 1372
-1374 580 1373
-1375 116 1374
-1376 99 1375
-1377 19 1376
-1378 413 1377
-1379 143 1378
-1380 460 1379
-1381 :c 1380
-1382 1353 1381
-Nat.Nat._divmod_bits:17 1382
-1383 :b Nat.Nat._divmod_bits:17
-1384 :b 1383
+1224 Bool.match 1223
+1225 Bool.match 1222
+1226 28 1085
+1227 1225 1226
+1228 1224 1227
+1229 Bool.match 1228
+1230 Bool.match 1227
+1231 Bool.match 1226
+1232 28 1221
+1233 1231 1232
+1234 1230 1233
+1235 1229 1234
+Nat.Nat._add_3bits_k:3 1235
+1236 283 Nat.Nat._add_3bits_k:3
+1237 :c 1236
+1238 42 1237
+1239 29 1238
+1240 :c 1239
+1241 :b 1240
+1242 1241 236
+1243 1218 1242
+1244 fix 1243
+Nat.Nat._add:6 1244
+1245 :b Nat.Nat._add:6
+1246 :b 1245
+1247 189 815
+1248 252 1247
+1249 274 1248
+1250 112 1249
+1251 :s 1250
+1252 :b 1251
+1253 1252 825
+1254 fix 1253
+Nat.Nat._zip_rest:5 1254
+1255 1246 Nat.Nat._zip_rest:5
+1256 27 1255
+Nat.add 1256
+1257 Bool.match 299
+1258 43 Bool.not
+1259 :s 1258
+1260 1259 :i
+1261 1257 1260
+1262 Bool.match 1261
+1263 Bool.match 1260
+1264 28 △
+1265 1263 1264
+1266 1262 1265
+Nat.add_3bits 1266
+1267 56 Nat.succ
+1268 List.match 1267
+1269 :b 1268
+1270 154 977
+1271 154 1270
+1272 42 1271
+1273 :s 1272
+Nat.Nat._copy_step:21 264
+1274 :c Nat.Nat._copy_step:21
+1275 44 1274
+1276 112 1275
+1277 29 1276
+1278 :s 1277
+1279 25 252
+1280 :b 4
+1281 389 1280
+1282 112 1281
+1283 29 1282
+1284 1279 1283
+1285 128 1284
+1286 25 1285
+1287 1286 542
+Nat.Nat._flip_step:22 1287
+1288 :b Nat.Nat._flip_step:22
+1289 1288 Nat.succ
+1290 :c 1289
+1291 42 1290
+1292 1278 1291
+1293 390 1292
+1294 113 1293
+1295 112 1294
+1296 :s 1295
+1297 :b Nat.Nat._copy_step:21
+1298 1297 Nat.succ
+1299 :c 1298
+1300 25 1299
+1301 :c Nat.Nat._flip_step:22
+1302 42 1301
+1303 191 1302
+1304 113 1303
+1305 112 1304
+1306 1300 1305
+1307 1296 1306
+1308 128 1307
+1309 42 1308
+1310 :c 1309
+1311 1273 1310
+1312 25 1311
+1313 462 1
+Pair.let 1313
+1314 :b Pair.let
+1315 112 1314
+1316 29 1315
+1317 1312 1316
+1318 1269 1317
+1319 fix 1318
+Nat.Nat._add_chain:25 1319
+1320 743 Nat.Nat._add_chain:25
+Nat.add_const 1320
+1321 11 1
+1322 1 1321
+1323 △ 1322
+1324 △ 1323
+1325 1324 1
+1326 △ 1325
+1327 △ 1326
+1328 1327 2
+1329 1 1328
+1330 △ 1329
+1331 △ 1330
+1332 1 1331
+1333 △ 1332
+1334 △ 1333
+1335 1334 △
+1336 15 1335
+1337 △ 1336
+1338 △ 1337
+1339 1 60
+1340 △ 1339
+1341 △ 1340
+1342 1341 432
+1343 △ 1342
+1344 △ 1343
+1345 1 1344
+1346 △ 1345
+1347 △ 1346
+1348 1347 1
+1349 1338 1348
+1350 919 1349
+1351 △ 1350
+1352 △ 1351
+1353 1 1352
+1354 △ 1353
+1355 △ 1354
+1356 1355 1
+1357 215 1356
+1358 1 1357
+1359 △ 1358
+1360 △ 1359
+1361 1360 134
+1362 △ 1361
+1363 134 1362
+Nat.canonicalize 1363
+1364 :b Nat.canonicalize
+1365 :b 1364
+1366 :b 1365
+1367 25 List.zip
+1368 861 Pair.match
+1369 29 1368
+1370 29 1369
+1371 1367 1370
+1372 1366 1371
+Nat.Bits._bitwise:1 1372
+1373 Nat.Bits._bitwise:1 Bool.and
+Nat.bit_and 1373
+1374 Nat.Bits._bitwise:1 Bool.or
+Nat.bit_or 1374
+1375 56 △
+1376 △ 1375
+1377 1 1376
+1378 △ 1377
+1379 △ 1378
+1380 △ 70
+1381 4 69
+1382 1 1381
+1383 1380 1382
+1384 △ 1383
 1385 1384 △
-1386 1348 1385
-Nat.divmod__fastest 1386
-1387 619 Nat.divmod__fastest
-Nat.div__fastest 1387
+1386 11 1385
+1387 919 1386
+1388 919 1387
+1389 △ 1388
+1390 △ 1389
+1391 1 1390
+1392 △ 1391
+1393 △ 1392
+1394 1393 1
+1395 1379 1394
+1396 1 1395
+1397 △ 1396
+1398 △ 1397
+1399 1398 134
+1400 △ 1399
+1401 134 1400
+Nat.bits_to_dstring 1401
+1402 Nat.add_const 70
+1403 Bool.match 1402
+Nat.canonicalize__fastest 1363
+1404 :b 28
+1405 1225 1219
+1406 Bool.match 1405
+1407 1231 1222
+1408 1406 1407
+1409 Bool.match 1408
+1410 Bool.match 1407
+1411 Bool.match 1232
+1412 1411 1226
+1413 1410 1412
+1414 1409 1413
+Nat.Nat._sub_3bits_k:7 1414
+1415 283 Nat.Nat._sub_3bits_k:7
+1416 :c 1415
+1417 42 1416
+1418 29 1417
+1419 :c 1418
+1420 :b 1419
+1421 1420 236
+1422 275 1421
+1423 fix 1422
+Nat.Nat._sub__fastest:9 1423
+1424 :b Nat.Nat._sub__fastest:9
+1425 :b 1424
+1426 1425 List.zip
+1427 1404 1426
+Nat.ncsub__fastest 1427
+1428 1365 Nat.ncsub__fastest
+Nat.sub__fastest 1428
+Nat.sub Nat.sub__fastest
+1429 :ct 759
+1430 Nat.sub 1429
+1431 :k 746
+1432 1430 1431
+1433 Nat.add_const 1432
+1434 1403 1433
+1435 :b 1434
+1436 :b 278
+1437 :c Bool.and
+1438 :b 1437
+1439 :b 1438
+1440 1439 Bool.or
+1441 1436 1440
+1442 190 1441
+1443 189 1442
+1444 188 1443
+1445 :k 1444
+1446 188 1445
+Nat.Hex._is_ge_10:3 1446
+1447 1435 Nat.Hex._is_ge_10:3
+1448 :s 1447
+1449 1448 :i
+Nat.Hex._to_char:4 1449
+1450 :b Nat.Hex._to_char:4
+Nat.div2 8
+1451 969 Fn.pow
+Nat.shr 1451
+1452 Nat.shr 756
+1453 1450 1452
+1454 43 1453
+1455 :s 1454
+1456 List.take 756
+1457 1450 1456
+1458 43 1457
+1459 26 1458
+1460 1455 1459
+Nat.byte_to_hex 1460
+Nat.canonicalize__smallest 1363
+1461 :b Nat.succ
+1462 :s Nat.add
+Nat.double 205
+1463 1462 Nat.double
+1464 1461 1463
+1465 Bool.match 1464
+1466 1465 Nat.div2
+1467 :b 1466
+1468 19 39
+1469 392 1468
+Nat.Collatz._is_even:1 1469
+1470 1467 Nat.Collatz._is_even:1
+1471 :s 1470
+1472 1471 :i
+Nat.collatz_step 1472
+Nat.is_zero 431
+1473 25 Nat.is_zero
+1474 29 Bool.and
+1475 1473 1474
+1476 188 1475
+Nat.Collatz._is_one:2 1476
+1477 25 Nat.Collatz._is_one:2
+1478 :b 1461
+1479 25 Nat.collatz_step
+1480 1479 :b
+1481 1478 1480
+1482 277 1481
+1483 545 1482
+1484 29 1483
+1485 1477 1484
+1486 112 1485
+1487 110 1486
+1488 fix 1487
+Nat.collatz_steps 1488
+1489 Bool.match Nat.sub
+1490 :c Nat.sub
+1491 1489 1490
+1492 :b 1491
+1493 :b 1492
+1494 :b 121
+1495 25 17
+1496 1495 Bool.match
+1497 189 1496
+1498 fix 1497
+Nat.Nat._any:14 1498
+1499 25 Nat.Nat._any:14
+1500 29 Bool.or
+1501 1499 1500
+1502 1494 1501
+1503 664 1502
+1504 :s 1503
+1505 :b 1504
+1506 :c Bool.or
+1507 :b 1506
+1508 1507 Bool.not
+1509 25 1508
+1510 29 364
+1511 29 1510
+1512 1509 1511
+1513 388 1512
+1514 1505 1513
+1515 128 1514
+1516 434 1515
+Nat.Nat._lte_t:15 1516
+1517 wait Nat.Nat._lte_t:15
+1518 List.match Nat.Nat._any:14
+1519 :b 1518
+1520 1438 Bool.not
+1521 25 1520
+1522 1521 1511
+1523 388 1522
+1524 276 1523
+1525 128 1524
+1526 1519 1525
+Nat.Nat._lte_f:16 1526
+1527 Bool.match Nat.Nat._lte_f:16
+1528 1527 Nat.Nat._lte_t:15
+1529 :c 1528
+Nat.Nat._lte_body:17 1529
+1530 1517 Nat.Nat._lte_body:17
+Nat.is_lte 1530
+1531 1493 Nat.is_lte
+1532 42 1531
+1533 :s 1532
+1534 1533 :i
+1535 112 1534
+1536 110 1535
+Nat.diff 1536
+1537 triage 114
+1538 1537 △
+1539 25 Nat.canonicalize
+1540 1539 234
+1541 Pair.match 1540
+1542 :b 1541
+1543 :b 1542
+1544 43 Nat.double
+1545 277 1544
+1546 :s 1545
+1547 :b 1546
+1548 1461 Nat.double
+1549 43 1548
+1550 29 1549
+1551 :c 1550
+1552 :b 1551
+1553 1552 1490
+1554 1547 1553
+1555 154 1554
+1556 42 1555
+1557 29 1556
+1558 :s 1557
+1559 Nat.Nat._lte_t:15 Nat.Nat._lte_body:17
+Nat.is_lte__fastest 1559
+1560 29 Nat.is_lte__fastest
+1561 29 1560
+1562 26 1561
+1563 1558 1562
+1564 705 1563
+1565 128 1564
+1566 112 1565
+1567 26 1566
+1568 498 1567
+1569 152 1568
+1570 545 1569
+1571 :c 1570
+1572 1543 1571
+Nat.Nat._divmod_bits:19 1572
+1573 :b Nat.Nat._divmod_bits:19
+1574 :b 1573
+1575 1574 △
+1576 1538 1575
+Nat.divmod__fastest 1576
+1577 744 Nat.divmod__fastest
+Nat.div__fastest 1577
 Nat.div Nat.div__fastest
-1388 :s △
-1389 :b 1388
-1390 :b 1389
-1391 :b 608
-1392 1391 22
-1393 1390 1392
-1394 188 1393
-1395 249 1394
-1396 fix 1395
-1397 18 1396
-1398 18 List.foldr__smallest
-1399 23 Nat.canonicalize__smallest
-1400 391 1399
-1401 :c 1400
-1402 Pair.match 1401
-1403 :b 1402
-1404 :b 1403
-1405 List.match 270
-1406 :b 1405
-1407 255 461
-1408 22 1407
-1409 :c 1408
-1410 :b 1409
-1411 1230 1410
-1412 1406 1411
-1413 fix 1412
-Nat.Nat._sub_wc:8 1413
-1414 :b Nat.Nat._sub_wc:8
-1415 :b 1414
-1416 1415 List.zip
-1417 1214 1416
-1418 1404 1417
-Nat.Nat._sub_check__smallest:10 1418
-1419 18 Nat.Nat._sub_check__smallest:10
-1420 :b 1246
-1421 :b 1214
-1422 18 :c
-1423 :b 20
-1424 847 1354
-1425 38 1424
-1426 :s 1425
-1427 :b 1426
-1428 608 :b
-1429 24 1428
-1430 1427 1429
-1431 1423 1430
-1432 100 1431
-1433 38 1432
-1434 22 1433
-1435 22 1434
-1436 1422 1435
-1437 553 1436
-1438 481 1437
-1439 146 1438
-1440 1421 1439
-1441 1420 1440
-Nat.Nat._divmod:16 1441
-1442 1419 Nat.Nat._divmod:16
-1443 1398 1442
-1444 100 1443
-1445 99 1444
-1446 1397 1445
-Nat.divmod_with_succ 1446
-1447 Nat.divmod_with_succ Nat.succ__smallest
-Nat.divmod__smallest 1447
-1448 619 Nat.divmod__smallest
-Nat.div__smallest 1448
-Nat.divmod Nat.divmod__fastest
-1449 Nat.match 52
-1450 :b 1449
-1451 :b 1450
-1452 147 Nat.add
-1453 145 1452
-1454 1391 1453
-1455 143 1454
-1456 19 1455
-1457 :c 1456
-Nat.mul 1457
-1458 22 Nat.mul
-1459 :c 1458
-1460 1451 1459
-1461 99 1460
-1462 97 1461
-1463 fix 1462
-Nat.factorial 1463
-1464 116 413
-1465 38 1464
-1466 413 1465
-1467 38 1466
-1468 255 1467
-Nat.Fib._at:1 1468
-1469 :k 844
-1470 Nat.Fib._at:1 1469
-1471 :b 1470
-1472 △ 52
-1473 1472 52
-1474 △ 1473
-1475 1472 △
-1476 1474 1475
-1477 18 1476
-1478 △ 1475
-1479 1478 621
-1480 18 1479
-1481 :b Nat.Fib._at:1
-1482 :b 1481
-1483 :b 1482
-1484 :b 1483
-1485 :b 182
-1486 18 Nat.mul
-1487 :b Nat.add
-1488 :b 1487
-1489 1488 Nat.mul
-1490 145 1489
-1491 38 1490
-1492 22 1491
-1493 1486 1492
-1494 1485 1493
-1495 552 1494
-1496 353 1495
-1497 146 1496
-1498 116 1497
-1499 99 1498
-1500 :s 1499
-1501 1500 1493
-1502 18 1501
-1503 :b 1502
-1504 :b 581
-1505 :b 1485
-1506 :b 1505
-1507 1506 1501
-1508 1504 1507
-1509 581 1508
-1510 580 1509
-1511 100 1510
-1512 145 1511
-1513 145 1512
-1514 1503 1513
-1515 1484 1514
-1516 353 1515
-1517 116 1516
-1518 38 1517
-1519 :c 1518
-1520 1481 1519
-1521 :c 1520
-Nat.Fib._mul:2 1521
-1522 18 Nat.Fib._mul:2
-1523 1522 Fn.pow_fast
-1524 1480 1523
-1525 1477 1524
-1526 1471 1525
-Nat.fib 1526
-1527 Bool.match Nat.double
-1528 1527 30
-1529 :b 1528
-1530 List.head_or △
-1531 1529 1530
-1532 :c 1531
-1533 List.foldl 1532
-1534 1533 △
-Nat.from_bin 1534
-1535 :b List.foldl
-1536 :b 1535
-1537 equal id
-1538 18 1537
-1539 354 compose
-1540 38 1539
-1541 :s 1540
-1542 1541 :i
-1543 99 1542
-1544 1538 1543
-Nat.Nat._smart_compose:11 1544
-1545 Nat.Nat._smart_compose:11 Nat.double
-1546 251 1545
-1547 :s 1546
-1548 :b 1272
-1549 :b Nat.double
-1550 1548 1549
-1551 1547 1550
-1552 List.foldl 1551
-1553 1552 id
-1554 :k 1553
-1555 248 1554
-1556 :b 1555
-1557 1556 List.reverse
-Nat.mul_const 1557
-1558 1488 Nat.mul_const
-1559 145 1558
-1560 38 1559
-1561 1536 1560
-1562 20 1561
-Nat.from_string_base 1562
-1563 Nat.from_string_base 634
-1564 :ct 632
-1565 Nat.add_const 1564
-1566 :b 1565
-1567 1194 1267
-Nat.Hex._nibble:1 1567
-1568 1566 Nat.Hex._nibble:1
-1569 Bool.match 1568
-1570 1569 Nat.Hex._nibble:1
-1571 :b 1570
-1572 :b Nat.is_zero
-1573 Nat.shr 66
-1574 1572 1573
-1575 1571 1574
-1576 :s 1575
-1577 1576 :i
-Nat.Hex._from_char:2 1577
-1578 1563 Nat.Hex._from_char:2
-Nat.from_hex 1578
-1579 Nat.from_string_base 1241
-1580 480 Nat.canonicalize
-1581 :s 1580
-1582 Nat.Nat._copy_step:19 △
-Nat.Nat._keep:21 1582
-1583 :b Nat.Nat._keep:21
-1584 188 1583
-1585 249 1584
-1586 fix 1585
-Nat.Nat._mask:25 1586
-1587 539 Nat.Nat._mask:25
-1588 22 1587
-1589 :s 1588
-1590 1131 Nat.pred
-1591 List.match 1590
-1592 :b 1591
-1593 23 Nat.Nat._keep:21
-1594 22 1593
-1595 :s 1594
-1596 Nat.Nat._flip_step:20 △
-1597 :c 1596
-1598 1595 1597
-1599 354 1598
-1600 99 1599
-1601 :s 1600
-1602 18 Nat.Nat._keep:21
-1603 24 1597
-1604 99 1603
-1605 1602 1604
-1606 1601 1605
-1607 38 1606
-1608 :c 1607
-1609 18 1608
-1610 38 1178
-1611 22 1610
-1612 1609 1611
-1613 1592 1612
-1614 fix 1613
-Nat.Nat._sub_chain:22 1614
-1615 618 Nat.Nat._sub_chain:22
-Nat.ncsub_const 1615
-1616 22 Nat.ncsub_const
-1617 :c 1616
+1578 :s △
+1579 :b 1578
+1580 :b 1579
+1581 25 Nat.double
+1582 :b 1581
+1583 1582 29
+1584 1580 1583
+1585 252 1584
+1586 275 1585
+1587 fix 1586
+1588 25 1587
+1589 25 List.foldr__smallest
+1590 43 Nat.canonicalize__smallest
+1591 437 1590
+1592 :c 1591
+1593 Pair.match 1592
+1594 :b 1593
+1595 :b 1594
+1596 List.match 299
+1597 :b 1596
+1598 283 546
+1599 29 1598
+1600 :c 1599
+1601 :b 1600
+1602 1420 1601
+1603 1597 1602
+1604 fix 1603
+Nat.Nat._sub_wc:10 1604
+1605 :b Nat.Nat._sub_wc:10
+1606 :b 1605
+1607 1606 List.zip
+1608 1404 1607
+1609 1595 1608
+Nat.Nat._sub_check__smallest:12 1609
+1610 25 Nat.Nat._sub_check__smallest:12
+1611 :b 1436
+1612 :b 1404
+1613 25 :c
+1614 :b 27
+1615 983 1544
+1616 42 1615
+1617 :s 1616
 1618 :b 1617
-1619 1618 Nat.Nat._mask:25
-1620 189 1619
-1621 189 1620
-1622 1589 1621
-1623 99 1622
-1624 97 1623
-1625 1581 1624
-1626 18 1625
-1627 354 △
-1628 99 1627
-1629 :s 1628
-1630 180 278
-1631 1629 1630
-1632 38 1631
-1633 :s 1632
-1634 1633 :i
-1635 List.foldr 1634
-1636 1635 △
-Nat.Nat._strip_high_run:24 1636
-1637 480 Nat.Nat._strip_high_run:24
-1638 1626 1637
-Nat.ncsub_const_block 1638
-1639 1195 Nat.ncsub_const_block
-Nat.sub_const_block 1639
-1640 Nat.sub_const_block 81
-Nat.sub_x_48 1640
-1641 1579 Nat.sub_x_48
-Nat.from_string 1641
-Memo.precompute_alt :i
-1642 :c 1045
-1643 :b 1642
-1644 1643 :k
-1645 38 1644
-1646 :s 1645
-1647 1646 844
-Memo.gen_leaf 1647
-1648 List.match Memo.gen_leaf
-1649 :b 1648
-1650 :b 1649
-1651 99 1644
-1652 :s 1651
-1653 :b 1652
-1654 :b 1653
-1655 :b 556
-1656 1655 589
-1657 18 1656
-1658 21 :b
-1659 145 1658
-1660 99 1659
-1661 22 1660
-1662 1657 1661
-1663 1654 1662
-Memo.mk_gen_fork 1663
-1664 22 Memo.mk_gen_fork
-1665 22 1664
-1666 22 1665
-1667 203 1666
-1668 1650 1667
-1669 134 1668
-Memo.gen_list 1669
-1670 :b 1046
+1619 1581 :b
+1620 44 1619
+1621 1618 1620
+1622 1614 1621
+1623 113 1622
+1624 42 1623
+1625 29 1624
+1626 29 1625
+1627 1613 1626
+1628 678 1627
+1629 567 1628
+1630 155 1629
+1631 1612 1630
+1632 1611 1631
+Nat.Nat._divmod:18 1632
+1633 1610 Nat.Nat._divmod:18
+1634 1589 1633
+1635 113 1634
+1636 112 1635
+1637 1588 1636
+Nat.divmod_with_succ 1637
+Nat.succ__smallest 486
+1638 Nat.divmod_with_succ Nat.succ__smallest
+Nat.divmod__smallest 1638
+1639 744 Nat.divmod__smallest
+Nat.div__smallest 1639
+Nat.divmod Nat.divmod__fastest
+1640 Nat.match 61
+1641 :b 1640
+1642 :b 1641
+1643 156 Nat.add
+1644 154 1643
+1645 1582 1644
+1646 152 1645
+1647 26 1646
+1648 :c 1647
+Nat.mul 1648
+1649 29 Nat.mul
+1650 :c 1649
+1651 1642 1650
+1652 112 1651
+1653 110 1652
+1654 fix 1653
+Nat.factorial 1654
+1655 128 498
+1656 42 1655
+1657 498 1656
+1658 42 1657
+1659 283 1658
+Nat.Fib._at:1 1659
+1660 :k 980
+1661 Nat.Fib._at:1 1660
+1662 :b 1661
+1663 392 61
+1664 △ 1663
+1665 1664 393
+1666 25 1665
+1667 394 473
+1668 25 1667
+1669 :b Nat.Fib._at:1
+1670 :b 1669
 1671 :b 1670
-1672 19 :b
-1673 18 1672
-1674 :b 1673
-1675 1674 22
-1676 1671 1675
-1677 116 1676
-1678 99 1677
-1679 845 1678
-Memo.mk_gen_stem 1679
-1680 Memo.mk_gen_stem Memo.gen_leaf
-Memo.gen_bool 1680
-1681 Memo.gen_list Memo.gen_bool
-1682 1681 66
-Memo.gen_ascii_low 1682
-1683 Memo.precompute_alt Memo.gen_ascii_low
-1684 1683 △
-1685 1684 Nat.sub_x_48
-Nat.From_string._decimal_digit:1 1685
-1686 18 Nat.From_string._decimal_digit:1
-1687 22 949
-1688 22 1687
-1689 115 1688
-1690 List.foldr 1689
-1691 1690 :i
-Memo.precompute_multi 1691
-1692 1681 632
-1693 △ 1692
-1694 1693 △
-1695 1693 1694
-1696 Memo.precompute_multi 1695
-1697 Nat.mul_const 1241
-1698 1487 1697
-1699 1696 1698
-Nat.From_string._pair_val_tab:2 1699
-1700 :b Nat.From_string._pair_val_tab:2
-1701 1700 Nat.From_string._decimal_digit:1
-1702 22 1701
-1703 1686 1702
-Nat.From_string._pair_val:3 1703
-1704 18 Nat.From_string._pair_val:3
-1705 1681 54
-Nat.From_string._gen_carry:4 1705
-1706 △ Nat.From_string._gen_carry:4
-1707 1706 △
-1708 Memo.precompute_multi 1707
-1709 :k 69
-1710 18 1709
-1711 1710 Nat.add
-1712 480 1711
-1713 :s 1712
-1714 :b 1713
-1715 480 652
-1716 22 1715
-1717 :s 1716
-1718 :b 1717
-1719 :b 1718
-1720 480 Nat.div2
-1721 22 1720
-1722 22 1721
-1723 22 1722
-1724 :s 1723
-1725 :b 1724
-1726 :c 1723
-1727 :b 1726
-1728 :b 1727
-1729 22 1712
-1730 :s 1729
-1731 :b 1730
-1732 :b 1731
-1733 :b 1732
-1734 :b 1733
-1735 :b 1734
-1736 :b 481
-1737 18 652
-1738 38 117
-1739 22 1738
-1740 1737 1739
-1741 116 1740
-1742 99 1741
-1743 1261 1742
-1744 1736 1743
-1745 100 1744
-1746 145 1745
-1747 145 1746
-1748 145 1747
-1749 99 1748
-1750 22 1749
-1751 :s 1750
-1752 :b 1751
-1753 146 1744
-1754 100 1753
-1755 145 1754
-1756 38 1755
-1757 22 1756
-1758 22 1757
-1759 22 1758
-1760 :s 1759
-1761 :b 1760
-1762 146 1753
-1763 100 1762
-1764 145 1763
-1765 99 1764
-1766 22 1765
-1767 :s 1766
-1768 :b 1767
-1769 :b 1768
-1770 146 1762
-1771 116 1770
-1772 38 1771
-1773 22 1772
-1774 22 1773
-1775 :s 1774
+1672 :b 1671
+1673 :b 191
+1674 25 Nat.mul
+1675 :b Nat.add
+1676 :b 1675
+1677 1676 Nat.mul
+1678 154 1677
+1679 42 1678
+1680 29 1679
+1681 1674 1680
+1682 1673 1681
+1683 677 1682
+1684 388 1683
+1685 155 1684
+1686 128 1685
+1687 112 1686
+1688 :s 1687
+1689 1688 1681
+1690 25 1689
+1691 :b 1690
+1692 :b 706
+1693 :b 1673
+1694 :b 1693
+1695 1694 1689
+1696 1692 1695
+1697 706 1696
+1698 705 1697
+1699 113 1698
+1700 154 1699
+1701 154 1700
+1702 1691 1701
+1703 1672 1702
+1704 388 1703
+1705 128 1704
+1706 42 1705
+1707 :c 1706
+1708 1669 1707
+1709 :c 1708
+Nat.Fib._mul:2 1709
+1710 25 Nat.Fib._mul:2
+1711 1710 Fn.pow_fast
+1712 1668 1711
+1713 1666 1712
+1714 1662 1713
+Nat.fib 1714
+1715 Bool.match Nat.double
+1716 1715 4
+1717 :b 1716
+1718 List.head_or △
+1719 1717 1718
+1720 :c 1719
+1721 List.foldl 1720
+1722 1721 △
+Nat.from_bin 1722
+1723 :b List.foldl
+1724 :b 1723
+1725 equal id
+1726 25 1725
+1727 389 compose
+1728 42 1727
+1729 :s 1728
+1730 1729 :i
+1731 112 1730
+1732 1726 1731
+Nat.Nat._smart_compose:13 1732
+1733 Nat.Nat._smart_compose:13 Nat.double
+1734 277 1733
+1735 :s 1734
+1736 :b 1462
+1737 :b Nat.double
+1738 1736 1737
+1739 1735 1738
+1740 List.foldl 1739
+1741 1740 id
+1742 :k 1741
+1743 274 1742
+1744 :b 1743
+1745 1744 List.reverse
+Nat.mul_const 1745
+1746 1676 Nat.mul_const
+1747 154 1746
+1748 42 1747
+1749 1724 1748
+1750 27 1749
+Nat.from_string_base 1750
+1751 Nat.from_string_base 758
+1752 :ct 756
+1753 Nat.add_const 1752
+1754 :b 1753
+1755 1 1363
+1756 △ 1755
+1757 △ 1756
+1758 919 △
+1759 △ 1758
+1760 △ 1759
+1761 1760 114
+1762 3 1761
+1763 1 1762
+1764 1760 1763
+1765 3 1764
+1766 1 1765
+1767 1760 1766
+1768 3 1767
+1769 1 1768
+1770 1760 1769
+1771 3 1770
+1772 1757 1771
+Nat.Hex._nibble:1 1772
+1773 1754 Nat.Hex._nibble:1
+1774 Bool.match 1773
+1775 1774 Nat.Hex._nibble:1
 1776 :b 1775
-1777 :b 1776
-1778 :b 1736
-1779 18 28
-1780 :b 1779
-1781 847 190
-1782 20 1781
-1783 145 1782
-1784 145 1783
-1785 1780 1784
-1786 1778 1785
-1787 552 1786
-1788 552 1787
-1789 353 1788
-1790 116 1789
-1791 145 1790
-1792 38 1791
-1793 22 1792
-1794 :c 1793
-1795 :b 1794
-1796 353 1787
-1797 116 1796
-1798 38 1797
-1799 :c 1798
-1800 :b 1799
-1801 846 :k
-1802 19 1801
-1803 22 1802
-1804 22 1803
-1805 1779 1804
-1806 1800 1805
-1807 1795 1806
-1808 1777 1807
-1809 1769 1808
-1810 1761 1809
-1811 1752 1810
-1812 18 1811
-1813 :b 1714
-1814 :b 1813
-1815 :b 1719
-1816 :b 1815
-1817 :b 1725
+1777 :b Nat.is_zero
+1778 Nat.shr 63
+1779 1777 1778
+1780 1776 1779
+1781 :s 1780
+1782 1781 :i
+Nat.Hex._from_char:2 1782
+1783 1751 Nat.Hex._from_char:2
+Nat.from_hex 1783
+1784 Nat.from_string_base 1431
+Nat.sub_x_48 1772
+1785 1784 Nat.sub_x_48
+Nat.from_string 1785
+Memo.precompute_alt :i
+1786 :c 1181
+1787 :b 1786
+1788 1787 :k
+1789 42 1788
+1790 :s 1789
+1791 1790 980
+Memo.gen_leaf 1791
+1792 List.match Memo.gen_leaf
+1793 :b 1792
+1794 :b 1793
+1795 112 1788
+1796 :s 1795
+1797 :b 1796
+1798 :b 1797
+1799 :b 681
+1800 1799 714
+1801 25 1800
+1802 28 :b
+1803 154 1802
+1804 112 1803
+1805 29 1804
+1806 1801 1805
+1807 1798 1806
+Memo.mk_gen_fork 1807
+1808 29 Memo.mk_gen_fork
+1809 29 1808
+1810 29 1809
+1811 230 1810
+1812 1794 1811
+1813 143 1812
+Memo.gen_list 1813
+1814 :b 1182
+1815 :b 1814
+1816 26 :b
+1817 25 1816
 1818 :b 1817
-1819 :b 1728
-1820 :b 1819
-1821 18 278
-1822 1821 293
-1823 1736 1822
-1824 146 1823
-1825 146 1824
-1826 146 1825
-1827 116 1826
-1828 145 1827
-1829 99 1828
-1830 :s 1829
-1831 :b 1830
-1832 :b 847
-1833 1246 278
-1834 1832 1833
-1835 1423 1834
-1836 146 1835
-1837 146 1836
-1838 146 1837
-1839 146 1838
-1840 116 1839
-1841 38 1840
-1842 :c 1841
-1843 :b 1842
-1844 :b 1423
-1845 :b 1844
-1846 1832 :c
-1847 146 1846
-1848 116 1847
-1849 145 1848
-1850 38 1849
-1851 :s 1850
-1852 1246 :c
-1853 1851 1852
-1854 1845 1853
-1855 1843 1854
-1856 1831 1855
-1857 1831 1856
-1858 1820 1857
-1859 1818 1858
-1860 1816 1859
-1861 1815 1860
-1862 1814 1861
-1863 480 1862
-1864 22 1863
-1865 22 1864
-1866 22 1865
-1867 22 1866
-1868 22 1867
-1869 22 1868
-1870 22 1869
-1871 1812 1870
-1872 1735 1871
-1873 1734 1872
-1874 1728 1873
-1875 1725 1874
-1876 1719 1875
-1877 1718 1876
-1878 1714 1877
-Nat.From_string._hp_entry:5 1878
-1879 100 1738
-1880 98 1879
-1881 18 1880
-1882 1881 557
-1883 Nat.From_string._hp_entry:5 1882
-1884 1708 1883
-Nat.From_string._hundred_plus_tab:6 1884
-1885 480 Nat.From_string._hundred_plus_tab:6
-1886 :c 1885
-1887 :b 1886
-1888 1887 201
-1889 Nat.From_string._hp_entry:5 1888
-1890 1708 1889
-Nat.From_string._hundred_plus_tab2:7 1890
-1891 18 Nat.From_string._hundred_plus_tab2:7
-1892 :b 1891
-1893 :c 1738
-1894 100 1893
-1895 98 1894
-1896 1892 1895
-Nat.From_string._hundred_plus:8 1896
-1897 22 Nat.From_string._hundred_plus:8
-1898 22 1897
-1899 1704 1898
-Nat.From_string._pair_step:9 1899
-1900 18 Nat.From_string._pair_step:9
-1901 :k 244
-1902 triage 1901
-1903 1902 △
-1904 99 117
-1905 97 1904
-1906 146 1905
-1907 100 1906
-1908 38 1907
-1909 22 1908
-1910 :c 1909
-1911 :b 1910
-1912 116 18
-1913 38 1912
-1914 :c 1913
-1915 1911 1914
-1916 119 1915
-Nat.From_string._pelim2:10 1916
-1917 :c Nat.From_string._pelim2:10
-1918 1903 1917
-Nat.From_string._pelim1:11 1918
-1919 18 Nat.From_string._pelim1:11
-1920 1919 Nat.From_string._pelim1:11
-1921 38 1920
-1922 22 1921
-1923 :c 1922
+1819 1818 29
+1820 1815 1819
+1821 128 1820
+1822 112 1821
+1823 981 1822
+Memo.mk_gen_stem 1823
+1824 Memo.mk_gen_stem Memo.gen_leaf
+Memo.gen_bool 1824
+1825 Memo.gen_list Memo.gen_bool
+1826 1825 63
+Memo.gen_ascii_low 1826
+1827 Memo.precompute_alt Memo.gen_ascii_low
+1828 1827 △
+1829 1828 Nat.sub_x_48
+Nat.From_string._decimal_digit:1 1829
+1830 25 Nat.From_string._decimal_digit:1
+1831 29 1085
+1832 29 1831
+1833 127 1832
+1834 List.foldr 1833
+1835 1834 :i
+Memo.precompute_multi 1835
+1836 1825 756
+1837 △ 1836
+1838 1837 △
+1839 1837 1838
+1840 Memo.precompute_multi 1839
+1841 Nat.mul_const 1431
+1842 1675 1841
+1843 1840 1842
+Nat.From_string._pair_val_tab:2 1843
+1844 :b Nat.From_string._pair_val_tab:2
+1845 1844 Nat.From_string._decimal_digit:1
+1846 29 1845
+1847 1830 1846
+Nat.From_string._pair_val:3 1847
+1848 25 Nat.From_string._pair_val:3
+1849 1825 78
+Nat.From_string._gen_carry:4 1849
+1850 △ Nat.From_string._gen_carry:4
+1851 1850 △
+1852 Memo.precompute_multi 1851
+1853 :k 84
+1854 25 1853
+1855 1854 Nat.add
+1856 566 1855
+1857 :s 1856
+1858 :b 1857
+1859 566 777
+1860 29 1859
+1861 :s 1860
+1862 :b 1861
+1863 :b 1862
+1864 566 Nat.div2
+1865 29 1864
+1866 29 1865
+1867 29 1866
+1868 :s 1867
+1869 :b 1868
+1870 :c 1867
+1871 :b 1870
+1872 :b 1871
+1873 29 1856
+1874 :s 1873
+1875 :b 1874
+1876 :b 1875
+1877 :b 1876
+1878 :b 1877
+1879 :b 1878
+1880 :b 567
+1881 25 777
+1882 42 565
+1883 29 1882
+1884 1881 1883
+1885 128 1884
+1886 112 1885
+1887 969 1886
+1888 1880 1887
+1889 113 1888
+1890 154 1889
+1891 154 1890
+1892 154 1891
+1893 112 1892
+1894 29 1893
+1895 :s 1894
+1896 :b 1895
+1897 155 1888
+1898 113 1897
+1899 154 1898
+1900 42 1899
+1901 29 1900
+1902 29 1901
+1903 29 1902
+1904 :s 1903
+1905 :b 1904
+1906 155 1897
+1907 113 1906
+1908 154 1907
+1909 112 1908
+1910 29 1909
+1911 :s 1910
+1912 :b 1911
+1913 :b 1912
+1914 155 1906
+1915 128 1914
+1916 42 1915
+1917 29 1916
+1918 29 1917
+1919 :s 1918
+1920 :b 1919
+1921 :b 1920
+1922 :b 1880
+1923 25 36
 1924 :b 1923
-1925 :c Nat.From_string._pair_val:3
-1926 1924 1925
-1927 840 1926
-Nat.From_string._elim_e2:13 1927
-1928 :c Nat.From_string._elim_e2:13
-1929 840 1928
-Nat.From_string._elim_e1:14 1929
-1930 :c Nat.From_string._elim_e1:14
-Nat.From_string._from_even:17 1930
-1931 triage Nat.From_string._from_even:17
-1932 188 Nat.From_string._decimal_digit:1
-1933 triage 1932
-1934 1933 △
-1935 :b 1686
-1936 :b 1919
-1937 :b Nat.From_string._pelim1:11
-1938 :b 1937
-1939 1938 △
-1940 1936 1939
-1941 116 1940
-1942 145 1941
-1943 1935 1942
-1944 1934 1943
-Nat.From_string._elim_o2:15 1944
-1945 :c Nat.From_string._elim_o2:15
-1946 840 1945
-Nat.From_string._elim_o:16 1946
-1947 :c Nat.From_string._elim_o:16
-Nat.From_string._from_odd:18 1947
-1948 :k Nat.From_string._from_odd:18
-1949 1931 1948
-1950 1949 △
-Nat.From_string._parity:19 1950
-1951 :b Nat.From_string._parity:19
-1952 :b 384
-1953 188 183
-1954 1952 1953
-1955 :c 1954
-1956 :k 1955
-1957 248 1956
-1958 :c 1957
-1959 self_apply 1958
-Nat.From_string._odd_len:12 1959
-1960 1951 Nat.From_string._odd_len:12
-1961 1900 1960
-1962 :s 1961
-1963 1962 :i
-Nat.from_string__fastest 1963
-1964 :c Nat.is_lte
-1965 18 1964
-1966 339 Nat.is_lte
-1967 99 1966
-1968 22 1967
-1969 1965 1968
-Nat.in_range 1969
-1970 1304 Nat.is_lte
-Nat.is_gt 1970
-Nat.is_gte 1964
-1971 1304 Nat.is_gte
-Nat.is_lt 1971
-1972 18 Bool.xor
-1973 99 Bool.match
-1974 22 1973
-1975 1972 1974
-1976 255 1975
-1977 List.foldl__smallest 1976
-1978 1977 true
-1979 :b 1978
-1980 :b 1979
-1981 1980 List.zip
-Nat.is_lte__smallest 1981
-1982 :s 1973
-1983 1982 Nat.is_lte
-Nat.max 1983
-1984 List.foldl Nat.max
-1985 1984 △
-Nat.max_list 1985
-1986 :c Bool.match
-1987 99 1986
-1988 :s 1987
-1989 1988 Nat.is_lte
-Nat.min 1989
-1990 247 Nat.divmod__fastest
-Nat.mod__fastest 1990
+1925 983 279
+1926 27 1925
+1927 154 1926
+1928 154 1927
+1929 1924 1928
+1930 1922 1929
+1931 677 1930
+1932 677 1931
+1933 388 1932
+1934 128 1933
+1935 154 1934
+1936 42 1935
+1937 29 1936
+1938 :c 1937
+1939 :b 1938
+1940 388 1931
+1941 128 1940
+1942 42 1941
+1943 :c 1942
+1944 :b 1943
+1945 982 :k
+1946 26 1945
+1947 29 1946
+1948 29 1947
+1949 1923 1948
+1950 1944 1949
+1951 1939 1950
+1952 1921 1951
+1953 1913 1952
+1954 1905 1953
+1955 1896 1954
+1956 25 1955
+1957 :b 1858
+1958 :b 1957
+1959 :b 1863
+1960 :b 1959
+1961 :b 1869
+1962 :b 1961
+1963 :b 1872
+1964 :b 1963
+1965 25 307
+1966 1965 322
+1967 1880 1966
+1968 155 1967
+1969 155 1968
+1970 155 1969
+1971 128 1970
+1972 154 1971
+1973 112 1972
+1974 :s 1973
+1975 :b 1974
+1976 :b 983
+1977 1436 307
+1978 1976 1977
+1979 1614 1978
+1980 155 1979
+1981 155 1980
+1982 155 1981
+1983 155 1982
+1984 128 1983
+1985 42 1984
+1986 :c 1985
+1987 :b 1986
+1988 :b 1614
+1989 :b 1988
+1990 1976 :c
+1991 155 1990
+1992 128 1991
+1993 154 1992
+1994 42 1993
+1995 :s 1994
+1996 1436 :c
+1997 1995 1996
+1998 1989 1997
+1999 1987 1998
+2000 1975 1999
+2001 1975 2000
+2002 1964 2001
+2003 1962 2002
+2004 1960 2003
+2005 1959 2004
+2006 1958 2005
+2007 566 2006
+2008 29 2007
+2009 29 2008
+2010 29 2009
+2011 29 2010
+2012 29 2011
+2013 29 2012
+2014 29 2013
+2015 1956 2014
+2016 1879 2015
+2017 1878 2016
+2018 1872 2017
+2019 1869 2018
+2020 1863 2019
+2021 1862 2020
+2022 1858 2021
+Nat.From_string._hp_entry:5 2022
+2023 113 1882
+2024 111 2023
+2025 25 2024
+2026 2025 682
+2027 Nat.From_string._hp_entry:5 2026
+2028 1852 2027
+Nat.From_string._hundred_plus_tab:6 2028
+2029 566 Nat.From_string._hundred_plus_tab:6
+2030 :c 2029
+2031 :b 2030
+2032 2031 228
+2033 Nat.From_string._hp_entry:5 2032
+2034 1852 2033
+Nat.From_string._hundred_plus_tab2:7 2034
+2035 25 Nat.From_string._hundred_plus_tab2:7
+2036 :b 2035
+2037 :c 1882
+2038 113 2037
+2039 111 2038
+2040 2036 2039
+Nat.From_string._hundred_plus:8 2040
+2041 29 Nat.From_string._hundred_plus:8
+2042 29 2041
+2043 1848 2042
+Nat.From_string._pair_step:9 2043
+2044 25 Nat.From_string._pair_step:9
+2045 :k 7
+2046 triage 2045
+2047 2046 △
+2048 112 565
+2049 110 2048
+2050 155 2049
+2051 113 2050
+2052 42 2051
+2053 29 2052
+2054 :c 2053
+2055 :b 2054
+2056 128 25
+2057 42 2056
+2058 :c 2057
+2059 2055 2058
+2060 845 2059
+Nat.From_string._pelim2:10 2060
+2061 :c Nat.From_string._pelim2:10
+2062 2047 2061
+Nat.From_string._pelim1:11 2062
+2063 25 Nat.From_string._pelim1:11
+2064 2063 Nat.From_string._pelim1:11
+2065 42 2064
+2066 29 2065
+2067 :c 2066
+2068 :b 2067
+2069 :c Nat.From_string._pair_val:3
+2070 2068 2069
+2071 976 2070
+Nat.From_string._elim_e2:13 2071
+2072 :c Nat.From_string._elim_e2:13
+2073 976 2072
+Nat.From_string._elim_e1:14 2073
+2074 :c Nat.From_string._elim_e1:14
+Nat.From_string._from_even:17 2074
+2075 triage Nat.From_string._from_even:17
+2076 252 Nat.From_string._decimal_digit:1
+2077 triage 2076
+2078 2077 △
+2079 :b 1830
+2080 :b 2063
+2081 :b Nat.From_string._pelim1:11
+2082 :b 2081
+2083 2082 △
+2084 2080 2083
+2085 128 2084
+2086 154 2085
+2087 2079 2086
+2088 2078 2087
+Nat.From_string._elim_o2:15 2088
+2089 :c Nat.From_string._elim_o2:15
+2090 976 2089
+Nat.From_string._elim_o:16 2090
+2091 :c Nat.From_string._elim_o:16
+Nat.From_string._from_odd:18 2091
+2092 :k Nat.From_string._from_odd:18
+2093 2075 2092
+2094 2093 △
+Nat.From_string._parity:19 2094
+2095 :b Nat.From_string._parity:19
+2096 List.match true
+2097 :b 2096
+2098 252 364
+2099 2097 2098
+2100 :c 2099
+2101 :k 2100
+2102 274 2101
+2103 :c 2102
+2104 self_apply 2103
+Nat.From_string._odd_len:12 2104
+2105 2095 Nat.From_string._odd_len:12
+2106 2044 2105
+2107 :s 2106
+2108 2107 :i
+Nat.from_string__fastest 2108
+2109 :c Nat.is_lte
+2110 25 2109
+2111 374 Nat.is_lte
+2112 112 2111
+2113 29 2112
+2114 2110 2113
+Nat.in_range 2114
+2115 1494 Nat.is_lte
+Nat.is_gt 2115
+Nat.is_gte 2109
+2116 1494 Nat.is_gte
+Nat.is_lt 2116
+2117 25 Bool.xor
+2118 112 Bool.match
+2119 29 2118
+2120 2117 2119
+2121 283 2120
+2122 List.foldl__smallest 2121
+2123 2122 true
+2124 :b 2123
+2125 :b 2124
+2126 2125 List.zip
+Nat.is_lte__smallest 2126
+2127 :s 2118
+2128 2127 Nat.is_lte
+Nat.max 2128
+2129 List.foldl Nat.max
+2130 2129 △
+Nat.max_list 2130
+2131 :c Bool.match
+2132 112 2131
+2133 :s 2132
+2134 2133 Nat.is_lte
+Nat.min 2134
+2135 273 Nat.divmod__fastest
+Nat.mod__fastest 2135
 Nat.mod Nat.mod__fastest
-1991 247 Nat.divmod__smallest
-Nat.mod__smallest 1991
-1992 251 1549
-1993 :s 1992
-1994 1993 1550
-1995 List.foldl 1994
-1996 :b 1995
-1997 :c 390
-1998 1996 1997
-1999 248 1998
-2000 :b 1999
-2001 2000 List.reverse
-Nat.mul_const_naive 2001
+2136 273 Nat.divmod__smallest
+Nat.mod__smallest 2136
+2137 277 1737
+2138 :s 2137
+2139 2138 1738
+2140 List.foldl 2139
+2141 :b 2140
+2142 :c 436
+2143 2141 2142
+2144 274 2143
+2145 :b 2144
+2146 2145 List.reverse
+Nat.mul_const_naive 2146
 Nat.ncsub Nat.ncsub__fastest
-2002 Bool.match 52
-2003 2002 2
-2004 Bool.match 2003
-2005 Bool.match 10
-2006 2005 52
-2007 2004 2006
-2008 Bool.match 2007
-2009 Bool.match 2006
-2010 30 true
-2011 Bool.match 2010
-2012 2011 10
-2013 2009 2012
-2014 2008 2013
-Nat.sub_3bits 2014
-2015 255 Nat.sub_3bits
-2016 :c 2015
-2017 18 2016
-2018 413 209
-2019 145 2018
-2020 38 2019
-2021 22 2020
-2022 2017 2021
-2023 249 2022
-2024 fix 2023
-Nat.Nat._sub__smallest:6 2024
-2025 :b Nat.Nat._sub__smallest:6
-2026 :b 2025
-2027 2026 List.zip
-2028 1214 2027
-Nat.ncsub__smallest 2028
-2029 Nat.ncsub_const_block 81
-Nat.ncsub_x_48 2029
-2030 Nat.ncsub_const_block 1239
-Nat.ncsub_x_65 2030
-2031 Nat.ncsub_const_block 82
-Nat.ncsub_x_97 2031
-2032 18 52
-2033 1486 Fn.pow_fast
-2034 2032 2033
-2035 :c 2034
-Nat.pow 2035
-2036 608 Fn.pow
-2037 2032 2036
-Nat.pow2 2037
-2038 List.foldl Nat.mul
-2039 2038 52
-Nat.product 2039
-2040 21 Fn.pow
-Nat.shl 2040
-2041 1195 Nat.ncsub__smallest
-Nat.sub__smallest 2041
-2042 1195 Nat.ncsub_const
-Nat.sub_const 2042
-2043 Nat.sub_const_block 1239
-Nat.sub_x_65 2043
-2044 Nat.sub_const_block 82
-Nat.sub_x_97 2044
-2045 List.foldl Nat.add
-2046 2045 △
-Nat.sum 2046
-2047 :b 1283
-2048 △ 81
-2049 2048 △
-2050 18 2049
-2051 :b 2050
-2052 :b 2051
-2053 :b 510
-2054 22 Nat.shr
-2055 22 2054
-2056 19 2055
-2057 222 2056
-2058 552 2057
-2059 580 2058
-2060 100 2059
-2061 38 2060
-2062 22 2061
-2063 :s 2062
-2064 222 215
-2065 1485 2064
-2066 2063 2065
-2067 2053 2066
-2068 135 2067
-Nat.Bits._digits_pow2:2 2068
-2069 1423 Nat.Bits._digits_pow2:2
-2070 355 2069
-2071 2052 2070
-2072 100 2071
-2073 2047 2072
-Nat.to_string_pow2 2073
-2074 Nat.to_string_pow2 52
-2075 2074 1212
-Nat.to_bin 2075
-2076 List.match 2048
-2077 :b Nat.bits_to_dstring
-2078 :b 2077
-2079 2078 △
-2080 2076 2079
-Nat.to_bits_dstring 2080
-2081 18 2048
-2082 :c 831
-2083 :b 2082
-2084 38 23
-2085 2083 2084
-2086 553 2085
-2087 116 2086
-2088 145 2087
-2089 145 2088
-2090 38 2089
-2091 :c 2090
-2092 :b 2091
-2093 :b Nat.divmod
-2094 :b 2093
-2095 2094 △
-2096 38 2095
-2097 :c 2096
-2098 2092 2097
-2099 2053 2098
-2100 135 2099
-Nat.Nat._to_digits:18 2100
-2101 Nat.Nat._to_digits:18 1241
-2102 2101 1212
-2103 251 2102
-2104 2081 2103
-2105 :s 2104
-2106 2105 Nat.is_zero
-Nat.to_dstring 2106
-2107 Nat.to_string_pow2 632
-2108 2107 Nat.Hex._to_char:4
-Nat.to_hex 2108
-2109 1423 Nat.Nat._to_digits:18
-2110 355 2109
-2111 2052 2110
-2112 100 2111
-2113 2047 2112
-Nat.to_string_base 2113
-2114 Nat.to_string_base 1241
-2115 2114 1212
-Nat.to_string 2115
-Nat.to_source Nat.to_string
-2116 Nat.Bits._bitwise:1 Bool.xor
-Nat.xor 2116
-Nat.zero △
-2117 19 Option.match
-2118 :c 2117
-Option.alt 2118
-Option.bind 714
-2119 715 666
-2120 :c 2119
-2121 715 2120
-Option.both 2121
-2122 715 23
-Option.map 2122
-2123 :c Option.match
-2124 99 2123
-2125 :c 2124
-2126 134 2125
-Option.repeatedly 2126
-2127 :b Option.map
-2128 2127 △
-2129 :c 2128
-2130 715 2129
-2131 :c 2130
-2132 List.foldr 2131
-2133 2132 1
-Option.sequence 2133
-2134 :ct 85
-2135 :k 2134
-2136 △ 2135
-2137 :ct 2134
-2138 △ 2137
-2139 2136 72
-2140 2138 2139
-2141 2136 2140
-2142 Option.match 2141
-2143 :b 2142
-2144 :k 1241
-2145 :k 2144
-2146 △ 2145
-2147 :ct 86
-2148 △ 2147
-2149 71 637
-2150 2148 2149
-2151 2138 2150
-2152 90 2151
-2153 2146 2152
-2154 List.concat 2153
-2155 :b 2154
-2156 :b 2155
-2157 :ct 2144
-2158 △ 2157
-2159 2158 △
-2160 18 2159
-2161 :b 2160
-2162 2161 241
-2163 2156 2162
-2164 2143 2163
-Option.to_source 2164
-2165 :s 273
-2166 2165 :i
-2167 255 2166
-Pair.map_both 2167
-2168 255 23
-Pair.map_fst 2168
-2169 255 208
-Pair.map_snd 2169
-2170 Pair.match 39
-Pair.swap 2170
-2171 :k 1564
-2172 :ct 2171
-2173 :ct 2172
-2174 :k 2173
-2175 :ct 2174
-2176 :ct 2175
-2177 :k 2176
-2178 :k 2177
-2179 :ct 2178
-2180 :ct 2179
-2181 △ 2180
-2182 2181 637
-2183 2146 2182
-2184 List.concat 2183
-2185 :b 2184
-2186 :b 2185
-2187 :b 2186
-2188 :b 2187
-2189 List.concat 637
-2190 :b 2189
-2191 :b 2190
-2192 2191 2162
-2193 18 2192
-2194 145 241
-2195 38 2194
-2196 22 2195
-2197 2193 2196
-2198 2188 2197
-2199 413 2198
-Pair.to_source 2199
-2200 119 2168
-2201 triage 2200
-2202 2201 10
-2203 2202 △
-2204 List.foldr 2203
-2205 2204 △
-2206 618 2205
-Serialize.bitstr_decode 2206
-2207 compose Serialize.bitstr_decode
-2208 List.take 66
-2209 :b 2208
-2210 1 101
-2211 1 2210
-2212 1 2211
-2213 1 2212
-2214 18 2213
-2215 Nat.add_const 632
-2216 18 2215
-2217 :ct 54
-2218 :ct 2217
-2219 :k 2218
-2220 Bool.match 2219
-2221 :ct 2218
-2222 2220 2221
-2223 :b 2222
-2224 :b 1530
-2225 :b 2224
-2226 2225 Nat.shr
-Serialize.Base64._bit:5 2226
-2227 Serialize.Base64._bit:5 621
-2228 2223 2227
-2229 188 2228
-2230 251 2229
-2231 2216 2230
-2232 :s 2231
-2233 Serialize.Base64._bit:5 632
-2234 2232 2233
-2235 :s 2234
-2236 2235 :i
-2237 Bool.match 2236
-2238 Bool.match 2030
-2239 Nat.sub 82
-2240 :k 84
-2241 2239 2240
-2242 Nat.ncsub_const_block 2241
-2243 2238 2242
-2244 :b 2243
-2245 Serialize.Base64._bit:5 622
-2246 2244 2245
-2247 :s 2246
-2248 2247 :i
-2249 2237 2248
-2250 :b 2249
-2251 Serialize.Base64._bit:5 66
+2147 Bool.match 61
+2148 2147 2
+2149 Bool.match 2148
+2150 Bool.match 17
+2151 2150 61
+2152 2149 2151
+2153 Bool.match 2152
+2154 Bool.match 2151
+2155 4 true
+2156 Bool.match 2155
+2157 2156 17
+2158 2154 2157
+2159 2153 2158
+Nat.sub_3bits 2159
+2160 283 Nat.sub_3bits
+2161 :c 2160
+2162 25 2161
+2163 498 236
+2164 154 2163
+2165 42 2164
+2166 29 2165
+2167 2162 2166
+2168 275 2167
+2169 fix 2168
+Nat.Nat._sub__smallest:8 2169
+2170 :b Nat.Nat._sub__smallest:8
+2171 :b 2170
+2172 2171 List.zip
+2173 1404 2172
+Nat.ncsub__smallest 2173
+2174 56 Nat.pred
+2175 List.match 2174
+2176 :b 2175
+2177 1 1760
+2178 △ 2177
+2179 △ 2178
+2180 2179 1
+2181 215 2180
+Nat.Nat._keep:23 2181
+2182 43 Nat.Nat._keep:23
+2183 29 2182
+2184 :s 2183
+2185 Nat.Nat._flip_step:22 △
+2186 :c 2185
+2187 2184 2186
+2188 389 2187
+2189 112 2188
+2190 :s 2189
+2191 25 Nat.Nat._keep:23
+2192 44 2186
+2193 112 2192
+2194 2191 2193
+2195 2190 2194
+2196 42 2195
+2197 :c 2196
+2198 25 2197
+2199 42 1314
+2200 29 2199
+2201 2198 2200
+2202 2176 2201
+2203 fix 2202
+Nat.Nat._sub_chain:24 2203
+2204 743 Nat.Nat._sub_chain:24
+Nat.ncsub_const 2204
+2205 566 Nat.canonicalize
+2206 :s 2205
+2207 :b Nat.Nat._keep:23
+2208 252 2207
+2209 275 2208
+2210 fix 2209
+Nat.Nat._mask:27 2210
+2211 664 Nat.Nat._mask:27
+2212 29 2211
+2213 :s 2212
+2214 29 Nat.ncsub_const
+2215 :c 2214
+2216 :b 2215
+2217 2216 Nat.Nat._mask:27
+2218 278 2217
+2219 278 2218
+2220 2213 2219
+2221 112 2220
+2222 110 2221
+2223 2206 2222
+2224 25 2223
+2225 389 △
+2226 112 2225
+2227 :s 2226
+2228 189 307
+2229 2227 2228
+2230 42 2229
+2231 :s 2230
+2232 2231 :i
+2233 List.foldr 2232
+2234 2233 △
+Nat.Nat._strip_high_run:26 2234
+2235 566 Nat.Nat._strip_high_run:26
+2236 2224 2235
+Nat.ncsub_const_block 2236
+Nat.ncsub_x_48 1771
+2237 △ 24
+2238 △ 2237
+2239 2238 2
+2240 1 2239
+2241 △ 2240
+2242 △ 2241
+2243 919 33
+2244 △ 2243
+2245 △ 2244
+2246 2245 17
+2247 2242 2246
+2248 1 2247
+2249 △ 2248
+2250 △ 2249
+2251 194 223
 2252 2250 2251
-2253 :s 2252
-2254 2253 :i
-Serialize.Base64._b64_index:6 2254
-2255 241 Serialize.Base64._b64_index:6
-2256 2214 2255
-2257 2209 2256
-2258 241 2257
-2259 List.foldr 2258
-2260 2259 △
-Serialize.Base64._of_base64:7 2260
-2261 2207 Serialize.Base64._of_base64:7
-Serialize.base64_decode 2261
-2262 :b 2225
-2263 :b 2262
-2264 :b 2263
-2265 :b 2264
-2266 34 244
-2267 255 2266
-Serialize.Base64._pair_at:3 2267
-2268 :c Serialize.Base64._pair_at:3
-2269 :b 2268
-2270 :b 2269
-2271 :b 2270
-2272 :b 2271
-2273 :b 2272
-2274 let 2167
-2275 let 547
-2276 :b 2275
-2277 △ 1239
-2278 :ct 634
-2279 :k 2278
-2280 △ 2279
-2281 :ct 2278
-2282 △ 2281
-2283 :ct 633
-2284 :k 2283
-2285 :k 2284
-2286 △ 2285
-2287 :ct 2284
-2288 △ 2287
-2289 :ct 2283
-2290 :k 2289
-2291 △ 2290
-2292 :ct 2289
-2293 △ 2292
-2294 :k 2171
-2295 :k 2294
-2296 △ 2295
-2297 :ct 2294
-2298 △ 2297
-2299 :k 2172
-2300 △ 2299
-2301 △ 2173
-2302 :ct 1564
-2303 :k 2302
-2304 :k 2303
-2305 △ 2304
-2306 :ct 2303
-2307 △ 2306
-2308 :ct 2302
-2309 :k 2308
-2310 △ 2309
-2311 :ct 2308
-2312 △ 2311
-2313 :k 2145
-2314 △ 2313
-2315 :ct 2145
-2316 △ 2315
-2317 :k 2157
-2318 △ 2317
-2319 :ct 2157
-2320 △ 2319
-2321 :ct 1241
-2322 :k 2321
-2323 :k 2322
+2253 △ 2252
+2254 △ 2253
+2255 19 6
+2256 2254 2255
+2257 △ 2256
+2258 △ 2257
+2259 1 2258
+2260 △ 2259
+2261 △ 2260
+2262 2261 1
+2263 3 2262
+2264 1 2263
+2265 △ 2264
+2266 △ 2265
+2267 1 1771
+2268 1760 2267
+2269 3 2268
+2270 1 2269
+2271 1760 2270
+2272 3 2271
+2273 2266 2272
+Nat.ncsub_x_65 2273
+2274 2266 2269
+Nat.ncsub_x_97 2274
+2275 25 61
+2276 1674 Fn.pow_fast
+2277 2275 2276
+2278 :c 2277
+Nat.pow 2278
+2279 1581 Fn.pow
+2280 2275 2279
+Nat.pow2 2280
+2281 472 613
+Nat.pred__smallest 2281
+2282 List.foldl Nat.mul
+2283 2282 61
+Nat.product 2283
+2284 28 Fn.pow
+Nat.shl 2284
+2285 1365 Nat.ncsub__smallest
+Nat.sub__smallest 2285
+2286 1365 Nat.ncsub_const
+Nat.sub_const 2286
+2287 1365 Nat.ncsub_const_block
+Nat.sub_const_block 2287
+2288 1757 2273
+Nat.sub_x_65 2288
+2289 1757 2274
+Nat.sub_x_97 2289
+2290 List.foldl Nat.add
+2291 2290 △
+Nat.sum 2291
+2292 :b 1473
+2293 1380 △
+2294 25 2293
+2295 :b 2294
+2296 :b 2295
+2297 :b 635
+2298 29 Nat.shr
+2299 29 2298
+2300 26 2299
+2301 249 2300
+2302 677 2301
+2303 705 2302
+2304 113 2303
+2305 42 2304
+2306 29 2305
+2307 :s 2306
+2308 249 242
+2309 1673 2308
+2310 2307 2309
+2311 2297 2310
+2312 144 2311
+Nat.Bits._digits_pow2:2 2312
+2313 1614 Nat.Bits._digits_pow2:2
+2314 390 2313
+2315 2296 2314
+2316 113 2315
+2317 2292 2316
+Nat.to_string_pow2 2317
+2318 Nat.to_string_pow2 61
+2319 2318 1402
+Nat.to_bin 2319
+2320 △ 1380
+2321 2320 △
+2322 △ 2321
+2323 1 1401
 2324 △ 2323
-2325 :ct 2322
-2326 △ 2325
-2327 :ct 2321
-2328 :k 2327
-2329 △ 2328
-2330 :ct 2327
-2331 △ 2330
-2332 :k 624
-2333 :k 2332
-2334 △ 2333
-2335 :ct 2332
-2336 △ 2335
-2337 :k 625
-2338 △ 2337
-2339 :k 1206
-2340 △ 2339
-2341 :ct 1206
-2342 △ 2341
-2343 △ 1709
-2344 :ct 77
-2345 △ 2344
-2346 :k 2240
-2347 :k 2346
-2348 △ 2347
-2349 :ct 2346
-2350 △ 2349
-2351 :ct 2240
-2352 :k 2351
-2353 △ 2352
-2354 :ct 2351
-2355 △ 2354
-2356 :k 60
-2357 :k 2356
-2358 △ 2357
-2359 :ct 2356
-2360 △ 2359
-2361 :k 630
-2362 △ 2361
-2363 :ct 630
-2364 △ 2363
-2365 :k 2217
-2366 :k 2365
-2367 :k 2366
-2368 △ 2367
-2369 :ct 2366
-2370 △ 2369
-2371 :ct 2365
-2372 :k 2371
-2373 △ 2372
-2374 △ 1206
-2375 △ 69
-2376 △ 77
-2377 △ 2346
-2378 △ 2351
-2379 △ 86
-2380 △ 2134
-2381 △ 2356
-2382 △ 61
-2383 △ 2327
-2384 :ct 640
-2385 △ 2384
-2386 2385 △
-2387 2383 2386
-2388 2382 2387
-2389 2381 2388
-2390 2380 2389
-2391 2379 2390
-2392 2378 2391
-2393 2377 2392
-2394 2376 2393
-2395 2375 2394
-2396 2374 2395
-2397 2048 2396
-2398 2373 2397
-2399 2370 2398
-2400 2368 2399
-2401 2364 2400
-2402 2362 2401
-2403 65 2402
-2404 59 2403
-2405 90 2404
-2406 63 2405
-2407 2360 2406
-2408 2358 2407
-2409 2138 2408
-2410 2136 2409
-2411 2148 2410
-2412 88 2411
-2413 2355 2412
-2414 2353 2413
-2415 2350 2414
-2416 2348 2415
-2417 2345 2416
-2418 79 2417
-2419 71 2418
-2420 2343 2419
-2421 2342 2420
-2422 2340 2421
-2423 83 2422
-2424 2338 2423
-2425 2336 2424
-2426 2334 2425
-2427 2331 2426
-2428 2329 2427
-2429 2326 2428
-2430 2324 2429
-2431 2320 2430
-2432 2318 2431
-2433 2316 2432
-2434 2314 2433
-2435 2312 2434
-2436 2310 2435
-2437 2307 2436
-2438 2305 2437
-2439 2301 2438
-2440 2300 2439
-2441 2298 2440
-2442 2296 2441
-2443 2293 2442
-2444 2291 2443
-2445 2288 2444
-2446 2286 2445
-2447 2282 2446
-2448 2280 2447
-2449 2277 2448
-Serialize.Base64._alphabet:1 2449
-2450 18 Serialize.Base64._alphabet:1
-2451 :b 2450
-2452 :b 120
-2453 2452 117
-2454 2452 2453
-2455 2452 2454
-2456 2452 2455
-2457 2451 2456
-2458 18 2457
-2459 481 140
-2460 99 2459
-2461 2458 2460
-2462 2276 2461
-2463 2274 2462
-Serialize.Base64._alphabet_tree:2 2463
-2464 18 Serialize.Base64._alphabet_tree:2
-2465 2464 Serialize.Base64._pair_at:3
-2466 2269 2465
-2467 2270 2466
-2468 2271 2467
-2469 2272 2468
-2470 2273 2469
-2471 2265 2470
-Serialize.Base64._alphabet_get:4 2471
-2472 19 Serialize.Base64._alphabet_get:4
-2473 19 2472
-2474 19 2473
-2475 19 2474
-2476 19 2475
-2477 23 2476
-2478 19 2477
-2479 539 2478
-2480 :s 2479
-2481 :b 2480
-2482 20 Serialize.Base64._alphabet_get:4
-2483 20 2482
-2484 20 2483
-2485 20 2484
-2486 24 2485
-2487 20 2486
-2488 572 2487
-2489 99 2488
-2490 :s 2489
-2491 :b 2490
-2492 :b 572
-2493 1423 Serialize.Base64._alphabet_get:4
-2494 1423 2493
-2495 1423 2494
-2496 182 2495
-2497 1423 2496
-2498 2492 2497
-2499 100 2498
-2500 99 2499
-2501 :s 2500
-2502 :b 2501
-2503 :b 2492
-2504 1844 Serialize.Base64._alphabet_get:4
-2505 1844 2504
-2506 1485 2505
-2507 1844 2506
-2508 2503 2507
-2509 580 2508
-2510 100 2509
-2511 99 2510
-2512 :s 2511
-2513 :b 2512
-2514 :b 2503
-2515 1845 Serialize.Base64._alphabet_get:4
-2516 1505 2515
-2517 1845 2516
-2518 2514 2517
-2519 581 2518
-2520 580 2519
-2521 100 2520
-2522 99 2521
-2523 :s 2522
+2325 △ 2324
+2326 1 2325
+2327 △ 2326
+2328 △ 2327
+2329 2328 △
+2330 2322 2329
+Nat.to_bits_dstring 2330
+2331 25 1380
+2332 :c 967
+2333 :b 2332
+2334 42 43
+2335 2333 2334
+2336 678 2335
+2337 128 2336
+2338 154 2337
+2339 154 2338
+2340 42 2339
+2341 :c 2340
+2342 :b 2341
+2343 :b Nat.divmod
+2344 :b 2343
+2345 2344 △
+2346 42 2345
+2347 :c 2346
+2348 2342 2347
+2349 2297 2348
+2350 144 2349
+Nat.Nat._to_digits:20 2350
+2351 Nat.Nat._to_digits:20 1431
+2352 2351 1402
+2353 277 2352
+2354 2331 2353
+2355 :s 2354
+2356 2355 Nat.is_zero
+Nat.to_dstring 2356
+2357 Nat.to_string_pow2 756
+2358 2357 Nat.Hex._to_char:4
+Nat.to_hex 2358
+2359 1614 Nat.Nat._to_digits:20
+2360 390 2359
+2361 2296 2360
+2362 113 2361
+2363 2292 2362
+Nat.to_string_base 2363
+2364 Nat.to_string_base 1431
+2365 2364 1402
+Nat.to_string 2365
+Nat.to_source Nat.to_string
+2366 Nat.Bits._bitwise:1 Bool.xor
+Nat.xor 2366
+Nat.zero △
+2367 26 Option.match
+2368 :c 2367
+Option.alt 2368
+Option.bind 839
+2369 840 791
+2370 :c 2369
+2371 840 2370
+Option.both 2371
+2372 840 43
+Option.map 2372
+2373 :c Option.match
+2374 112 2373
+2375 :c 2374
+2376 143 2375
+Option.repeatedly 2376
+2377 :b Option.map
+2378 2377 △
+2379 :c 2378
+2380 840 2379
+2381 :c 2380
+2382 List.foldr 2381
+2383 2382 1
+Option.sequence 2383
+2384 :ct 74
+2385 :k 2384
+2386 △ 2385
+2387 :ct 2384
+2388 △ 2387
+2389 2386 87
+2390 2388 2389
+2391 2386 2390
+2392 Option.match 2391
+2393 :b 2392
+2394 :k 1431
+2395 :k 2394
+2396 △ 2395
+2397 :ct 75
+2398 △ 2397
+2399 86 761
+2400 2398 2399
+2401 2388 2400
+2402 83 2401
+2403 2396 2402
+2404 List.concat 2403
+2405 :b 2404
+2406 :b 2405
+2407 :ct 2394
+2408 △ 2407
+2409 2408 △
+2410 25 2409
+2411 :b 2410
+2412 2411 269
+2413 2406 2412
+2414 2393 2413
+Option.to_source 2414
+2415 :s 302
+2416 2415 :i
+2417 283 2416
+Pair.map_both 2417
+2418 283 43
+Pair.map_fst 2418
+Pair.map_snd 2181
+2419 3 588
+Pair.swap 2419
+2420 :k 1752
+2421 :ct 2420
+2422 :ct 2421
+2423 :k 2422
+2424 :ct 2423
+2425 :ct 2424
+2426 :k 2425
+2427 :k 2426
+2428 :ct 2427
+2429 :ct 2428
+2430 △ 2429
+2431 2430 761
+2432 2396 2431
+2433 List.concat 2432
+2434 :b 2433
+2435 :b 2434
+2436 :b 2435
+2437 :b 2436
+2438 List.concat 761
+2439 :b 2438
+2440 :b 2439
+2441 2440 2412
+2442 25 2441
+2443 154 269
+2444 42 2443
+2445 29 2444
+2446 2442 2445
+2447 2437 2446
+2448 498 2447
+Pair.to_source 2448
+2449 845 :k
+2450 :b 2449
+2451 846 43
+2452 845 2451
+2453 triage 2452
+2454 2453 17
+2455 2454 △
+2456 List.foldr 2455
+2457 2456 △
+2458 2450 2457
+Serialize.bitstr_decode 2458
+2459 compose Serialize.bitstr_decode
+2460 List.take 63
+2461 :b 2460
+2462 1 114
+2463 1 2462
+2464 1 2463
+2465 1 2464
+2466 25 2465
+2467 Nat.add_const 756
+2468 25 2467
+2469 :ct 78
+2470 :ct 2469
+2471 :k 2470
+2472 Bool.match 2471
+2473 :ct 2470
+2474 2472 2473
+2475 :b 2474
+2476 :b 1718
+2477 :b 2476
+2478 2477 Nat.shr
+Serialize.Base64._bit:5 2478
+2479 Serialize.Base64._bit:5 473
+2480 2475 2479
+2481 252 2480
+2482 277 2481
+2483 2468 2482
+2484 :s 2483
+2485 Serialize.Base64._bit:5 756
+2486 2484 2485
+2487 :s 2486
+2488 2487 :i
+2489 Bool.match 2488
+2490 Nat.ncsub_const_block 1429
+2491 Bool.match 2490
+2492 Nat.sub 71
+2493 :k 73
+2494 2492 2493
+2495 Nat.ncsub_const_block 2494
+2496 2491 2495
+2497 :b 2496
+2498 Serialize.Base64._bit:5 746
+2499 2497 2498
+2500 :s 2499
+2501 2500 :i
+2502 2489 2501
+2503 :b 2502
+2504 Serialize.Base64._bit:5 63
+2505 2503 2504
+2506 :s 2505
+2507 2506 :i
+Serialize.Base64._b64_index:6 2507
+2508 269 Serialize.Base64._b64_index:6
+2509 2466 2508
+2510 2461 2509
+2511 269 2510
+2512 List.foldr 2511
+2513 2512 △
+Serialize.Base64._of_base64:7 2513
+2514 2459 Serialize.Base64._of_base64:7
+Serialize.base64_decode 2514
+2515 :b 2477
+2516 :b 2515
+2517 :b 2516
+2518 :b 2517
+2519 Bool.match :k
+2520 2519 7
+2521 283 2520
+Serialize.Base64._pair_at:3 2521
+2522 :c Serialize.Base64._pair_at:3
+2523 :b 2522
 2524 :b 2523
-2525 :b 353
+2525 :b 2524
 2526 :b 2525
-2527 :b 552
-2528 :b 2527
-2529 1506 Serialize.Base64._alphabet_get:4
-2530 2528 2529
-2531 2526 2530
-2532 2525 2531
-2533 353 2532
-2534 116 2533
-2535 38 2534
-2536 :c 2535
-2537 2524 2536
-2538 2513 2537
-2539 2502 2538
-2540 2491 2539
-2541 2481 2540
-2542 180 2541
-2543 fix 2542
-Serialize.Base64._to_base64:8 2543
-2544 compose Serialize.Base64._to_base64:8
-2545 :b 135
-2546 100 26
-2547 2545 2546
-2548 1844 2547
-Serialize.Serialize._preorder:1 2548
-2549 Serialize.Serialize._preorder:1 30
-2550 1246 185
-2551 2549 2550
-2552 :b 185
-2553 :b 2552
-2554 2553 944
-2555 1420 2554
-2556 1420 2555
-2557 2551 2556
-Serialize.bitstr_encode 2557
-2558 2544 Serialize.bitstr_encode
-Serialize.base64_encode 2558
-2559 18 617
-2560 :c let
-2561 :b 2560
-2562 255 958
-2563 2561 2562
-2564 119 2563
-2565 :k 2564
-2566 321 2565
-2567 2566 △
-2568 :c 2567
-2569 List.foldl 2568
-2570 1131 △
-2571 2569 2570
-2572 480 2571
-2573 2559 2572
-2574 18 2573
-2575 List.map 617
-2576 480 2575
-2577 2574 2576
-Serialize.bps_decode 2577
-2578 :s 297
-2579 :b 2578
-2580 :b 943
-2581 2580 201
-2582 2579 2581
-2583 146 2582
-2584 116 2583
-2585 38 2584
-2586 22 2585
-2587 19 2586
-2588 18 2587
-2589 22 294
-2590 2588 2589
-2591 2545 2590
-2592 1844 2591
-Serialize.Serialize._preorder_wrapped:2 2592
-2593 Serialize.Serialize._preorder_wrapped:2 2145
-2594 2593 id
-2595 2594 2157
-Serialize.bps_encode 2595
-2596 List.split_on 1241
-2597 480 2596
-2598 :c 2597
-2599 :b 2598
-2600 List.filter List.is_not_empty
-2601 480 2600
-2602 :c 2601
-2603 :b 2602
-2604 354 117
-2605 20 2604
-2606 38 2605
-2607 :s 2606
-2608 2607 List.is_empty
-2609 18 2608
-2610 List.split_on 635
-2611 480 2610
-2612 :c 2611
-2613 :b 2612
-2614 :c Map.pmap_get
-2615 572 2614
-2616 99 2615
-2617 :s 2616
-2618 :c 1042
-2619 :b 2618
-2620 2619 2614
-2621 116 2620
-2622 38 2621
-2623 :s 2622
-2624 2623 :i
-2625 2492 2624
-2626 100 2625
-2627 99 2626
-2628 :s 2627
-2629 22 1042
-2630 :c 2629
-2631 :b 2630
-2632 145 2614
-2633 38 2632
-2634 :s 2633
-2635 2634 2614
-2636 2631 2635
-2637 353 2636
-2638 116 2637
-2639 38 2638
-2640 :s 2639
-2641 2640 :i
-2642 1420 2641
-2643 2628 2642
-2644 2617 2643
-2645 310 2644
-2646 2613 2645
-2647 List.foldl 2646
-2648 480 2647
-2649 22 2648
-2650 2609 2649
-2651 2603 2650
-2652 2599 2651
-Serialize.from_dag_with_env 2652
-2653 2181 △
-2654 Map.pmap_set 2653
-2655 2654 △
-2656 2655 △
-2657 Serialize.from_dag_with_env 2656
-Serialize.from_dag 2657
-2658 Serialize.Serialize._preorder_wrapped:2 626
-2659 △ 2332
-2660 2658 2659
-2661 2660 642
-Serialize.js_array_encode 2661
-2662 22 let
-2663 :c 2662
-2664 :b 2663
-2665 :b 2561
-2666 :b 2665
-2667 :c 949
-2668 let 2667
-2669 :b 2668
-2670 :b 2669
-2671 :b 2670
-2672 :b 2671
-2673 480 △
-2674 38 2673
-2675 18 2674
-2676 480 2675
-2677 22 2676
-2678 22 2677
-2679 22 2678
-2680 22 2679
-2681 :s 2680
-2682 38 28
-2683 :c 2682
-2684 1832 2683
-2685 146 2684
-2686 1421 2685
-2687 1844 2686
-2688 353 2687
-2689 116 2688
-2690 38 2689
-2691 2525 2690
-2692 353 2691
-2693 116 2692
-2694 38 2693
-2695 :c 2694
-2696 18 2695
-2697 :s :c
-2698 116 841
-2699 18 2698
-2700 22 :c
-2701 2699 2700
-2702 2697 2701
-2703 480 2702
-2704 22 2703
-2705 22 2704
-2706 22 2705
-2707 22 2706
-2708 22 2707
-2709 2696 2708
-2710 2681 2709
-2711 2672 2710
-2712 1420 2711
-2713 553 2712
-2714 2666 2713
-2715 413 2714
-2716 2664 2715
-2717 255 2716
-2718 2561 2717
-2719 fix 2718
-2720 21 2719
-Serialize.ternary_decode 2720
-2721 Serialize.Serialize._preorder:1 2048
-2722 :b 2374
-2723 :b 2722
-2724 2721 2723
-2725 :b 2375
-2726 :b 2725
-2727 :b 2726
-2728 :b 2727
-2729 2728 944
-2730 2724 2729
-Serialize.ternary_encode 2730
-2731 18 949
-2732 22 950
-2733 2731 2732
-2734 189 2733
-2735 18 2734
-Dlist.cons 207
-2736 List.foldr Dlist.cons
-Dlist.empty id
-2737 2736 Dlist.empty
-Dlist.from_list 2737
-2738 Dlist.from_list 2653
-2739 18 2738
-2740 117 Dlist.empty
-2741 2739 2740
-2742 :c 2741
-2743 846 2742
-2744 19 2743
-2745 :s 2744
-2746 :b 2745
-2747 146 :c
-2748 116 2747
-2749 38 2748
-2750 :s 2749
-Serialize.Dag._fresh:1 Nat.to_bits_dstring
-2751 480 Serialize.Dag._fresh:1
-2752 22 2751
-2753 :s 2752
-2754 :b 2753
+2527 :b 2526
+2528 let 2417
+2529 let 672
+2530 :b 2529
+2531 △ 1429
+2532 :ct 758
+2533 :k 2532
+2534 △ 2533
+2535 :ct 2532
+2536 △ 2535
+2537 :ct 757
+2538 :k 2537
+2539 :k 2538
+2540 △ 2539
+2541 :ct 2538
+2542 △ 2541
+2543 :ct 2537
+2544 :k 2543
+2545 △ 2544
+2546 :ct 2543
+2547 △ 2546
+2548 :k 2420
+2549 :k 2548
+2550 △ 2549
+2551 :ct 2548
+2552 △ 2551
+2553 :k 2421
+2554 △ 2553
+2555 △ 2422
+2556 :ct 1752
+2557 :k 2556
+2558 :k 2557
+2559 △ 2558
+2560 :ct 2557
+2561 △ 2560
+2562 :ct 2556
+2563 :k 2562
+2564 △ 2563
+2565 :ct 2562
+2566 △ 2565
+2567 :k 2395
+2568 △ 2567
+2569 :ct 2395
+2570 △ 2569
+2571 :k 2407
+2572 △ 2571
+2573 :ct 2407
+2574 △ 2573
+2575 :ct 1431
+2576 :k 2575
+2577 :k 2576
+2578 △ 2577
+2579 :ct 2576
+2580 △ 2579
+2581 :ct 2575
+2582 :k 2581
+2583 △ 2582
+2584 :ct 2581
+2585 △ 2584
+2586 :k 748
+2587 :k 2586
+2588 △ 2587
+2589 :ct 2586
+2590 △ 2589
+2591 :k 749
+2592 △ 2591
+2593 △ 1382
+2594 :ct 1381
+2595 △ 2594
+2596 △ 1853
+2597 :ct 66
+2598 △ 2597
+2599 :k 2493
+2600 :k 2599
+2601 △ 2600
+2602 :ct 2599
+2603 △ 2602
+2604 :ct 2493
+2605 :k 2604
+2606 △ 2605
+2607 :ct 2604
+2608 △ 2607
+2609 :k 80
+2610 :k 2609
+2611 △ 2610
+2612 :ct 2609
+2613 △ 2612
+2614 :k 754
+2615 △ 2614
+2616 :ct 754
+2617 △ 2616
+2618 :k 2469
+2619 :k 2618
+2620 :k 2619
+2621 △ 2620
+2622 :ct 2619
+2623 △ 2622
+2624 :ct 2618
+2625 :k 2624
+2626 △ 2625
+2627 △ 1381
+2628 △ 84
+2629 △ 66
+2630 △ 2599
+2631 △ 2604
+2632 △ 75
+2633 △ 2384
+2634 △ 2609
+2635 △ 81
+2636 △ 2581
+2637 :ct 764
+2638 △ 2637
+2639 2638 △
+2640 2636 2639
+2641 2635 2640
+2642 2634 2641
+2643 2633 2642
+2644 2632 2643
+2645 2631 2644
+2646 2630 2645
+2647 2629 2646
+2648 2628 2647
+2649 2627 2648
+2650 1380 2649
+2651 2626 2650
+2652 2623 2651
+2653 2621 2652
+2654 2617 2653
+2655 2615 2654
+2656 100 2655
+2657 96 2656
+2658 83 2657
+2659 98 2658
+2660 2613 2659
+2661 2611 2660
+2662 2388 2661
+2663 2386 2662
+2664 2398 2663
+2665 77 2664
+2666 2608 2665
+2667 2606 2666
+2668 2603 2667
+2669 2601 2668
+2670 2598 2669
+2671 68 2670
+2672 86 2671
+2673 2596 2672
+2674 2595 2673
+2675 2593 2674
+2676 72 2675
+2677 2592 2676
+2678 2590 2677
+2679 2588 2678
+2680 2585 2679
+2681 2583 2680
+2682 2580 2681
+2683 2578 2682
+2684 2574 2683
+2685 2572 2684
+2686 2570 2685
+2687 2568 2686
+2688 2566 2687
+2689 2564 2688
+2690 2561 2689
+2691 2559 2690
+2692 2555 2691
+2693 2554 2692
+2694 2552 2693
+2695 2550 2694
+2696 2547 2695
+2697 2545 2696
+2698 2542 2697
+2699 2540 2698
+2700 2536 2699
+2701 2534 2700
+2702 2531 2701
+Serialize.Base64._alphabet:1 2702
+2703 25 Serialize.Base64._alphabet:1
+2704 :b 2703
+2705 :b 363
+2706 2705 565
+2707 2705 2706
+2708 2705 2707
+2709 2705 2708
+2710 2704 2709
+2711 25 2710
+2712 567 149
+2713 112 2712
+2714 2711 2713
+2715 2530 2714
+2716 2528 2715
+Serialize.Base64._alphabet_tree:2 2716
+2717 25 Serialize.Base64._alphabet_tree:2
+2718 2717 Serialize.Base64._pair_at:3
+2719 2523 2718
+2720 2524 2719
+2721 2525 2720
+2722 2526 2721
+2723 2527 2722
+2724 2518 2723
+Serialize.Base64._alphabet_get:4 2724
+2725 26 Serialize.Base64._alphabet_get:4
+2726 26 2725
+2727 26 2726
+2728 26 2727
+2729 26 2728
+2730 43 2729
+2731 26 2730
+2732 664 2731
+2733 :s 2732
+2734 :b 2733
+2735 27 Serialize.Base64._alphabet_get:4
+2736 27 2735
+2737 27 2736
+2738 27 2737
+2739 44 2738
+2740 27 2739
+2741 697 2740
+2742 112 2741
+2743 :s 2742
+2744 :b 2743
+2745 :b 697
+2746 1614 Serialize.Base64._alphabet_get:4
+2747 1614 2746
+2748 1614 2747
+2749 191 2748
+2750 1614 2749
+2751 2745 2750
+2752 113 2751
+2753 112 2752
+2754 :s 2753
 2755 :b 2754
-2756 :b 2755
-2757 :b 2756
-2758 :b 367
-2759 :b 2758
-2760 :b 579
-2761 :b 129
-2762 :b 2761
-2763 :b 2762
-2764 :c 557
-2765 :b 2764
-2766 :b 636
-2767 :b 2766
-2768 :b 2767
-2769 △ 1241
-2770 18 2769
-2771 2770 :b
-2772 2767 2771
-2773 18 2772
-2774 2773 201
-2775 2768 2774
-2776 2761 2775
-2777 2765 2776
-2778 18 2777
-2779 22 557
-2780 22 2779
-2781 2778 2780
-2782 2763 2781
-2783 1504 2782
-2784 2760 2783
-2785 2526 2784
-2786 2525 2785
-2787 552 2786
-2788 2759 2787
-2789 2757 2788
-2790 18 2789
-2791 :b 2790
-2792 145 38
-2793 145 2792
-2794 2791 2793
-2795 2750 2794
-2796 2746 2795
-2797 38 2796
-2798 fix 2797
-Serialize.Dag._walk:2 2798
-2799 :b Serialize.Dag._walk:2
-2800 189 330
-2801 839 2800
-2802 24 2800
-2803 99 2802
-2804 22 2803
-2805 338 2804
-2806 2801 2805
-2807 :c 2806
-Reflect.Quote._quote_body:1 2807
-2808 320 Reflect.Quote._quote_body:1
-Reflect.quote 2808
-2809 2799 Reflect.quote
-2810 19 2809
-2811 2735 2810
-Serialize.to_dag 2811
-2812 Serialize.Serialize._preorder:1 2181
-2813 :b 2146
-2814 :b 2813
+2756 :b 2745
+2757 1988 Serialize.Base64._alphabet_get:4
+2758 1988 2757
+2759 1673 2758
+2760 1988 2759
+2761 2756 2760
+2762 705 2761
+2763 113 2762
+2764 112 2763
+2765 :s 2764
+2766 :b 2765
+2767 :b 2756
+2768 1989 Serialize.Base64._alphabet_get:4
+2769 1693 2768
+2770 1989 2769
+2771 2767 2770
+2772 706 2771
+2773 705 2772
+2774 113 2773
+2775 112 2774
+2776 :s 2775
+2777 :b 2776
+2778 :b 388
+2779 :b 2778
+2780 :b 677
+2781 :b 2780
+2782 1694 Serialize.Base64._alphabet_get:4
+2783 2781 2782
+2784 2779 2783
+2785 2778 2784
+2786 388 2785
+2787 128 2786
+2788 42 2787
+2789 :c 2788
+2790 2777 2789
+2791 2766 2790
+2792 2755 2791
+2793 2744 2792
+2794 2734 2793
+2795 189 2794
+2796 fix 2795
+Serialize.Base64._to_base64:8 2796
+2797 compose Serialize.Base64._to_base64:8
+2798 :b 144
+2799 113 34
+2800 2798 2799
+2801 1988 2800
+Serialize.Serialize._preorder:1 2801
+2802 Serialize.Serialize._preorder:1 4
+2803 :b 1280
+2804 1436 2803
+2805 2802 2804
+2806 :b 2803
+2807 :b 2806
+2808 2807 1080
+2809 1611 2808
+2810 1611 2809
+2811 2805 2810
+Serialize.bitstr_encode 2811
+2812 2797 Serialize.bitstr_encode
+Serialize.base64_encode 2812
+2813 25 2449
+2814 :c let
 2815 :b 2814
-2816 :b 2181
-2817 :b 2816
-2818 :b 2817
-2819 18 2158
-2820 :b 2819
-2821 2820 22
-2822 2768 2821
-2823 2818 2822
-2824 2815 2823
-2825 2812 2824
-2826 :b 2815
-2827 :b 2818
-2828 :b 2768
-2829 943 2822
-2830 2828 2829
-2831 2827 2830
-2832 2826 2831
-2833 2825 2832
-Serialize.to_source 2833
-2834 Serialize.Serialize._preorder:1 2305
-2835 :b 2320
-2836 :b 2835
-2837 :b 2836
-2838 2837 2821
-2839 2815 2838
-2840 2834 2839
-2841 :b 2291
-2842 :b 2841
-2843 :b 2842
-2844 :b 2843
-2845 943 2821
-2846 2844 2845
-2847 2826 2846
-2848 2840 2847
-Serialize.tree_encode 2848
-2849 19 Map.set
-Set.add 2849
-2850 :b 2575
-2851 2850 Map.entries
-Set.entries 2851
-2852 18 Set.entries
+2816 846 1094
+2817 2815 2816
+2818 845 2817
+2819 :k 2818
+2820 353 2819
+2821 2820 △
+2822 :c 2821
+2823 List.foldl 2822
+2824 2823 1375
+2825 566 2824
+2826 2813 2825
+2827 25 2826
+2828 List.map 2449
+2829 566 2828
+2830 2827 2829
+Serialize.bps_decode 2830
+2831 :s 326
+2832 :b 2831
+2833 :b 1079
+2834 2833 228
+2835 2832 2834
+2836 155 2835
+2837 128 2836
+2838 42 2837
+2839 29 2838
+2840 26 2839
+2841 25 2840
+2842 29 323
+2843 2841 2842
+2844 2798 2843
+2845 1988 2844
+Serialize.Serialize._preorder_wrapped:2 2845
+2846 Serialize.Serialize._preorder_wrapped:2 2395
+2847 2846 id
+2848 2847 2407
+Serialize.bps_encode 2848
+2849 List.split_on 1431
+2850 566 2849
+2851 :c 2850
+2852 :b 2851
+2853 List.filter List.is_not_empty
+2854 566 2853
+2855 :c 2854
+2856 :b 2855
+2857 389 565
+2858 27 2857
+2859 42 2858
+2860 :s 2859
+2861 2860 List.is_empty
+2862 25 2861
+2863 List.split_on 759
+2864 566 2863
+2865 :c 2864
+2866 :b 2865
+2867 :c Map.pmap_get
+2868 697 2867
+2869 112 2868
+2870 :s 2869
+2871 :c 1178
+2872 :b 2871
+2873 2872 2867
+2874 128 2873
+2875 42 2874
+2876 :s 2875
+2877 2876 :i
+2878 2745 2877
+2879 113 2878
+2880 112 2879
+2881 :s 2880
+2882 29 1178
+2883 :c 2882
+2884 :b 2883
+2885 154 2867
+2886 42 2885
+2887 :s 2886
+2888 2887 2867
+2889 2884 2888
+2890 388 2889
+2891 128 2890
+2892 42 2891
+2893 :s 2892
+2894 2893 :i
+2895 1611 2894
+2896 2881 2895
+2897 2870 2896
+2898 339 2897
+2899 2866 2898
+2900 List.foldl 2899
+2901 566 2900
+2902 29 2901
+2903 2862 2902
+2904 2856 2903
+2905 2852 2904
+Serialize.from_dag_with_env 2905
+2906 2430 △
+2907 Map.pmap_set 2906
+2908 2907 △
+2909 2908 △
+2910 Serialize.from_dag_with_env 2909
+Serialize.from_dag 2910
+2911 Serialize.Serialize._preorder_wrapped:2 750
+2912 △ 2586
+2913 2911 2912
+2914 2913 766
+Serialize.js_array_encode 2914
+2915 29 let
+2916 :c 2915
+2917 :b 2916
+2918 :b 846
+2919 :b 2815
+2920 :b 2919
+2921 :b 2918
+2922 :c 1085
+2923 let 2922
+2924 :b 2923
+2925 :b 2924
+2926 :b 2925
+2927 :b 2926
+2928 566 △
+2929 42 2928
+2930 25 2929
+2931 566 2930
+2932 29 2931
+2933 29 2932
+2934 29 2933
+2935 29 2934
+2936 :s 2935
+2937 42 36
+2938 :c 2937
+2939 1976 2938
+2940 155 2939
+2941 1612 2940
+2942 1988 2941
+2943 388 2942
+2944 128 2943
+2945 42 2944
+2946 2778 2945
+2947 388 2946
+2948 128 2947
+2949 42 2948
+2950 :c 2949
+2951 25 2950
+2952 :s :c
+2953 128 977
+2954 25 2953
+2955 29 :c
+2956 2954 2955
+2957 2952 2956
+2958 566 2957
+2959 29 2958
+2960 29 2959
+2961 29 2960
+2962 29 2961
+2963 29 2962
+2964 2951 2963
+2965 2936 2964
+2966 2927 2965
+2967 1611 2966
+2968 2921 2967
+2969 2920 2968
+2970 2918 2969
+2971 2917 2970
+2972 846 2971
+2973 2815 2972
+2974 fix 2973
+2975 28 2974
+Serialize.ternary_decode 2975
+2976 Serialize.Serialize._preorder:1 1380
+2977 :b 2627
+2978 :b 2977
+2979 2976 2978
+2980 :b 2628
+2981 :b 2980
+2982 :b 2981
+2983 :b 2982
+2984 2983 1080
+2985 2979 2984
+Serialize.ternary_encode 2985
+2986 25 1085
+2987 29 1086
+2988 2986 2987
+2989 278 2988
+2990 25 2989
+Dlist.cons 234
+2991 List.foldr Dlist.cons
+Dlist.empty id
+2992 2991 Dlist.empty
+Dlist.from_list 2992
+2993 Dlist.from_list 2906
+2994 25 2993
+2995 565 Dlist.empty
+2996 2994 2995
+2997 :c 2996
+2998 982 2997
+2999 26 2998
+3000 :s 2999
+3001 :b 3000
+3002 155 :c
+3003 128 3002
+3004 42 3003
+3005 :s 3004
+Serialize.Dag._fresh:1 2330
+3006 566 Serialize.Dag._fresh:1
+3007 29 3006
+3008 :s 3007
+3009 :b 3008
+3010 :b 3009
+3011 :b 3010
+3012 :b 3011
+3013 :b 414
+3014 :b 3013
+3015 :b 704
+3016 :c :b
+3017 :b 3016
+3018 :b 3017
+3019 :b 3018
+3020 :b 3019
+3021 :c 682
+3022 :b 3021
+3023 :b 760
+3024 :b 3023
+3025 :b 3024
+3026 △ 1431
+3027 25 3026
+3028 3027 :b
+3029 3024 3028
+3030 25 3029
+3031 3030 228
+3032 3025 3031
+3033 3018 3032
+3034 3022 3033
+3035 25 3034
+3036 29 682
+3037 29 3036
+3038 3035 3037
+3039 3020 3038
+3040 1692 3039
+3041 3015 3040
+3042 2779 3041
+3043 2778 3042
+3044 677 3043
+3045 3014 3044
+3046 3012 3045
+3047 25 3046
+3048 :b 3047
+3049 154 42
+3050 154 3049
+3051 3048 3050
+3052 3005 3051
+3053 3001 3052
+3054 42 3053
+3055 fix 3054
+Serialize.Dag._walk:2 3055
+3056 :b Serialize.Dag._walk:2
+3057 278 365
+3058 975 3057
+3059 44 3057
+3060 112 3059
+3061 29 3060
+3062 373 3061
+3063 3058 3062
+3064 :c 3063
+Reflect.Quote._quote_body:1 3064
+3065 352 Reflect.Quote._quote_body:1
+Reflect.quote 3065
+3066 3056 Reflect.quote
+3067 26 3066
+3068 2990 3067
+Serialize.to_dag 3068
+3069 Serialize.Serialize._preorder:1 2430
+3070 :b 2396
+3071 :b 3070
+3072 :b 3071
+3073 :b 2430
+3074 :b 3073
+3075 :b 3074
+3076 25 2408
+3077 :b 3076
+3078 3077 29
+3079 3025 3078
+3080 3075 3079
+3081 3072 3080
+3082 3069 3081
+3083 :b 3072
+3084 :b 3075
+3085 :b 3025
+3086 1079 3079
+3087 3085 3086
+3088 3084 3087
+3089 3083 3088
+3090 3082 3089
+Serialize.to_source 3090
+3091 Serialize.Serialize._preorder:1 2559
+3092 :b 2574
+3093 :b 3092
+3094 :b 3093
+3095 3094 3078
+3096 3072 3095
+3097 3091 3096
+3098 :b 2545
+3099 :b 3098
+3100 :b 3099
+3101 :b 3100
+3102 1079 3078
+3103 3101 3102
+3104 3083 3103
+3105 3097 3104
+Serialize.tree_encode 3105
+3106 26 Map.set
+Set.add 3106
+3107 List.map Pair.fst
+3108 :b 3107
+3109 3108 Map.entries
+Set.entries 3109
+3110 25 Set.entries
 Set.remove Map.remove
-2853 List.foldr Set.remove
-2854 22 2853
-2855 2852 2854
-Set.diff 2855
+3111 List.foldr Set.remove
+3112 29 3111
+3113 3110 3112
+Set.diff 3113
 Set.empty △
-2856 List.foldr Set.add
-2857 2856 △
-Set.from_list 2857
-2858 :b Set.from_list
-2859 :b 2858
-2860 :b List.filter
-2861 714 10
-2862 :b 2861
-2863 :b 2862
-2864 2863 Map.get
-Set.member 2864
-2865 :c Set.member
-2866 2860 2865
-2867 :c 2866
-2868 :b 2867
-2869 2868 Set.entries
-2870 2859 2869
-Set.intersect 2870
-2871 :ct 2371
-2872 △ 2871
-2873 2872 △
-2874 List.enclose 2873
-2875 2874 638
-2876 :ct 2219
-2877 △ 2876
-2878 2877 △
-2879 2875 2878
-2880 22 2879
-2881 2852 2880
-Set.to_source 2881
-2882 22 2856
-2883 2852 2882
-Set.union 2883
-2884 18 23
-2885 2884 26
-2886 20 2885
-2887 134 2886
-Snat.add 2887
+3114 List.foldr Set.add
+3115 3114 △
+Set.from_list 3115
+3116 :b Set.from_list
+3117 :b 3116
+3118 :b List.filter
+3119 839 17
+3120 :b 3119
+3121 :b 3120
+3122 3121 Map.get
+Set.member 3122
+3123 :c Set.member
+3124 3118 3123
+3125 :c 3124
+3126 :b 3125
+3127 3126 Set.entries
+3128 3117 3127
+Set.intersect 3128
+3129 :ct 2624
+3130 △ 3129
+3131 3130 △
+3132 List.enclose 3131
+3133 3132 762
+3134 :ct 2471
+3135 △ 3134
+3136 3135 △
+3137 3133 3136
+3138 29 3137
+3139 3110 3138
+Set.to_source 3139
+3140 29 3114
+3141 3110 3140
+Set.union 3141
+3142 25 43
+3143 3142 34
+3144 27 3143
+3145 143 3144
+Snat.add 3145
 Snat.succ △
 Snat.zero △
 Snat.one 1
-Snat.two 30
-Snat.three 31
-2888 △ Snat.three
-Snat.four 2888
-2889 19 Fn.pow
-2890 19 2889
-Snat.from_nat 2890
-2891 Option.match true
-2892 2891 2
-2893 :b 2892
-2894 :b 2893
-2895 846 △
-2896 :s 2895
-2897 :b 2896
-2898 329 :c
-2899 20 2898
-2900 38 2899
-2901 2897 2900
-2902 20 2901
-2903 fix 2902
-Snat.sub 2903
-2904 2894 Snat.sub
-Snat.is_lt 2904
-Snat.is_zero 2892
-2905 triage 244
-2906 2905 330
-2907 :c 897
-2908 :b 2907
-2909 2908 330
-2910 2906 2909
-2911 :c 2910
-2912 182 2911
-Snat.Size._size_body:63 2912
-2913 320 Snat.Size._size_body:63
-2914 19 2913
-Snat.size 2914
-Snat.Size._selfstem:4 121
-Snat.Size._k:5 123
-2915 △ Snat.Size._k:5
-2916 △ 2915
-2917 :s 201
-2918 2917 :i
-2919 2578 2918
-2920 182 2919
-Snat.Size._chain_step:7 2920
-2921 :b Snat.Size._chain_step:7
-2922 2921 2916
-Snat.Size._chain_code:8 2922
-2923 △ Snat.Size._chain_code:8
-2924 2916 2923
-2925 19 2924
-Snat.size__103 2925
-2926 1388 △
-2927 :s 2926
-2928 2927 △
-Snat.Size._fork_self:11 2928
-2929 119 Snat.Size._fork_self:11
-Snat.Size._dispatch:14 2929
-2930 :b Snat.Size._dispatch:14
+Snat.two 4
+Snat.three 5
+3146 △ Snat.three
+Snat.four 3146
+3147 26 Fn.pow
+3148 26 3147
+Snat.from_nat 3148
+3149 Option.match true
+3150 3149 2
+3151 :b 3150
+3152 :b 3151
+3153 982 △
+3154 :s 3153
+3155 :b 3154
+3156 362 :c
+3157 27 3156
+3158 42 3157
+3159 3155 3158
+3160 27 3159
+3161 fix 3160
+Snat.sub 3161
+3162 3152 Snat.sub
+Snat.is_lt 3162
+Snat.is_zero 39
+3163 triage 7
+3164 3163 365
+3165 :c 1033
+3166 :b 3165
+3167 3166 365
+3168 3164 3167
+3169 :c 3168
+3170 191 3169
+Snat.Size._size_body:63 3170
+3171 352 Snat.Size._size_body:63
+3172 26 3171
+Snat.size 3172
+Snat.Size._k:5 132
+3173 :s 228
+3174 3173 :i
+3175 2831 3174
+3176 191 3175
+Snat.Size._chain_step:7 3176
+3177 :b Snat.Size._chain_step:7
+3178 3177 134
+Snat.Size._chain_code:8 3178
+3179 △ Snat.Size._chain_code:8
+3180 134 3179
+3181 26 3180
+Snat.size__103 3181
+3182 △ 392
+3183 3182 △
+3184 3 3183
+Snat.Size._dispatch:14 3184
+3185 :b Snat.Size._dispatch:14
 Snat.Size._s:1 :s
-Snat.Size._step_95:17 2920
-2931 const Snat.Size._step_95:17
-2932 Snat.Size._s:1 2931
-2933 1388 1
-2934 :s 2933
-2935 2934 1
-Snat.Size._dup:12 2935
-2936 wait Snat.Size._dup:12
-2937 2932 2936
-2938 △ 2937
-2939 2930 2938
-2940 :s 2939
-2941 2940 2
-Snat.size__111 2941
-2942 99 22
-2943 22 2942
-2944 :s 2943
-2945 2944 188
-2946 2578 2945
-Snat.Size._triage:2 2946
-2947 182 Snat.Size._triage:2
-Snat.Size._functional_smallest:3 2947
-2948 :b Snat.Size._functional_smallest:3
-2949 2948 2916
-Snat.Size._code:6 2949
-2950 △ Snat.Size._code:6
-2951 2916 2950
-2952 19 2951
-Snat.size__118 2952
-2953 120 :k
-2954 let 2953
-2955 22 wait
-2956 :s 2955
-2957 23 :c
-2958 23 2957
-2959 129 2958
-2960 2956 2959
-2961 2954 2960
-fix__wait 2961
-2962 fix__wait Snat.Size._functional_smallest:3
-2963 19 2962
-Snat.size__125 2963
-2964 :s 617
-2965 2964 const
-2966 :s 2965
-2967 2966 △
-Snat.Size._canon_door:36 2967
-2968 compose Snat.Size._canon_door:36
-2969 Snat.Size._s:1 188
-2970 2969 △
-2971 compose 2970
-2972 2971 720
-2973 23 2972
-2974 23 2973
-2975 Snat.Size._s:1 2974
-2976 2975 119
-2977 compose 2976
-2978 Snat.Size._s:1 24
-2979 2978 △
-2980 119 2979
-Snat.Size._rewind:34 2980
-2981 compose Snat.Size._rewind:34
-2982 2977 2981
-Snat.Size._canon_body:35 2982
-2983 △ Snat.Size._canon_body:35
-2984 2968 2983
-Snat.size__78 2984
-Snat.Size._dispatch_90:28 122
-2985 :b Snat.Size._dispatch_90:28
-2986 2888 32
-2987 3 2986
-Snat.Size._flat_90:26 2987
-2988 :s Snat.Size._flat_90:26
-2989 :b 2988
-2990 :b 2989
-2991 :s Snat.Size._s:1
-2992 2991 const
-2993 2578 2992
-2994 2990 2993
-Snat.Size._step_90:27 2994
-2995 const Snat.Size._step_90:27
-2996 Snat.Size._s:1 2995
-2997 11 △
-Snat.Size._refork:23 2997
-2998 Snat.Size._s:1 Snat.Size._refork:23
-2999 2998 △
-3000 119 2999
-Snat.Size._redispatch:24 3000
-3001 compose Snat.Size._redispatch:24
-Snat.Size._repack:25 3001
-3002 2996 Snat.Size._repack:25
-3003 △ 3002
-3004 2985 3003
-3005 :s 3004
-3006 3005 2
-Snat.size__90 3006
-3007 self_apply Snat.Size._size_body:63
-3008 19 3007
-Snat.size__fastest 3008
-Snat.size__smallest Snat.size__78
-3009 :b 2930
-3010 18 Snat.Size._dup:12
-3011 99 const
-3012 3010 3011
-3013 23 3012
-Snat.Size._pack:13 3013
-3014 3009 Snat.Size._pack:13
-3015 99 3014
-3016 460 3015
-Snat.Size._wn_size:15 3016
-3017 119 299
-Snat.Size._flat:16 3017
-3018 :s Snat.Size._flat:16
-3019 :b 3018
-3020 :b 3019
-3021 3020 2993
-Snat.Size._step_78:18 3021
-3022 Snat.Size._wn_size:15 Snat.Size._step_78:18
-Snat.size__wn_78 3022
-Snat.size__smallest__wn Snat.size__wn_78
-3023 38 const
-3024 100 3023
-3025 1214 3024
-Snat.Size._lagged_size:43 3025
-Snat.Size._tie:41 2953
-3026 Snat.Size._lagged_size:43 Snat.Size._tie:41
-3027 24 Snat.Size._fork_self:11
-3028 18 3027
-3029 3028 3011
-Snat.Size._loop_counted:48 3029
-3030 23 2926
-3031 :s 3030
-3032 3031 25
-Snat.Size._park:45 3032
-3033 18 Snat.Size._park:45
-3034 4 1
-3035 4 3034
-Snat.Size._b2:44 3035
-3036 188 Snat.Size._b2:44
-3037 23 3036
-3038 23 3037
-Snat.Size._lag2:46 3038
-3039 3033 Snat.Size._lag2:46
-3040 255 3039
-Snat.Size._step_100:47 3040
-3041 Snat.Size._loop_counted:48 Snat.Size._step_100:47
-3042 3026 3041
-Snat.size__wn_100 3042
-3043 :s 1388
-3044 compose Snat.Size._b2:44
-3045 188 3044
-3046 3043 3045
-Snat.Size._tie_lagged:53 3046
-3047 Snat.Size._lagged_size:43 Snat.Size._tie_lagged:53
-3048 18 Snat.Size._fork_self:11
-3049 3048 3011
-Snat.Size._loop:40 3049
-3050 24 125
-3051 23 3050
-3052 23 3051
-Snat.Size._recount:50 3052
-3053 Snat.Size._s:1 Snat.Size._recount:50
-3054 :b 3053
-3055 3054 const
-3056 23 3055
-3057 23 3056
-Snat.Size._state_103:51 3057
-3058 :s Snat.Size._state_103:51
-3059 3058 949
-Snat.Size._step_103:52 3059
-3060 Snat.Size._loop:40 Snat.Size._step_103:52
-3061 3047 3060
-Snat.size__wn_103 3061
-3062 182 3039
-3063 255 3062
-Snat.Size._step_104:49 3063
-3064 Snat.Size._loop:40 Snat.Size._step_104:49
-3065 3026 3064
-Snat.size__wn_104 3065
-3066 3043 const
-Snat.Size._tie_open:42 3066
-3067 Snat.Size._lagged_size:43 Snat.Size._tie_open:42
-3068 3054 3036
-3069 23 3068
-3070 23 3069
-Snat.Size._state_106:54 3070
-3071 :s Snat.Size._state_106:54
-3072 19 Snat.Size._b2:44
-3073 3071 3072
-Snat.Size._step_106:55 3073
-3074 Snat.Size._loop:40 Snat.Size._step_106:55
-3075 3067 3074
-Snat.size__wn_106 3075
-3076 triage Snat.two
-3077 3076 △
-3078 23 3077
-3079 :s 3078
-Snat.Size._b2__left:56 9
-3080 :b 125
-3081 3080 22
-3082 22 3081
-Snat.Size._carved_states:57 3082
-3083 :s Snat.Size._carved_states:57
-3084 3083 188
-3085 3079 3084
-Snat.Size._carved:58 3085
-3086 182 Snat.Size._carved:58
-Snat.Size._step_carved:59 3086
-3087 Snat.Size._loop:40 Snat.Size._step_carved:59
-3088 18 3087
-3089 const Snat.Size._tie_open:42
-3090 3088 3089
-3091 :s 3090
-3092 3091 270
-Snat.size__wn_108 3092
-3093 Snat.Size._s:1 Snat.Size._tie:41
-3094 :b 3093
-3095 3094 const
-3096 3088 3095
-3097 19 3096
-Snat.size__wn_113 3097
-3098 Snat.Size._wn_size:15 Snat.Size._step_95:17
-Snat.size__wn_95 3098
-3099 715 401
-3100 fix 3099
-Snat.to_nat 3100
-3101 :b Nat.to_string
-3102 3101 Snat.to_nat
-Snat.to_string 3102
-3103 :k Nat.succ
-3104 List.foldr 3103
-3105 3104 △
-String.String._length:3 3105
-3106 480 String.String._length:3
-3107 :s 3106
-3108 :b 3107
-3109 :b 3108
-3110 :b 530
-3111 :b List.repeat
-3112 :b 3111
-3113 3112 Nat.sub
-3114 38 3113
-3115 3110 3114
-3116 116 3115
-3117 355 3116
-3118 100 3117
-3119 1214 3118
-3120 146 3119
-3121 116 3120
-3122 38 3121
-3123 :s 3122
-3124 3123 Nat.is_lte
-3125 580 3124
-3126 578 3125
-3127 3109 3126
-String.pad_left 3127
-3128 :b 734
-3129 :c 1987
-3130 :b 3129
-3131 3130 equal
-3132 3128 3131
-String.replace_char 3132
-3133 △ 2284
-3134 3133 △
-3135 List.concat 3134
-3136 :b 3135
-3137 :k 641
-3138 △ 3137
-3139 3138 3134
-3140 3133 3139
-3141 △ 3140
-3142 3138 △
-3143 3138 3142
-3144 3138 3143
-3145 △ 3144
-3146 △ 1564
-3147 59 △
-3148 3138 3147
-3149 3146 3148
-3150 △ 3149
-3151 △ 84
-3152 63 △
-3153 3138 3152
-3154 3151 3153
-3155 △ 3154
-3156 3155 △
-3157 3150 3156
-3158 3145 3157
-3159 3141 3158
-String.String._escapes:1 3159
-3160 18 String.String._escapes:1
-3161 :b 1986
-3162 3161 Pair.snd
-3163 38 3162
-3164 :s 3163
-3165 :b 3164
-3166 :b equal
-3167 3166 Pair.fst
-3168 :c 3167
-3169 3165 3168
-3170 143 3169
-3171 :s 3170
-3172 3171 270
-3173 3160 3172
-String.String._escape_char:2 3173
-3174 241 String.String._escape_char:2
-3175 List.foldr 3174
-3176 3175 3134
-3177 3136 3176
-String.to_source 3177
-3178 :k 2367
-3179 Nat.add 3178
-3180 :b 3179
-3181 :b Nat.div2
-3182 3181 Nat.div2
-3183 3181 3182
-3184 3181 3183
-3185 3181 3184
-3186 3181 3185
-String.String._shr6:5 3186
-3187 :b String.String._shr6:5
-3188 3187 String.String._shr6:5
-3189 3187 3188
-3190 3180 3189
-3191 23 3190
-3192 :s 3191
-3193 :k 635
-3194 :k 3193
-3195 Nat.add 3194
-3196 :b 3195
-3197 :s Nat.sub
-3198 Nat.mul_const 3193
-3199 :b 3198
-3200 3199 String.String._shr6:5
-3201 3197 3200
-String.String._low6:6 3201
-3202 :b String.String._low6:6
-3203 3202 3188
-3204 3196 3203
-3205 23 3204
-3206 :s 3205
-3207 3202 String.String._shr6:5
-3208 3196 3207
-3209 23 3208
-3210 :s 3209
-3211 3196 String.String._low6:6
-3212 23 3211
-3213 19 3212
-3214 3210 3213
-3215 3206 3214
-3216 3192 3215
-3217 Bool.match 3216
-3218 :k 2357
-3219 Nat.add 3218
-3220 :b 3219
-3221 3220 3188
-3222 23 3221
-3223 :s 3222
-3224 3223 3214
-3225 3217 3224
-3226 :b 3225
-3227 :k 3194
-3228 :k 3227
-3229 :k 3228
-3230 :k 3229
-3231 :k 3230
-3232 :k 3231
-3233 :k 3232
-3234 :k 3233
-3235 :k 3234
-3236 18 3235
-3237 3236 Nat.is_lt
-3238 3226 3237
-3239 :s 3238
-3240 3239 :i
-3241 Bool.match 3240
-3242 :k 81
-3243 :k 3242
-3244 Nat.add 3243
+const :k
+Snat.Size._step_95:17 3176
+3186 const Snat.Size._step_95:17
+3187 Snat.Size._s:1 3186
+3188 △ 2155
+3189 △ 3188
+3190 3189 1
+Snat.Size._dup:12 3190
+3191 wait Snat.Size._dup:12
+3192 3187 3191
+3193 △ 3192
+3194 3185 3193
+3195 :s 3194
+3196 3195 2
+Snat.size__111 3196
+3197 112 29
+3198 29 3197
+3199 :s 3198
+3200 3199 252
+3201 2831 3200
+Snat.Size._triage:2 3201
+3202 191 Snat.Size._triage:2
+Snat.Size._functional_smallest:3 3202
+3203 :b Snat.Size._functional_smallest:3
+3204 3203 134
+Snat.Size._code:6 3204
+3205 △ Snat.Size._code:6
+3206 134 3205
+3207 26 3206
+Snat.size__118 3207
+3208 363 :k
+3209 let 3208
+3210 29 wait
+3211 :s 3210
+3212 43 :c
+3213 43 3212
+3214 3017 3213
+3215 3211 3214
+3216 3209 3215
+fix__wait 3216
+3217 fix__wait Snat.Size._functional_smallest:3
+3218 26 3217
+Snat.size__125 3218
+3219 :s 2449
+3220 3219 const
+3221 :s 3220
+3222 3221 △
+Snat.Size._canon_door:36 3222
+3223 compose Snat.Size._canon_door:36
+3224 Snat.Size._s:1 252
+3225 3224 △
+3226 compose 3225
+3227 3226 847
+3228 43 3227
+3229 43 3228
+3230 Snat.Size._s:1 3229
+3231 3230 845
+3232 compose 3231
+3233 Snat.Size._s:1 44
+3234 3233 △
+3235 845 3234
+Snat.Size._rewind:34 3235
+3236 compose Snat.Size._rewind:34
+3237 3232 3236
+Snat.Size._canon_body:35 3237
+3238 △ Snat.Size._canon_body:35
+3239 3223 3238
+Snat.size__78 3239
+Snat.Size._dispatch_90:28 131
+3240 :b Snat.Size._dispatch_90:28
+3241 3146 6
+3242 3 3241
+Snat.Size._flat_90:26 3242
+3243 :s Snat.Size._flat_90:26
+3244 :b 3243
 3245 :b 3244
-3246 3245 String.String._shr6:5
-3247 23 3246
-3248 :s 3247
-3249 3248 3213
-3250 3241 3249
-3251 :b 3250
-3252 18 3230
-3253 3252 Nat.is_lt
-3254 3251 3253
-3255 :s 3254
-3256 3255 :i
-3257 Bool.match 3256
-3258 3257 270
-3259 :b 3258
-3260 18 3194
-3261 3260 Nat.is_lt
-3262 3259 3261
-3263 :s 3262
-3264 3263 :i
-String.String._utf8_char:7 3264
-3265 241 String.String._utf8_char:7
-3266 List.foldr 3265
-3267 3266 △
-String.to_utf8 3267
-3268 triage 323
-3269 :b 3268
-3270 327 328
-3271 3269 3270
-3272 :s 3271
-3273 146 339
-3274 116 3273
-3275 145 3274
-3276 38 3275
-3277 :s 3276
-3278 3277 :i
-3279 337 3278
-3280 3272 3279
-3281 fix 3280
-equal__common 3281
-3282 self_apply equal_body
-equal__fastest 3282
-3283 :b 337
-3284 :b 2559
-3285 3284 22
-3286 340 3285
-3287 24 3286
-3288 24 3287
-3289 145 3288
-3290 38 3289
-3291 :s 3290
-3292 3291 835
-3293 1420 3292
-3294 1420 3293
-3295 3283 3294
-3296 580 3295
-3297 578 3296
-3298 3272 3297
-3299 fix 3298
-equal__parallel 3299
-equal__smallest equal__common
-3300 145 651
-3301 38 3300
-3302 22 3301
-3303 :s 3302
-3304 3303 :i
-3305 337 3304
-3306 3272 3305
-3307 fix 3306
-equal_const 3307
-file 25
-3308 let self_apply
-3309 129 wait
-3310 2956 3309
-3311 3308 3310
-fix__naive 3311
+3246 :s Snat.Size._s:1
+3247 3246 const
+3248 2831 3247
+3249 3245 3248
+Snat.Size._step_90:27 3249
+3250 const Snat.Size._step_90:27
+3251 Snat.Size._s:1 3250
+3252 18 △
+Snat.Size._refork:23 3252
+3253 Snat.Size._s:1 Snat.Size._refork:23
+3254 3253 △
+3255 845 3254
+Snat.Size._redispatch:24 3255
+3256 compose Snat.Size._redispatch:24
+Snat.Size._repack:25 3256
+3257 3251 Snat.Size._repack:25
+3258 △ 3257
+3259 3240 3258
+3260 :s 3259
+3261 3260 2
+Snat.size__90 3261
+3262 self_apply Snat.Size._size_body:63
+3263 26 3262
+Snat.size__fastest 3263
+Snat.size__smallest Snat.size__78
+3264 1 3184
+3265 △ 3264
+3266 △ 3265
+3267 △ 345
+3268 △ 3267
+3269 1 3268
+3270 △ 3269
+3271 △ 3270
+3272 1 3271
+3273 △ 3272
+3274 △ 3273
+3275 11 56
+3276 △ 3275
+3277 △ 3276
+3278 3277 580
+3279 3274 3278
+3280 1 3279
+3281 △ 3280
+3282 △ 3281
+3283 3282 3190
+3284 △ 3283
+3285 3266 3284
+3286 △ 3285
+3287 △ 3286
+3288 3287 2
+Snat.size__smallest__wn 3288
+3289 42 const
+3290 113 3289
+3291 1404 3290
+Snat.Size._lagged_size:43 3291
+Snat.Size._tie:41 3208
+3292 Snat.Size._lagged_size:43 Snat.Size._tie:41
+3293 32 3183
+3294 1 3293
+3295 139 3294
+Snat.Size._loop_counted:48 3295
+3296 11 1321
+3297 19 3296
+3298 11 3297
+3299 11 3298
+3300 △ 3299
+3301 △ 3300
+3302 11 61
+3303 △ 3302
+3304 △ 3303
+3305 3304 33
+3306 1 3305
+3307 3301 3306
+3308 215 3307
+Snat.Size._step_100:47 3308
+3309 Snat.Size._loop_counted:48 Snat.Size._step_100:47
+3310 3292 3309
+Snat.size__wn_100 3310
+3311 :s 1578
+Snat.Size._b2:44 3296
+3312 compose Snat.Size._b2:44
+3313 252 3312
+3314 3311 3313
+Snat.Size._tie_lagged:53 3314
+3315 Snat.Size._lagged_size:43 Snat.Size._tie_lagged:53
+3316 1 3183
+3317 139 3316
+Snat.Size._loop:40 3317
+3318 32 12
+3319 11 3318
+3320 11 3319
+3321 △ 3320
+3322 △ 3321
+3323 1 3322
+3324 △ 3323
+3325 △ 3324
+3326 3325 1
+3327 11 3326
+3328 11 3327
+Snat.Size._state_103:51 3328
+3329 :s Snat.Size._state_103:51
+3330 3329 1085
+Snat.Size._step_103:52 3330
+3331 Snat.Size._loop:40 Snat.Size._step_103:52
+3332 3315 3331
+Snat.size__wn_103 3332
+3333 1 32
+3334 △ 3333
+3335 △ 3334
+3336 3335 3307
+3337 215 3336
+Snat.Size._step_104:49 3337
+3338 Snat.Size._loop:40 Snat.Size._step_104:49
+3339 3292 3338
+Snat.size__wn_104 3339
+3340 3146 1
+Snat.Size._tie_open:42 3340
+3341 Snat.Size._lagged_size:43 Snat.Size._tie_open:42
+3342 3325 3297
+3343 11 3342
+3344 11 3343
+3345 △ 3344
+3346 △ 3345
+3347 △ 3296
+3348 △ 3347
+3349 3348 2
+3350 3346 3349
+Snat.Size._step_106:55 3350
+3351 Snat.Size._loop:40 Snat.Size._step_106:55
+3352 3341 3351
+Snat.size__wn_106 3352
+3353 triage Snat.two
+3354 3353 △
+3355 43 3354
+3356 :s 3355
+Snat.Size._b2__left:56 16
+3357 :b 348
+3358 3357 29
+3359 29 3358
+Snat.Size._carved_states:57 3359
+3360 :s Snat.Size._carved_states:57
+3361 3360 252
+3362 3356 3361
+Snat.Size._carved:58 3362
+3363 191 Snat.Size._carved:58
+Snat.Size._step_carved:59 3363
+3364 Snat.Size._loop:40 Snat.Size._step_carved:59
+3365 25 3364
+3366 const Snat.Size._tie_open:42
+3367 3365 3366
+3368 :s 3367
+3369 3368 299
+Snat.size__wn_108 3369
+3370 Snat.Size._s:1 Snat.Size._tie:41
+3371 :b 3370
+3372 3371 const
+3373 3365 3372
+3374 26 3373
+Snat.size__wn_113 3374
+Snat.size__wn_78 3288
+3375 922 6
+3376 3277 3375
+3377 3335 3376
+3378 1 3377
+3379 △ 3378
+3380 △ 3379
+3381 3380 3190
+3382 △ 3381
+3383 3266 3382
+3384 △ 3383
+3385 △ 3384
+3386 3385 2
+Snat.size__wn_95 3386
+3387 840 1461
+3388 fix 3387
+Snat.to_nat 3388
+3389 :b Nat.to_string
+3390 3389 Snat.to_nat
+Snat.to_string 3390
+3391 List.foldr 453
+3392 3391 △
+String.String._length:3 3392
+3393 566 String.String._length:3
+3394 :s 3393
+3395 :b 3394
+3396 :b 3395
+3397 :b 655
+3398 :b List.repeat
+3399 :b 3398
+3400 3399 Nat.sub
+3401 42 3400
+3402 3397 3401
+3403 128 3402
+3404 390 3403
+3405 113 3404
+3406 1404 3405
+3407 155 3406
+3408 128 3407
+3409 42 3408
+3410 :s 3409
+3411 3410 Nat.is_lte
+3412 705 3411
+3413 703 3412
+3414 3396 3413
+String.pad_left 3414
+3415 :b 861
+3416 :c 2132
+3417 :b 3416
+3418 3417 equal
+3419 3415 3418
+String.replace_char 3419
+3420 △ 2538
+3421 3420 △
+3422 List.concat 3421
+3423 :b 3422
+3424 :k 765
+3425 △ 3424
+3426 3425 3421
+3427 3420 3426
+3428 △ 3427
+3429 3425 △
+3430 3425 3429
+3431 3425 3430
+3432 △ 3431
+3433 △ 1752
+3434 96 △
+3435 3425 3434
+3436 3433 3435
+3437 △ 3436
+3438 △ 73
+3439 98 △
+3440 3425 3439
+3441 3438 3440
+3442 △ 3441
+3443 3442 △
+3444 3437 3443
+3445 3432 3444
+3446 3428 3445
+String.String._escapes:1 3446
+3447 25 String.String._escapes:1
+3448 :b 2131
+3449 3448 Pair.snd
+3450 42 3449
+3451 :s 3450
+3452 :b 3451
+3453 :b equal
+3454 3453 Pair.fst
+3455 :c 3454
+3456 3452 3455
+3457 152 3456
+3458 :s 3457
+3459 3458 299
+3460 3447 3459
+String.String._escape_char:2 3460
+3461 269 String.String._escape_char:2
+3462 List.foldr 3461
+3463 3462 3421
+3464 3423 3463
+String.to_source 3464
+3465 :k 2620
+3466 Nat.add 3465
+3467 :b 3466
+3468 272 936
+3469 272 3468
+3470 272 3469
+3471 272 3470
+String.String._shr6:5 3471
+3472 :b String.String._shr6:5
+3473 3472 String.String._shr6:5
+3474 3472 3473
+3475 3467 3474
+3476 43 3475
+3477 :s 3476
+3478 :k 759
+3479 :k 3478
+3480 Nat.add 3479
+3481 :b 3480
+3482 :s Nat.sub
+3483 Nat.mul_const 3478
+3484 :b 3483
+3485 3484 String.String._shr6:5
+3486 3482 3485
+String.String._low6:6 3486
+3487 :b String.String._low6:6
+3488 3487 3473
+3489 3481 3488
+3490 43 3489
+3491 :s 3490
+3492 3487 String.String._shr6:5
+3493 3481 3492
+3494 43 3493
+3495 :s 3494
+3496 3481 String.String._low6:6
+3497 43 3496
+3498 26 3497
+3499 3495 3498
+3500 3491 3499
+3501 3477 3500
+3502 Bool.match 3501
+3503 :k 2610
+3504 Nat.add 3503
+3505 :b 3504
+3506 3505 3473
+3507 43 3506
+3508 :s 3507
+3509 3508 3499
+3510 3502 3509
+3511 :b 3510
+3512 :k 3479
+3513 :k 3512
+3514 :k 3513
+3515 :k 3514
+3516 :k 3515
+3517 :k 3516
+3518 :k 3517
+3519 :k 3518
+3520 :k 3519
+3521 25 3520
+3522 3521 Nat.is_lt
+3523 3511 3522
+3524 :s 3523
+3525 3524 :i
+3526 Bool.match 3525
+3527 :k 70
+3528 :k 3527
+3529 Nat.add 3528
+3530 :b 3529
+3531 3530 String.String._shr6:5
+3532 43 3531
+3533 :s 3532
+3534 3533 3498
+3535 3526 3534
+3536 :b 3535
+3537 25 3515
+3538 3537 Nat.is_lt
+3539 3536 3538
+3540 :s 3539
+3541 3540 :i
+3542 Bool.match 3541
+3543 3542 299
+3544 :b 3543
+3545 25 3479
+3546 3545 Nat.is_lt
+3547 3544 3546
+3548 :s 3547
+3549 3548 :i
+String.String._utf8_char:7 3549
+3550 269 String.String._utf8_char:7
+3551 List.foldr 3550
+3552 3551 △
+String.to_utf8 3552
+3553 triage 355
+3554 :b 3553
+3555 359 361
+3556 3554 3555
+3557 :s 3556
+3558 155 374
+3559 128 3558
+3560 154 3559
+3561 42 3560
+3562 :s 3561
+3563 3562 :i
+3564 372 3563
+3565 3557 3564
+equal_step 3565
+3566 fix equal_step
+equal__common 3566
+3567 38 114
+3568 1 3567
+3569 △ 3568
+3570 32 479
+3571 11 3570
+3572 11 3571
+3573 △ 3572
+3574 △ 3573
+3575 3574 2463
+3576 3569 3575
+3577 △ 3576
+3578 △ 114
+3579 1 3578
+3580 △ 3579
+3581 △ 3580
+3582 1 3581
+3583 △ 3582
+3584 △ 3583
+3585 1 3584
+3586 △ 3585
+3587 △ 3586
+3588 1 919
+3589 △ 3588
+3590 △ 3589
+3591 1 3590
+3592 △ 3591
+3593 △ 3592
+3594 1 10
+3595 △ 3594
+3596 △ 3595
+3597 1 3596
+3598 △ 3597
+3599 △ 3598
+3600 1 3599
+3601 △ 3600
+3602 △ 3601
+3603 3602 463
+3604 3593 3603
+3605 32 3604
+3606 32 3605
+3607 11 3606
+3608 11 3607
+3609 19 3608
+3610 11 3609
+3611 11 3610
+3612 △ 3611
+3613 △ 3612
+3614 3613 480
+3615 3587 3614
+3616 3577 3615
+3617 △ 3616
+3618 △ 3617
+3619 1 3616
+3620 3618 3619
+equal__fastest 3620
+3621 :b 372
+3622 25 Pair.fst
+3623 :b 3622
+3624 3623 29
+3625 375 3624
+3626 44 3625
+3627 44 3626
+3628 154 3627
+3629 42 3628
+3630 :s 3629
+3631 3630 971
+3632 1611 3631
+3633 1611 3632
+3634 3621 3633
+3635 705 3634
+3636 703 3635
+3637 3557 3636
+3638 fix 3637
+equal__parallel 3638
+3639 472 3619
+equal__smallest 3639
+3640 154 776
+3641 42 3640
+3642 29 3641
+3643 :s 3642
+3644 3643 :i
+3645 372 3644
+3646 3557 3645
+3647 fix 3646
+equal_const 3647
+file 33
+3648 let self_apply
+3649 3017 wait
+3650 3211 3649
+3651 3648 3650
+fix__naive 3651
 none △
-3312 :b 1288
-3313 2906 899
-3314 :c 3313
-3315 3312 3314
-Size_base._size_body:1 3315
-3316 320 Size_base._size_body:1
-3317 19 3316
-size 3317
-3318 self_apply Size_base._size_body:1
-3319 19 3318
-size__fastest 3319
-3320 :b 409
-3321 :b 3320
-3322 2578 944
-3323 3321 3322
-3324 fix 3323
-3325 19 3324
-size__smallest 3325
-3326 triage 52
-3327 :b 3326
-3328 3327 401
-3329 :s 3328
-3330 145 1487
-3331 38 3330
-3332 :s 3331
-3333 3332 :i
-3334 3312 3333
-3335 3329 3334
-3336 fix 3335
-size_shared 3336
+3652 :b 1478
+3653 3164 1035
+3654 :c 3653
+3655 3652 3654
+Size_base._size_body:1 3655
+3656 352 Size_base._size_body:1
+3657 26 3656
+size 3657
+3658 self_apply Size_base._size_body:1
+3659 26 3658
+size__fastest 3659
+3660 compose Nat.succ__smallest
+3661 :b 3660
+3662 :b 3661
+3663 2831 1080
+3664 3662 3663
+3665 fix 3664
+3666 26 3665
+size__smallest 3666
+3667 triage 61
+3668 :b 3667
+3669 3668 1461
+3670 :s 3669
+3671 154 1675
+3672 42 3671
+3673 :s 3672
+3674 3673 :i
+3675 3652 3674
+3676 3670 3675
+3677 fix 3676
+size_shared 3677
 some △
-stage 3023
+stage 3289
