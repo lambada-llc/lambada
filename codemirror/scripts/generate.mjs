@@ -38,12 +38,12 @@ if (/^\s*(import|export)\s/m.test(worker)) {
 // (symbols.ts) and has no use for them, so it does not pay for them — a host
 // that wants positions passes compile_to_dag_with_spans via `compiler`.
 //
-// The toolchain ships every piece as one tree, `main` in its DAG, so this one is
+// lambada.dagz ships every piece as one tree, `main` in its DAG, so this one is
 // picked out the way LambAda would: the DAG of `main "compile_to_dag"`, compiled
-// and put after the toolchain's own lines, which a DAG's later lines may refer to.
+// and put after its own lines, which a DAG's later lines may refer to.
 const require = createRequire(import.meta.url);
-const { toolchain } = require('../../bin/compile.js');
-const tools = toolchain(require('../../bin/runtime.js').load(), resolve(here, '../../compiler/toolchain.dagz'));
+const { lambada } = require('../../bin/compile.js');
+const tools = lambada(require('../../bin/runtime.js').load(), resolve(here, '../../compiler/lambada.dagz'));
 // What a compiled chunk refers to and does not define. It goes in front of
 // anything evaluated, which is what the compiler used to write into every
 // chunk itself.

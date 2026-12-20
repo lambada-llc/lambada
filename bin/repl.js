@@ -27,7 +27,7 @@ const { readFileSync } = require('fs');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const { is_lamb_file, physical_lines } = require('./project.js');
 const { describe_file, fork, halves } = require('./result.js');
-const { toolchain } = require('./compile.js');
+const { lambada } = require('./compile.js');
 
 // As in compile.js: a bare expression's value is named after the code line its
 // statement ends on, and a statement that did not compile is recorded the same way.
@@ -56,12 +56,12 @@ class InputError extends Error {}
  * What evaluates inputs against one environment: the session's own logic,
  * without threads, so it can be driven directly (tests) or from a worker.
  */
-function session_evaluator({ runtime, environment: paths, toolchain: toolchain_path }) {
+function session_evaluator({ runtime, environment: paths, compiler: compiler_path }) {
   const { DagModule, LEAF, box, environment, evaluator, formatters, interface_of, link, marshal, to_file } = runtime;
   const texts = paths.map(name => ({ name, text: readFileSync(name, 'utf8') }));
   const library = texts.length === 1 ? texts[0].text : link(texts);
   const get = environment(evaluator, library, { origin: paths.join(' + ') || 'environment' });
-  const tools = toolchain(runtime, toolchain_path);
+  const tools = lambada(runtime, compiler_path);
   const compile_file = tools.transformer('compile_file');
   const prelude = tools.text('prelude');
 
@@ -227,7 +227,7 @@ function worker_pool(options) {
 
 // ---- the session ------------------------------------------------------------
 
-async function repl({ files = [], toolchain, format = 'auto', evals = [], timeout, tree_calculus }) {
+async function repl({ files = [], compiler, format = 'auto', evals = [], timeout, tree_calculus }) {
   if (!FORMATS.includes(format)) throw new Error(`unknown format ${format} (one of ${FORMATS.join(', ')})`);
   // Whatever reads the output may stop early (`| head`); that ends the session.
   process.stdout.on('error', error => { if (error.code === 'EPIPE') process.exit(); else throw error; });
@@ -235,7 +235,7 @@ async function repl({ files = [], toolchain, format = 'auto', evals = [], timeou
   // The DAG files given form the environment the session starts from; the
   // .lamb sources among them are then its first steps, in order.
   const environment = files.filter(file => !is_lamb_file(file));
-  const pool = worker_pool({ environment, toolchain, tree_calculus });
+  const pool = worker_pool({ environment, compiler, tree_calculus });
   const count = await pool.ready();
   if (interactive) {
     console.log(`LambAda, with ${count} names from ${environment.length ? environment.join(', ') : 'no environment'}. :help for help.`);
