@@ -22,6 +22,17 @@ const LINE = /^:line\.(\d+)$/;
 const FAIL = /^:fail\.(\d+) /gm;
 
 /**
+ * The test a module line defines, if it defines one, by the code line it is
+ * named after. A test is `:line.<n> x`, shown through `_to_string`, or
+ * `:line.<n> :i x`, shown as itself: that is how the compiler writes text of
+ * its own, which no `_to_string` the source defines is meant for.
+ */
+function test_of(line) {
+  const test = line.length > 1 && LINE.exec(line[0].symbol);
+  return test && { at: Number(test[1]), as_itself: line.length === 3 };
+}
+
+/**
  * Turn each bare top-level expression into a named test.
  *
  * The compiler names each one `:line.<n>`, after the code line it ends on;
@@ -30,30 +41,36 @@ const FAIL = /^:fail\.(\d+) /gm;
  * expression it belongs to. The value line the file ends on goes: a module is
  * all definitions.
  *
- * The result is rendered through `_to_string` if the source defines one. If it
- * does not, identity stands in: `:i` is the identity the compiler emits for its
- * own use, and binding through it costs nothing.
+ * The result is rendered through `_to_string` if the source defines one, and
+ * as itself if the test asks for that. Identity stands in for both: `:i` is the
+ * identity the compiler emits for its own use, and binding through it costs
+ * nothing. It is bound to a name of its own rather than used as `:i`, because
+ * reading a DAG folds an application of `:i` into an alias, which would leave
+ * no test behind.
  */
 function name_tests(runtime, module, root, source_path) {
   const { box } = runtime;
   let to_string = null;
+  let identity = null;
   const lines = [];
 
   for (const line of module.lines) {
-    const test = LINE.exec(line[0].symbol);
+    const test = test_of(line);
     if (line.length === 2 && line[0].symbol === '_to_string') to_string = line[0];
-    if (test && line.length === 2) {
-      if (!to_string) {
+    if (test) {
+      const renderer = test.as_itself ? identity : to_string;
+      if (!renderer) {
         throw new Error(
           `${source_path}: cannot render test results, `
           + 'the compiler emitted no identity to fall back on');
       }
-      lines.push([box(test_symbol(root, source_path, Number(test[1]))), to_string, line[1]]);
-    } else if (!test) {
+      lines.push([box(test_symbol(root, source_path, test.at)), renderer, line.at(-1)]);
+    } else if (!LINE.test(line[0].symbol)) {
       lines.push(line);
-      if (!to_string && line.length === 2 && line[0].symbol === ':i') {
-        to_string = box('_to_string');
-        lines.push([to_string, line[0], line[1]]);
+      if (!identity && line.length === 2 && line[0].symbol === ':i') {
+        identity = box('_to_string');
+        lines.push([identity, line[0], line[1]]);
+        to_string ??= identity;
       }
     }
   }
@@ -196,4 +213,4 @@ function emit({ runtime, compiler: path, source, where = 'emit' }) {
   return tools.text('prelude') + compiled(tools.transformer('compile_file'), source, where);
 }
 
-module.exports = { compile, emit, lambada };
+module.exports = { compile, emit, lambada, test_of };
