@@ -504,8 +504,8 @@ Nat.succ 412
 426 128 425
 427 42 426
 428 fix 427
-List.Extra._index_of:22 428
-429 :c List.Extra._index_of:22
+List.Extra._index_of:21 428
+429 :c List.Extra._index_of:21
 430 27 429
 List.index_of 430
 431 392 114
@@ -530,8 +530,7 @@ List.is_prefix 446
 447 278 :b
 448 190 447
 List.length_step 448
-Nat.succ__fastest 412
-449 List.length_step Nat.succ__fastest
+449 List.length_step Nat.succ
 450 fix 449
 List.length 450
 451 3 △
@@ -666,18 +665,17 @@ List.partition 557
 let 568
 569 :b let
 570 :b 569
-Nat.pred__fastest 223
 571 570 226
 572 154 571
 573 154 572
 574 564 573
 575 558 574
 576 :c 575
-List.Extra._range_body:1 576
-577 352 List.Extra._range_body:1
+List.range_body 576
+577 352 List.range_body
 578 26 577
 List.range 578
-579 self_apply List.Extra._range_body:1
+579 self_apply List.range_body
 580 26 579
 List.range__fastest 580
 581 △ 12
@@ -2606,6 +2604,7 @@ Nat.pow 2293
 2294 1593 Fn.pow
 2295 2290 2294
 Nat.pow2 2295
+Nat.pred__fastest 223
 2296 472 616
 Nat.pred__smallest 2296
 2297 List.foldl Nat.mul
@@ -2623,6 +2622,7 @@ Nat.sub_const_block 2302
 Nat.sub_x_65 2303
 2304 1771 2289
 Nat.sub_x_97 2304
+Nat.succ__fastest 412
 2305 List.foldl Nat.add
 2306 2305 △
 Nat.sum 2306

@@ -172,8 +172,8 @@ self_apply 83
 139 133 138
 Nat.Nat._succ_body:1 139
 140 self_apply Nat.Nat._succ_body:1
-Nat.succ__fastest 140
-141 List.length_step Nat.succ__fastest
+Nat.succ 140
+141 List.length_step Nat.succ
 142 fix 141
 List.length 142
 143 111 List.length
@@ -188,7 +188,6 @@ Qr.Qr._pick_version:1 145
 151 :s 150
 152 151 :i
 153 Bool.match 152
-Nat.succ Nat.succ__fastest
 154 153 Nat.succ
 Nat.Nat._carry:4 154
 155 24 Nat.Nat._carry:4
@@ -381,8 +380,7 @@ List.concat_map 309
 320 126 319
 Nat.Nat._pred_body:2 320
 321 self_apply Nat.Nat._pred_body:2
-Nat.pred__fastest 321
-Nat.pred Nat.pred__fastest
+Nat.pred 321
 322 :b Nat.pred
 323 :b 322
 324 323 △
@@ -723,7 +721,7 @@ Nat.canonicalize Nat.canonicalize__fastest
 629 226 628
 630 :s 629
 631 :b 630
-632 :b Nat.succ__fastest
+632 :b Nat.succ
 633 632 Nat.double
 634 28 633
 635 27 634
@@ -991,8 +989,8 @@ Qr.Layout._x_right:10 845
 878 874 877
 879 868 878
 880 :c 879
-List.Extra._range_body:1 880
-881 227 List.Extra._range_body:1
+List.range_body 880
+881 227 List.range_body
 882 24 881
 List.range 882
 883 22 List.range
