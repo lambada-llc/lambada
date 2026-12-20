@@ -112,24 +112,28 @@ check('the playground snippets need nothing but △ and the snippets before them
   }
 });
 
+// `text` as the source `a.lamb` under `root`, compiled, linked and tested on
+// its own: the source as the expect tests leave it.
+async function tested(runtime, root, text) {
+  const source = join(root, 'a.lamb');
+  writeFileSync(source, text);
+  await compile({
+    runtime, root, cwd: root,
+    compiler,
+  });
+  const bundle = join(root, 'bundle.dag');
+  const module = join(root, '.a.dag');
+  writeFileSync(bundle, runtime.DagModule
+    .parse(runtime.link([{ name: module, text: readFileSync(module, 'utf8') }]))
+    .canonicalize().toString());
+  await expect_test({ runtime, root, bundle_path: bundle });
+  return readFileSync(source, 'utf8');
+}
+
 check('a deleted test takes its result along, files included, and a file written twice is refused', async () => {
   const runtime = load();
   const root = mkdtempSync(join(tmpdir(), 'lambada-test-'));
-  const source = join(root, 'a.lamb');
-  const run = async text => {
-    writeFileSync(source, text);
-    await compile({
-      runtime, root, cwd: root,
-      compiler,
-    });
-    const bundle = join(root, 'bundle.dag');
-    const module = join(root, '.a.dag');
-    writeFileSync(bundle, runtime.DagModule
-      .parse(runtime.link([{ name: module, text: readFileSync(module, 'utf8') }]))
-      .canonicalize().toString());
-    await expect_test({ runtime, root, bundle_path: bundle });
-    return readFileSync(source, 'utf8');
-  };
+  const run = text => tested(runtime, root, text);
   try {
     assert.strictEqual(await run('x = "hi"\nx\n'), 'x = "hi"\nx\n# = hi\n');
     assert.strictEqual(await run('x = "hi"\n# = hi\n'), 'x = "hi"\n');
@@ -143,6 +147,18 @@ check('a deleted test takes its result along, files included, and a file written
     mkdirSync(join(root, 'out'));
     writeFileSync(join(root, 'out/b.lamb'), 'y = △\n');
     await assert.rejects(run('x = △\n'), /holds sources/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+check('a tree-encoded declaration shows its encoding', async () => {
+  const runtime = load();
+  const root = mkdtempSync(join(tmpdir(), 'lambada-test-'));
+  try {
+    assert.strictEqual(
+      await tested(runtime, root, 'L = A | B x\n'),
+      'L = A | B x\n# = A := △\n#   B := △ x\n');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
