@@ -13,8 +13,7 @@ const { availableParallelism, totalmem } = require('os');
 const { resolve } = require('path');
 const { load } = require('./runtime.js');
 
-const COMPILER = resolve(__dirname, '../compiler/compile_file.dagz');
-const PRELUDE = resolve(__dirname, '../compiler/prelude.dag');
+const COMPILER = resolve(__dirname, '../compiler/lambada.dagz');
 
 // A reducer per thread, each granted 3 GB: one peaks at about 1.1 GB under the
 // runner's default collection threshold. Memory is the container's limit where
@@ -73,13 +72,12 @@ Options:
   --jobs <n>            Compile this many sources, or evaluate this many tests,
                         at once, each in a thread with a reducer of its own.
                         Defaults to one per core, as far as 3 GB each goes.
-  --compiler <file>     The compiler to use, as a .dagz: a function from a
-                        whole source's text to its DAG. Defaults to the one
-                        shipped in compiler/.
-  --prelude <file>      The combinator definitions compiled code refers to,
-                        as .dag lines, put at the top of each module. Belongs to
-                        the compiler that emits those references; defaults to the
-                        one shipped beside it.
+  --compiler <file>     The compiler to use, as a .dagz of one tree that,
+                        applied to a name, is the piece by that name: its
+                        compile_file, from a whole source's text to its DAG,
+                        and the prelude, the combinator definitions put at the
+                        top of each module that what it emits refers to.
+                        Defaults to the one shipped in compiler/.
   --tree-calculus <path>
                         A tree-calculus checkout to use, instead of the runtime
                         shipped in bin/tree-calculus/.
@@ -114,7 +112,6 @@ function parse_args(argv) {
     else if (arg === '--timeout') options.timeout = Number(value());
     else if (arg === '--jobs') options.jobs = Number(value());
     else if (arg === '--compiler') options.compiler = value();
-    else if (arg === '--prelude') options.prelude = value();
     else if (arg === '--tree-calculus') options.tree_calculus = value();
     else if (arg.startsWith('--')) throw new Error(`unrecognized option ${arg}`);
     else positional.push(arg);
@@ -145,7 +142,6 @@ async function main(argv) {
         libraries: options.libraries,
         out: options.out,
         compiler: options.compiler ?? COMPILER,
-        prelude: options.prelude ?? PRELUDE,
         cwd: process.cwd(),
         jobs: options.jobs ?? JOBS,
         tree_calculus: options.tree_calculus,
@@ -157,7 +153,6 @@ async function main(argv) {
         runtime,
         root,
         compiler: options.compiler ?? COMPILER,
-        prelude: options.prelude ?? PRELUDE,
         cwd: process.cwd(),
         jobs: options.jobs ?? JOBS,
         tree_calculus: options.tree_calculus,
@@ -170,7 +165,6 @@ async function main(argv) {
       process.stdout.write(require('./compile.js').emit({
         runtime,
         compiler: options.compiler ?? COMPILER,
-        prelude: options.prelude ?? PRELUDE,
         source,
         where: file,
       }));
@@ -181,7 +175,6 @@ async function main(argv) {
       const failures = await require('./repl.js').repl({
         files: positional,
         compiler: options.compiler ?? COMPILER,
-        prelude: options.prelude ?? PRELUDE,
         format: options.format,
         evals: options.evals,
         timeout: options.timeout,

@@ -2,8 +2,8 @@
 
 // Compiling a project of LambAda sources into DAG modules.
 //
-// The compiler is itself a tree (compiler/compile_file.dagz), applied to a whole
-// source. What comes out is a DAG naming the source's definitions; namespacing
+// The compiler is itself a tree (the `compile_file` of compiler/lambada.dagz),
+// applied to a whole source. What comes out is a DAG naming the source's definitions; namespacing
 // it by where the source lives is what lets files refer to each other without
 // imports.
 //
@@ -110,15 +110,27 @@ function compile_source(runtime, compile_file, { root, cwd, prelude }, source_pa
   writeFileSync(module_path(source_path), module.toString());
 }
 
-/** The DAG of the program a dagz file holds, which is how a compiler ships. */
-function program(runtime, path) {
-  return runtime.dagz_to_dag(readFileSync(path));
+/**
+ * What a compiler file such as compiler/lambada.dagz ships: a dagz of one tree,
+ * `program`, that applied to a name is the piece by that name.
+ * `transformer(name)` runs a compiler as text to text, `text(name)` reads a
+ * piece that is text, such as the `prelude`.
+ */
+function lambada(runtime, path) {
+  const { evaluator: e, marshal: m } = runtime;
+  const program = runtime.dagz_to_dag(readFileSync(path));
+  return {
+    program,
+    transformer: name => runtime.transformer(e, program, [name]),
+    text: name => m.to_string(e.apply(runtime.formatters.dag.of(Buffer.from(program)), m.of_string(name))),
+  };
 }
 
 /** Compile `paths`, one compiler for all of them. */
-function compile_sources({ runtime, root, compiler, prelude: prelude_path, cwd, paths }) {
-  const compile_file = runtime.transformer(runtime.evaluator, program(runtime, compiler));
-  const prelude = readFileSync(prelude_path, 'utf8');
+function compile_sources({ runtime, root, compiler: path, cwd, paths }) {
+  const tools = lambada(runtime, path);
+  const compile_file = tools.transformer('compile_file');
+  const prelude = tools.text('prelude');
   for (const source_path of paths) {
     compile_source(runtime, compile_file, { root, cwd, prelude }, source_path);
   }
@@ -179,9 +191,9 @@ if (!isMainThread && workerData && workerData.compile) {
  * it, which is what a snippet run against a library wants, and what a test of
  * the compiler's own output pins.
  */
-function emit({ runtime, compiler, prelude, source, where = 'emit' }) {
-  const compile_file = runtime.transformer(runtime.evaluator, program(runtime, compiler));
-  return readFileSync(prelude, 'utf8') + compiled(compile_file, source, where);
+function emit({ runtime, compiler: path, source, where = 'emit' }) {
+  const tools = lambada(runtime, path);
+  return tools.text('prelude') + compiled(tools.transformer('compile_file'), source, where);
 }
 
-module.exports = { compile, emit, program };
+module.exports = { compile, emit, lambada };
