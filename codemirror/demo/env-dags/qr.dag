@@ -96,8 +96,8 @@ false △
 74 73 Bool.match
 75 72 74
 76 fix 75
-Nat.Nat._any:14 76
-77 23 Nat.Nat._any:14
+Nat.Nat._any:12 76
+77 23 Nat.Nat._any:12
 id :i
 78 Bool.match id
 79 78 10
@@ -121,9 +121,9 @@ Bool.or 79
 96 85 95
 97 51 96
 98 50 97
-Nat.Nat._lte_t:15 98
-99 wait Nat.Nat._lte_t:15
-100 List.match Nat.Nat._any:14
+Nat.Nat._lte_t:13 98
+99 wait Nat.Nat._lte_t:13
+100 List.match Nat.Nat._any:12
 101 :b 100
 102 List.match 2
 103 :b 102
@@ -140,12 +140,12 @@ Bool.and 106
 113 104 112
 114 51 113
 115 101 114
-Nat.Nat._lte_f:16 115
-116 Bool.match Nat.Nat._lte_f:16
-117 116 Nat.Nat._lte_t:15
+Nat.Nat._lte_f:14 115
+116 Bool.match Nat.Nat._lte_f:14
+117 116 Nat.Nat._lte_t:13
 118 :c 117
-Nat.Nat._lte_body:17 118
-119 99 Nat.Nat._lte_body:17
+Nat.Nat._lte_body:15 118
+119 99 Nat.Nat._lte_body:15
 Nat.is_lte 119
 120 :b Nat.is_lte
 121 :b :k
@@ -159,8 +159,8 @@ self_apply 91
 128 125 127
 129 :c 128
 130 123 129
-Nat.Nat._succ_body:1 130
-131 self_apply Nat.Nat._succ_body:1
+Nat.succ_body 130
+131 self_apply Nat.succ_body
 Nat.succ__fastest 131
 132 :b Nat.succ__fastest
 133 121 132
@@ -181,10 +181,10 @@ Qr.Qr._pick_version:1 138
 146 Bool.match 145
 Nat.succ Nat.succ__fastest
 147 146 Nat.succ
-Nat.Nat._carry:4 147
-148 24 Nat.Nat._carry:4
+Nat.Nat._carry:2 147
+148 24 Nat.Nat._carry:2
 149 triage 148
-150 :c Nat.Nat._carry:4
+150 :c Nat.Nat._carry:2
 151 149 150
 152 :b 151
 Pair.match 58
@@ -207,8 +207,8 @@ Pair.match 58
 169 167 168
 170 166 169
 171 165 170
-Nat.Nat._add_3bits_k:3 171
-172 153 Nat.Nat._add_3bits_k:3
+Nat.Nat._add_3bits_k:1 171
+172 153 Nat.Nat._add_3bits_k:1
 173 :c 172
 174 43 173
 175 27 174
@@ -220,8 +220,8 @@ Nat.Nat._add_3bits_k:3 171
 181 177 180
 182 152 181
 183 fix 182
-Nat.Nat._add:6 183
-184 :b Nat.Nat._add:6
+Nat.Nat._add:4 183
+184 :b Nat.Nat._add:4
 185 :b 184
 186 :b :s
 187 126 30
@@ -242,8 +242,8 @@ Nat.Nat._add:6 183
 202 195 201
 203 193 202
 204 fix 203
-Nat.Nat._zip_rest:5 204
-205 185 Nat.Nat._zip_rest:5
+Nat.Nat._zip_rest:3 204
+205 185 Nat.Nat._zip_rest:3
 206 25 205
 Nat.add 206
 207 :k 35
@@ -297,8 +297,8 @@ List.foldl List.foldl__fastest
 252 239 251
 253 235 252
 254 :c 253
-Equal._equal_body:1 254
-255 221 Equal._equal_body:1
+equal_body 254
+255 221 equal_body
 equal 255
 256 equal id
 257 23 256
@@ -309,11 +309,11 @@ equal 255
 262 261 :i
 263 186 262
 264 257 263
-Nat.Nat._smart_compose:13 264
+Nat.Nat._smart_compose:11 264
 265 126 △
 266 58 265
 Nat.double 266
-267 Nat.Nat._smart_compose:13 Nat.double
+267 Nat.Nat._smart_compose:11 Nat.double
 268 220 267
 269 :s 268
 270 :s Nat.add
@@ -371,8 +371,8 @@ List.concat_map 303
 312 309 311
 313 :c 312
 314 72 313
-Nat.Nat._pred_body:2 314
-315 self_apply Nat.Nat._pred_body:2
+Nat.pred_body 314
+315 self_apply Nat.pred_body
 Nat.pred__fastest 315
 Nat.pred Nat.pred__fastest
 316 :b Nat.pred
@@ -517,8 +517,8 @@ Qr.Layout._in_corners:1 431
 443 438 442
 444 21 443
 445 24 444
-Nat.Nat._canonicalize__common:11 445
-446 Nat.Nat._canonicalize__common:11 List.foldr__fastest
+Nat.Nat._canonicalize__common:9 445
+446 Nat.Nat._canonicalize__common:9 List.foldr__fastest
 Nat.canonicalize__fastest 446
 447 :b Nat.canonicalize__fastest
 448 :b 447
@@ -533,8 +533,8 @@ Nat.canonicalize__fastest 446
 457 456 162
 458 455 457
 459 454 458
-Nat.Nat._sub_3bits_k:7 459
-460 153 Nat.Nat._sub_3bits_k:7
+Nat.Nat._sub_3bits_k:5 459
+460 153 Nat.Nat._sub_3bits_k:5
 461 :c 460
 462 43 461
 463 27 462
@@ -543,8 +543,8 @@ Nat.Nat._sub_3bits_k:7 459
 466 465 180
 467 103 466
 468 fix 467
-Nat.Nat._sub__fastest:9 468
-469 :b Nat.Nat._sub__fastest:9
+Nat.Nat._sub__fastest:7 468
+469 :b Nat.Nat._sub__fastest:7
 470 :b 469
 471 :b 91
 472 :b 240
@@ -727,7 +727,7 @@ Nat.canonicalize Nat.canonicalize__fastest
 635 43 634
 636 27 635
 637 :s 636
-638 Nat.Nat._lte_t:15 Nat.Nat._lte_body:17
+638 Nat.Nat._lte_t:13 Nat.Nat._lte_body:15
 Nat.is_lte__fastest 638
 639 27 Nat.is_lte__fastest
 640 27 639
@@ -742,8 +742,8 @@ Nat.is_lte__fastest 638
 649 621 648
 650 :c 649
 651 620 650
-Nat.Nat._divmod_bits:19 651
-652 :b Nat.Nat._divmod_bits:19
+Nat.Nat._divmod_bits:17 651
+652 :b Nat.Nat._divmod_bits:17
 653 :b 652
 654 653 △
 655 615 654
@@ -1649,8 +1649,8 @@ Nat.divmod Nat.divmod__fastest
 1479 1473 1478
 1480 1461 1479
 1481 289 1480
-Nat.Nat._to_digits:20 1481
-1482 1460 Nat.Nat._to_digits:20
+Nat.Nat._to_digits:18 1481
+1482 1460 Nat.Nat._to_digits:18
 1483 503 1482
 1484 1459 1483
 1485 374 1484
@@ -1666,8 +1666,8 @@ Nat.to_string_base 1486
 1494 241 1493
 1495 43 1494
 1496 :s 1495
-Nat.Nat._copy_step:21 298
-1497 :c Nat.Nat._copy_step:21
+Nat.Nat._copy_step:19 298
+1497 :c Nat.Nat._copy_step:19
 1498 29 1497
 1499 186 1498
 1500 27 1499
@@ -1681,8 +1681,8 @@ Nat.Nat._copy_step:21 298
 1508 23 1507
 1509 27 290
 1510 1508 1509
-Nat.Nat._flip_step:22 1510
-1511 :b Nat.Nat._flip_step:22
+Nat.Nat._flip_step:20 1510
+1511 :b Nat.Nat._flip_step:20
 1512 1511 Nat.succ
 1513 :c 1512
 1514 43 1513
@@ -1691,11 +1691,11 @@ Nat.Nat._flip_step:22 1510
 1517 374 1516
 1518 186 1517
 1519 :s 1518
-1520 :b Nat.Nat._copy_step:21
+1520 :b Nat.Nat._copy_step:19
 1521 1520 Nat.succ
 1522 :c 1521
 1523 23 1522
-1524 :c Nat.Nat._flip_step:22
+1524 :c Nat.Nat._flip_step:20
 1525 43 1524
 1526 767 1525
 1527 374 1526
@@ -1715,8 +1715,8 @@ Pair.let 1536
 1540 1535 1539
 1541 1491 1540
 1542 fix 1541
-Nat.Nat._add_chain:25 1542
-1543 760 Nat.Nat._add_chain:25
+Nat.Nat._add_chain:23 1542
+1543 760 Nat.Nat._add_chain:23
 Nat.add_const 1543
 1544 Nat.add_const 1454
 1545 1487 1544
