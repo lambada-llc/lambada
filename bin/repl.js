@@ -27,10 +27,11 @@ const { readFileSync } = require('fs');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const { is_lamb_file, physical_lines } = require('./project.js');
 const { describe_file, fork, halves } = require('./result.js');
-const { lambada, test_of } = require('./compile.js');
+const { lambada } = require('./compile.js');
 
-// As in compile.js: a statement that did not compile is recorded by the code
-// line it ends on.
+// As in compile.js: a bare expression's value is named after the code line its
+// statement ends on, and a statement that did not compile is recorded the same way.
+const LINE = /^:line\.(\d+)$/;
 const FAIL = /^:fail\.(\d+) /gm;
 
 // `auto`, then the runtime's text formats; `buffer` is bytes, not text.
@@ -108,16 +109,14 @@ function session_evaluator({ runtime, environment: paths, compiler: compiler_pat
     for (const [i, line] of module.lines.entries()) {
       lines.push(line);
       if (line.length > 1 && line[0].symbol === '_to_string') to_string = line[0];
-      const test = test_of(line);
+      const test = line.length === 2 && LINE.exec(line[0].symbol);
       if (!test || i < own) continue;
-      const { at } = test;
-      // Shown as itself, a test names the identity it is shown through.
-      const renderer = test.as_itself ? line[1] : to_string;
+      const at = Number(test[1]);
       const expression = { line: code ? code[at] : at, value: line[0].symbol };
-      if (renderer) {
+      if (to_string) {
         const shown = box(`:shown.${at}`);
         const { pair, lines: forked } = fork(runtime, line[0], shown, `.${at}`);
-        lines.push([shown, renderer, line[0]], ...forked);
+        lines.push([shown, to_string, line[0]], ...forked);
         expression.pair = pair.symbol;
       }
       expressions.push(expression);

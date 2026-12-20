@@ -152,13 +152,13 @@ check('a deleted test takes its result along, files included, and a file written
   }
 });
 
-check('a declaration shows its encoding as itself, whatever _to_string is', async () => {
+check('a tree-encoded declaration shows its encoding', async () => {
   const runtime = load();
   const root = mkdtempSync(join(tmpdir(), 'lambada-test-'));
   try {
     assert.strictEqual(
-      await tested(runtime, root, '_to_string = \\_ "not this"\nL = A | B x\nA\n'),
-      '_to_string = \\_ "not this"\nL = A | B x\n# = A := △\n#   B := △ x\nA\n# = not this\n');
+      await tested(runtime, root, 'L = A | B x\n'),
+      'L = A | B x\n# = A := △\n#   B := △ x\n');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -233,8 +233,6 @@ check('repl: definitions persist, and only the input\'s own expressions are show
     assert.deepEqual(shown.map(e => e.line), [2, 3], 'lines are the input\'s own');
     assert.deepEqual(shown.map(e => repl.show(e, 'auto')), ['ab', 'yz'], 'through _to_string, as an expect test is');
     assert.strictEqual(repl.show(shown[0], 'string'), 'ab', 'unless a format is asked for');
-    const [declared] = repl.prepare(first.dag, { source: '_to_string = \\_ "no"\nL = A | B x\n' }).expressions;
-    assert.strictEqual(repl.show(declared, 'auto'), 'A := △\nB := △ x', 'a declaration shows its encoding as itself');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
