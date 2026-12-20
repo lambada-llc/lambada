@@ -70,4 +70,4 @@ What is notable is that, being reflective, tree calculus can all by itself conve
   # = Nil := △
   #   Cons := △ hd tl
   ```
-  ADT definitions must use type and constructor names that start with an uppercase ASCII character `A..Z`.
+  The type's name must start with an uppercase ASCII character `A..Z`, which is what tells a definition from an assignment; constructor names may start with either case, as in `Maybe = nothing | just x`.
