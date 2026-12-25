@@ -40,8 +40,8 @@ const {
 const { dirname, resolve } = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const {
-  fingerprint, is_lamb_file, is_source_line, is_source_symbol, is_test_symbol,
-  namespace, parse_source_symbol, parse_test_symbol, physical_lines, source_prefix,
+  fingerprint, is_lamb_file, is_line_symbol, is_source_line, is_source_symbol,
+  parse_line_symbol, parse_source_symbol, physical_lines,
 } = require('./project.js');
 const { describe_file, fork, halves } = require('./result.js');
 
@@ -124,7 +124,7 @@ function remove_stale(stale) {
   }
 }
 
-/** Group the bundle's test symbols by the source they came from. */
+/** Group the bundle's test and definition symbols by the source they came from. */
 function tests_by_source(runtime, root, linked) {
   const { is_label } = runtime;
   const defining_line = new Map();
@@ -136,7 +136,7 @@ function tests_by_source(runtime, root, linked) {
     // Linking leaves a test a node of its own; canonicalizing makes it a name
     // for one, which is the only form looked for below. Unrefused, a linked
     // bundle would have no tests at all, and every result would be erased.
-    if (line.length === 3 && is_test_symbol(line[0].symbol)) {
+    if (line.length === 3 && is_line_symbol(line[0].symbol)) {
       throw new Error(`${line[0].symbol}: a node rather than a name, so the bundle is not canonicalized`);
     }
     if (line.length !== 2 || !is_label(line[0].symbol)) continue;
@@ -145,11 +145,11 @@ function tests_by_source(runtime, root, linked) {
       const { source_path, fingerprint } = parse_source_symbol(root, line[0].symbol);
       compiled_from.set(source_path, fingerprint);
     }
-    if (!is_test_symbol(line[0].symbol)) continue;
+    if (!is_line_symbol(line[0].symbol)) continue;
 
-    const { source_path, directory, code_line } = parse_test_symbol(root, line[0].symbol);
-    if (!by_source.has(source_path)) by_source.set(source_path, { directory, tests: [] });
-    by_source.get(source_path).tests.push({
+    const { kind, source_path, directory, code_line } = parse_line_symbol(root, line[0].symbol);
+    if (!by_source.has(source_path)) by_source.set(source_path, { directory, tests: [], defs: [] });
+    by_source.get(source_path)[`${kind}s`].push({
       symbol: line[0].symbol,
       target: line[1],
       code_line,
@@ -157,37 +157,6 @@ function tests_by_source(runtime, root, linked) {
   }
 
   return { defining_line, by_source, compiled_from };
-}
-
-// A definition is a code line that starts with a lower-case name and `=`; it
-// runs to the next code line that starts in the first column. Upper-case names
-// declare types, whose constructors are definitions of their own.
-const DEFINITION = /^([a-z_][A-Za-z0-9_]*)\s*=(?!=)/;
-
-/**
- * Each definition of a source, as the symbol it is bundled under and the code
- * line it ends on. A private one (`_x`) is named after the file and numbered
- * among the file's private definitions, as compiling names it.
- */
-function definitions(root, source_path, content) {
-  const found = [];
-  let code_line = 0;
-  let privates = 0;
-  let open = null;
-  for (const line of content.split('\n')) {
-    if (!is_source_line(line)) continue;
-    code_line++;
-    if (/^\s/.test(line)) { if (open) open.code_line = code_line; continue; }
-    const match = line.match(DEFINITION);
-    open = match && {
-      symbol: match[1].startsWith('_')
-        ? `${source_prefix(root, source_path)}${match[1]}:${++privates}`
-        : `${namespace(root, source_path)}${match[1]}`,
-      code_line,
-    };
-    if (open) found.push(open);
-  }
-  return found;
 }
 
 /**
@@ -347,12 +316,13 @@ async function expect_test({ runtime, root, out = 'out', bundle_path, jobs = 1, 
   }
 
   if (type_of) {
-    const named = new Set(linked.lines.filter(line => line.length > 1).map(line => line[0].symbol));
-    if (!named.has(type_of)) throw new Error(`--type-of ${type_of}: not in the bundle`);
-    for (const [source_path, content] of contents) {
-      const physical = physical_lines(content);
-      for (const { symbol, code_line } of definitions(root, source_path, content)) {
-        if (!named.has(symbol)) continue;
+    if (!linked.lines.some(line => line.length > 1 && line[0].symbol === type_of)) {
+      throw new Error(`--type-of ${type_of}: not in the bundle`);
+    }
+    // A definition's mark stays in the library, so the term can name it.
+    for (const [source_path, { defs }] of by_source) {
+      const physical = physical_lines(contents.get(source_path));
+      for (const { symbol, code_line } of defs) {
         const text = `:type ${type_of} ${symbol}\n:type\n`;
         tests.push({
           source_path, code_line, text, type: true,

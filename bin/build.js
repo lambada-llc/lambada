@@ -14,7 +14,7 @@ const { compile } = require('./compile.js');
 const { expect_test } = require('./expect-test.js');
 const { module_path, sources } = require('./project.js');
 
-const NOT_LIBRARY = /^:(test|source)\./;
+const NOT_LIBRARY = /^:(test|def|source)\./;
 
 /** The modules compiled from `root`, as `link` takes them. */
 const modules = root => sources(resolve(root)).map(source => {
