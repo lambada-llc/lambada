@@ -14,7 +14,7 @@ const { createHash } = require('crypto');
 const { existsSync, readdirSync } = require('fs');
 const { basename, dirname, relative, resolve } = require('path');
 
-const TEST_SYMBOL = /^:test\.((?:[^.]+\.)+)(\d+)$/;
+const LINE_SYMBOL = /^:(test|def)\.((?:[^.]+\.)+)(\d+)$/;
 const SOURCE_SYMBOL = /^:source\.((?:[^.]+\.)+)([0-9a-f]{64})$/;
 
 // A source file is `<name>.lamb`. Extra extensions may sit between the two —
@@ -111,16 +111,17 @@ function source_prefix(root, source_path) {
 }
 
 /**
- * The name of the test that a bare top-level expression on `code_line` becomes.
+ * The name of what the statement ending on `code_line` makes: a `test` (a bare
+ * top-level expression) or a `def` (the one name a statement defines).
  *
- * The name encodes everything needed to record the result later — which file,
+ * The name encodes everything needed to record a result later — which file,
  * which line — so nothing else has to be written down and kept in sync.
  */
-function test_symbol(root, source_path, code_line) {
-  return `:test.${source_prefix(root, source_path)}${code_line}`;
+function line_symbol(kind, root, source_path, code_line) {
+  return `:${kind}.${source_prefix(root, source_path)}${code_line}`;
 }
 
-/** Where the namespace segments of a `:test.…` or `:source.…` symbol came from. */
+/** Where the namespace segments of a `:test.…`, `:def.…` or `:source.…` symbol came from. */
 function source_of(root, prefix) {
   const segments = prefix.split('.').filter(Boolean).map(lower_initial);
   return {
@@ -129,14 +130,14 @@ function source_of(root, prefix) {
   };
 }
 
-/** Read a test symbol back: which source made it, and where the result goes. */
-function parse_test_symbol(root, symbol) {
-  const match = symbol.match(TEST_SYMBOL);
-  if (!match) throw new Error(`not a test symbol: ${symbol}`);
-  return { ...source_of(root, match[1]), code_line: Number(match[2]) };
+/** Read a line symbol back: what it is, which source made it, and its line. */
+function parse_line_symbol(root, symbol) {
+  const match = symbol.match(LINE_SYMBOL);
+  if (!match) throw new Error(`not a line symbol: ${symbol}`);
+  return { kind: match[1], ...source_of(root, match[2]), code_line: Number(match[3]) };
 }
 
-const is_test_symbol = symbol => TEST_SYMBOL.test(symbol);
+const is_line_symbol = symbol => LINE_SYMBOL.test(symbol);
 
 /**
  * The name recording which source a module was compiled from, and in what state.
@@ -171,9 +172,9 @@ module.exports = {
   fingerprint,
   namespace,
   source_prefix,
-  test_symbol,
-  parse_test_symbol,
-  is_test_symbol,
+  line_symbol,
+  parse_line_symbol,
+  is_line_symbol,
   source_symbol,
   parse_source_symbol,
   is_source_symbol,

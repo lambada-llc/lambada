@@ -24,7 +24,7 @@ const JOBS = Math.max(1, Math.min(availableParallelism(),
 const USAGE = `Usage: lambada <command> [options]
 
 Commands:
-  build [--root <dir>] [--library <dir>]... [--out <name>]
+  build [--root <dir>] [--library <dir>]... [--out <name>] [--type-of <symbol>]
                                 Compile, link and test in one go: every library
                                 (compiled under its own root, linked without its
                                 tests), then the sources under <dir>, writing
@@ -34,7 +34,7 @@ Commands:
                                 sibling .<name>.dag module, namespaced by where
                                 it lives. Modules from a previous run are removed
                                 first, so a deleted source leaves nothing behind.
-  expect-test <bundle> [--root <dir>] [--out <name>]
+  expect-test <bundle> [--root <dir>] [--out <name>] [--type-of <symbol>]
                                 Evaluate the tests in a linked, canonicalized
                                 bundle and record each result as a '# = …'
                                 comment below the expression it belongs to, or
@@ -58,6 +58,9 @@ Options:
   --out <name>          The directory, beside each source, that its tests'
                         files are written to. Defaults to out. Machine-owned:
                         a file in it no test wrote is removed.
+  --type-of <symbol>    A function from a tree to a string: below each
+                        top-level definition, write it applied to the
+                        definition as a '# : …' line.
   --library <dir>       A directory of sources to build against, for build.
                         Repeat it for several.
   --eval, -e <source>   For repl: evaluate this and exit, instead of reading
@@ -106,6 +109,7 @@ function parse_args(argv) {
     };
     if (arg === '--root') options.root = value();
     else if (arg === '--out') options.out = value();
+    else if (arg === '--type-of') options.type_of = value();
     else if (arg === '--library') options.libraries.push(value());
     else if (arg === '--eval' || arg === '-e') options.evals.push(value());
     else if (arg === '--format') options.format = value();
@@ -141,6 +145,7 @@ async function main(argv) {
         root,
         libraries: options.libraries,
         out: options.out,
+        type_of: options.type_of,
         compiler: options.compiler ?? COMPILER,
         cwd: process.cwd(),
         jobs: options.jobs ?? JOBS,
@@ -190,6 +195,7 @@ async function main(argv) {
         runtime,
         root,
         out: options.out,
+        type_of: options.type_of,
         bundle_path: positional[0],
         jobs: options.jobs ?? JOBS,
         tree_calculus: options.tree_calculus,
