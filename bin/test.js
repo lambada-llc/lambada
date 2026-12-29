@@ -13,7 +13,7 @@ const { tmpdir } = require('os');
 const { join, resolve } = require('path');
 const {
   is_lamb_file, lamb_base, lamb_source_path, sources,
-  namespace, test_symbol, parse_test_symbol, fingerprint,
+  namespace, line_symbol, parse_line_symbol, fingerprint,
 } = require('./project.js');
 const { compile, emit, lambada } = require('./compile.js');
 const { expect_test } = require('./expect-test.js');
@@ -44,11 +44,11 @@ check('however a file is marked, it names the same module and tests', () => {
   const root = '/p/src';
   for (const marked of ['/p/src/bool.x.lamb', '/p/src/bool.y.z.lamb']) {
     assert.equal(namespace(root, marked), namespace(root, '/p/src/bool.lamb'));
-    assert.equal(test_symbol(root, marked, 14), test_symbol(root, '/p/src/bool.lamb', 14));
+    assert.equal(line_symbol('test', root, marked, 14), line_symbol('test', root, '/p/src/bool.lamb', 14));
   }
 });
 
-check('a test symbol names its source, however that source is spelled', () => {
+check('a line symbol names its source, however that source is spelled', () => {
   const dir = mkdtempSync(join(tmpdir(), 'lambada-test-'));
   try {
     mkdirSync(join(dir, 'src/nat'), { recursive: true });
@@ -64,9 +64,12 @@ check('a test symbol names its source, however that source is spelled', () => {
       [join(root, 'bool.lamb'), join(root, 'nat/nat.marked.lamb')].sort());
 
     for (const source of sources(root)) {
-      const back = parse_test_symbol(root, test_symbol(root, source, 14));
-      assert.equal(resolve(back.source_path), resolve(source));
-      assert.equal(back.code_line, 14);
+      for (const kind of ['test', 'def']) {
+        const back = parse_line_symbol(root, line_symbol(kind, root, source, 14));
+        assert.equal(back.kind, kind);
+        assert.equal(resolve(back.source_path), resolve(source));
+        assert.equal(back.code_line, 14);
+      }
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -86,7 +89,7 @@ check('emit is the prelude, then the file, ending on its value', () => {
   const out = emit({ runtime, compiler, source: 'x = △\n\n# prose\nx\n' });
   const prelude_text = lambada(runtime, compiler).text('prelude');
   assert.ok(out.startsWith(prelude_text), 'the prelude comes first');
-  assert.strictEqual(out.slice(prelude_text.length), 'x △\n:line.2 x\n:line.2\n',
+  assert.strictEqual(out.slice(prelude_text.length), 'x △\n:def.1 x\n:line.2 x\n:line.2\n',
     'then the file, its bare expression named after the code line it ends on');
 });
 
@@ -206,6 +209,18 @@ check('build links a library under its own names, and leaves its tests alone', a
     assert.strictEqual(readFileSync(join(dir, 'src/b/b.lamb'), 'utf8'), 'Pair.first "hi" "no"\n# = hi\n');
     assert.strictEqual(readFileSync(join(dir, 'lib/pair/pair.lamb'), 'utf8'), library);
     assert.ok(existsSync(join(dir, 'src/.dag-bundle-linked')));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+check('build --type-of writes the type function applied to each definition under it', async () => {
+  const runtime = load();
+  const dir = mkdtempSync(join(tmpdir(), 'lambada-test-'));
+  try {
+    mkdirSync(join(dir, 'src'), { recursive: true });
+    writeFileSync(join(dir, 'src/a.lamb'), 'ty = \\_ "t"\n_x = △\n# : stale\nty _x\n');
+    await build({ runtime, root: join(dir, 'src'), compiler, cwd: dir, jobs: 1, type_of: 'ty' });
+    assert.strictEqual(readFileSync(join(dir, 'src/a.lamb'), 'utf8'),
+      'ty = \\_ "t"\n# : t\n_x = △\n# : t\nty _x\n# = t\n');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

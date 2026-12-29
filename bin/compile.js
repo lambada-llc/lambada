@@ -13,12 +13,14 @@
 const { readFileSync, writeFileSync, unlinkSync, readdirSync } = require('fs');
 const { Worker, isMainThread, workerData } = require('worker_threads');
 const { relative, resolve } = require('path');
-const { module_path, sources, physical_lines, namespace, source_prefix, test_symbol, source_symbol } = require('./project.js');
+const { module_path, sources, physical_lines, namespace, source_prefix, line_symbol, source_symbol } = require('./project.js');
 
 
 // The compiler names a bare expression's value after the code line its
-// statement ends on, and records a statement it could not compile the same way.
+// statement ends on, marks a statement defining one name the same way, and
+// records a statement it could not compile the same way too.
 const LINE = /^:line\.(\d+)$/;
+const DEF = /^:def\.(\d+)$/;
 const FAIL = /^:fail\.(\d+) /gm;
 
 /**
@@ -42,13 +44,15 @@ function name_tests(runtime, module, root, source_path) {
   for (const line of module.lines) {
     const test = LINE.exec(line[0].symbol);
     if (line.length === 2 && line[0].symbol === '_to_string') to_string = line[0];
-    if (test && line.length === 2) {
+    const def = DEF.exec(line[0].symbol);
+    if (def) lines.push([box(line_symbol('def', root, source_path, Number(def[1]))), line[1]]);
+    else if (test && line.length === 2) {
       if (!to_string) {
         throw new Error(
           `${source_path}: cannot render test results, `
           + 'the compiler emitted no identity to fall back on');
       }
-      lines.push([box(test_symbol(root, source_path, Number(test[1]))), to_string, line[1]]);
+      lines.push([box(line_symbol('test', root, source_path, Number(test[1]))), to_string, line[1]]);
     } else if (!test) {
       lines.push(line);
       if (!to_string && line.length === 2 && line[0].symbol === ':i') {

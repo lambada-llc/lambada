@@ -14,7 +14,7 @@ const { compile } = require('./compile.js');
 const { expect_test } = require('./expect-test.js');
 const { module_path, sources } = require('./project.js');
 
-const NOT_LIBRARY = /^:(test|source)\./;
+const NOT_LIBRARY = /^:(test|def|source)\./;
 
 /** The modules compiled from `root`, as `link` takes them. */
 const modules = root => sources(resolve(root)).map(source => {
@@ -27,7 +27,7 @@ const modules = root => sources(resolve(root)).map(source => {
  * on what it is built from, and `<root>/.dag-bundle-canonical`, what the tests
  * read and what a symbol is run from.
  */
-async function build({ runtime, root, libraries = [], out, jobs, ...options }) {
+async function build({ runtime, root, libraries = [], out, jobs, type_of, ...options }) {
   const { DagModule, is_symbol_name, link } = runtime;
 
   const linked_libraries = [];
@@ -49,7 +49,7 @@ async function build({ runtime, root, libraries = [], out, jobs, ...options }) {
   writeFileSync(bundle, DagModule.parse(linked).canonicalize().toString());
 
   process.stderr.write('Running tests\n');
-  await expect_test({ runtime, root, out, bundle_path: bundle, jobs, tree_calculus: options.tree_calculus });
+  await expect_test({ runtime, root, out, bundle_path: bundle, jobs, type_of, tree_calculus: options.tree_calculus });
 }
 
 module.exports = { build };

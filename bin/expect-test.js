@@ -25,6 +25,11 @@
 // library before the first result could be written. Split, a test costs what it
 // costs, where it is reported, and one that fails to finish is named.
 //
+// With a type function (--type-of), every top-level definition gets a `# : …`
+// line below it as well: that function applied to the definition, a string.
+// It is read against the library like a test, so a module may be typed by one
+// that is built from it.
+//
 // An expression that evaluates to a file — △ (△ <name> <media type>) <bytes> —
 // is written into a sibling output directory instead (`out/` unless the project
 // names another), and the comment records its name and content hash.
@@ -35,8 +40,8 @@ const {
 const { dirname, resolve } = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const {
-  fingerprint, is_lamb_file, is_source_line, is_source_symbol, is_test_symbol,
-  parse_source_symbol, parse_test_symbol, physical_lines,
+  fingerprint, is_lamb_file, is_line_symbol, is_source_line, is_source_symbol,
+  parse_line_symbol, parse_source_symbol, physical_lines,
 } = require('./project.js');
 const { describe_file, fork, halves } = require('./result.js');
 
@@ -44,6 +49,7 @@ const { describe_file, fork, halves } = require('./result.js');
 // author's and is left alone.
 const RESULT_HEAD = '# = ';
 const RESULT_TAIL = '#   ';
+const TYPE_HEAD = '# : ';
 
 function comment_block(result) {
   const [first, ...rest] = result.replace(/\n+$/, '').split('\n');
@@ -65,10 +71,13 @@ function write_results(path, content, blocks) {
     const line = lines[i];
     out.push(line);
     if (is_source_line(line)) code_line++;
-    // A `# = …` block anywhere is ours, so drop it wherever it turns up; only a
-    // code line can claim a replacement.
-    if (++i < lines.length && lines[i].startsWith(RESULT_HEAD)) {
-      while (++i < lines.length && lines[i].startsWith(RESULT_TAIL));
+    // A `# = …` block or a `# : …` line anywhere is ours, so drop it wherever
+    // it turns up; only a code line can claim a replacement.
+    for (i++; i < lines.length;) {
+      if (lines[i].startsWith(TYPE_HEAD)) i++;
+      else if (lines[i].startsWith(RESULT_HEAD)) {
+        while (++i < lines.length && lines[i].startsWith(RESULT_TAIL));
+      } else break;
     }
     const block = is_source_line(line) && blocks.get(code_line);
     if (block) out.push(...block);
@@ -115,7 +124,7 @@ function remove_stale(stale) {
   }
 }
 
-/** Group the bundle's test symbols by the source they came from. */
+/** Group the bundle's test and definition symbols by the source they came from. */
 function tests_by_source(runtime, root, linked) {
   const { is_label } = runtime;
   const defining_line = new Map();
@@ -127,7 +136,7 @@ function tests_by_source(runtime, root, linked) {
     // Linking leaves a test a node of its own; canonicalizing makes it a name
     // for one, which is the only form looked for below. Unrefused, a linked
     // bundle would have no tests at all, and every result would be erased.
-    if (line.length === 3 && is_test_symbol(line[0].symbol)) {
+    if (line.length === 3 && is_line_symbol(line[0].symbol)) {
       throw new Error(`${line[0].symbol}: a node rather than a name, so the bundle is not canonicalized`);
     }
     if (line.length !== 2 || !is_label(line[0].symbol)) continue;
@@ -136,11 +145,11 @@ function tests_by_source(runtime, root, linked) {
       const { source_path, fingerprint } = parse_source_symbol(root, line[0].symbol);
       compiled_from.set(source_path, fingerprint);
     }
-    if (!is_test_symbol(line[0].symbol)) continue;
+    if (!is_line_symbol(line[0].symbol)) continue;
 
-    const { source_path, directory, code_line } = parse_test_symbol(root, line[0].symbol);
-    if (!by_source.has(source_path)) by_source.set(source_path, { directory, tests: [] });
-    by_source.get(source_path).tests.push({
+    const { kind, source_path, directory, code_line } = parse_line_symbol(root, line[0].symbol);
+    if (!by_source.has(source_path)) by_source.set(source_path, { directory, tests: [], defs: [] });
+    by_source.get(source_path)[`${kind}s`].push({
       symbol: line[0].symbol,
       target: line[1],
       code_line,
@@ -245,9 +254,13 @@ function serve({ tree_calculus, library, bundle_path }) {
   parentPort.on('message', task => {
     // Explicitly: the reducer's process would otherwise keep the thread alive.
     if (!task) process.exit(0);
-    const { index, text, where } = task;
+    const { index, text, where, type } = task;
     process.stderr.write(`  ${where}\n`);
     try {
+      if (type) {
+        parentPort.postMessage({ index, answer: { type: marshal.to_string(get.reduce(text)) } });
+        return;
+      }
       const [raw, rendered] = apart(get.reduce(text));
       const file = to_file(evaluator, raw);
       const answer = file
@@ -260,7 +273,7 @@ function serve({ tree_calculus, library, bundle_path }) {
   });
 }
 
-async function expect_test({ runtime, root, out = 'out', bundle_path, jobs = 1, tree_calculus }) {
+async function expect_test({ runtime, root, out = 'out', bundle_path, jobs = 1, tree_calculus, type_of }) {
   const { DagModule, cache_store, fingerprint } = runtime;
 
   const linked = DagModule.parse(readFileSync(bundle_path, 'utf8'));
@@ -302,6 +315,24 @@ async function expect_test({ runtime, root, out = 'out', bundle_path, jobs = 1, 
     }
   }
 
+  if (type_of) {
+    if (!linked.lines.some(line => line.length > 1 && line[0].symbol === type_of)) {
+      throw new Error(`--type-of ${type_of}: not in the bundle`);
+    }
+    // A definition's mark stays in the library, so the term can name it.
+    for (const [source_path, { defs }] of by_source) {
+      const physical = physical_lines(contents.get(source_path));
+      for (const { symbol, code_line } of defs) {
+        const text = `:type ${type_of} ${symbol}\n:type\n`;
+        tests.push({
+          source_path, code_line, text, type: true,
+          where: `${source_path}:${physical[code_line]} (type)`,
+          key: fingerprint(text, name => addresses.get(name)).value,
+        });
+      }
+    }
+  }
+
   // A test whose term was answered before costs nothing; a term asked about
   // twice is evaluated once.
   const store = cache_store(RESULT_STORE);
@@ -317,7 +348,7 @@ async function expect_test({ runtime, root, out = 'out', bundle_path, jobs = 1, 
   if (missing.size) {
     const evaluated = await evaluate({
       tree_calculus, library, bundle_path, jobs: Math.max(1, jobs),
-      tests: [...missing.values()].map(({ text, where }) => ({ text, where })),
+      tests: [...missing.values()].map(({ text, where, type }) => ({ text, where, type })),
     });
     [...missing.values()].forEach((test, i) => {
       answers.set(test.key.toString('hex'), evaluated[i]);
@@ -331,7 +362,11 @@ async function expect_test({ runtime, root, out = 'out', bundle_path, jobs = 1, 
   const written_by = new Map();
   const blocks = new Map([...contents.keys()].map(path => [path, new Map()]));
   for (const { source_path, code_line, key } of tests) {
-    const { result, file } = answers.get(key.toString('hex'));
+    const { result, file, type } = answers.get(key.toString('hex'));
+    if (type !== undefined) {
+      blocks.get(source_path).set(code_line, [TYPE_HEAD + type.split('\n')[0]]);
+      continue;
+    }
     const bytes = file && Buffer.from(file.bytes, 'base64');
     if (file) {
       const file_directory = resolve(by_source.get(source_path).directory, out);
